@@ -1,5 +1,11 @@
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+trap {
+    $details = ($_ | Out-String) + $_.ScriptStackTrace
+    $escaped = $details.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+    Write-Output "::error title=Windows Lite packaged-app test::$escaped"
+    exit 1
+}
 Set-Location (Resolve-Path "$PSScriptRoot/../..")
 $c = Get-Content data/lite-release.json -Raw | ConvertFrom-Json
 $zip = Join-Path (Get-Location) "desktop-lite/dist/$($c.windows.file)"

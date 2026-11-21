@@ -29,9 +29,13 @@ namespace ChugcLite
         {
             if (string.IsNullOrWhiteSpace(text) || text.Any(char.IsControl) || text.IndexOf('\\') >= 0
                 || text.IndexOf("%0a", StringComparison.OrdinalIgnoreCase) >= 0 || text.IndexOf("%0d", StringComparison.OrdinalIgnoreCase) >= 0
-                || !Uri.TryCreate(text, UriKind.Absolute, out var uri) || !string.IsNullOrEmpty(uri.UserInfo)) return false;
-            if (uri.Scheme == "http" || uri.Scheme == "https") return !string.IsNullOrEmpty(uri.Host) && !uri.IsLoopback;
-            return (uri.Scheme == "mailto" || uri.Scheme == "tel") && !string.IsNullOrEmpty(uri.AbsolutePath);
+                || !Uri.TryCreate(text, UriKind.Absolute, out var uri)) return false;
+            if (uri.Scheme == "http" || uri.Scheme == "https")
+                return string.IsNullOrEmpty(uri.UserInfo) && !string.IsNullOrEmpty(uri.Host) && !uri.IsLoopback;
+            // .NET Framework parses mailto:a@example.org's local part as UserInfo
+            // and gives it an empty AbsolutePath. It is an address, not HTTP auth.
+            string address = text.Substring(text.IndexOf(':') + 1).Split('?')[0];
+            return (uri.Scheme == "mailto" || uri.Scheme == "tel") && address.Length > 0 && !address.StartsWith("//", StringComparison.Ordinal);
         }
 
         public static void OpenExternal(string text)
@@ -64,7 +68,7 @@ namespace ChugcLite
         [STAThread]
         static void Main(string[] args)
         {
-            bool smoke = args.Contains("--smoke");
+            bool smoke = args.Contains("--smoke") || args.Contains("--policy-test");
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             try
