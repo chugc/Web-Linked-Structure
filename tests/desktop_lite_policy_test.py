@@ -12,7 +12,11 @@ class PolicyTests(unittest.TestCase):
         for url in ['https://youtube.com/', 'http://example.org', 'mailto:a@example.org', 'tel:+880123']:
             self.assertEqual(classify(url), 'external')
     def test_deny(self):
-        for url in ['file:///etc/passwd', 'javascript:alert(1)', 'http://u:p@127.0.0.1:19829/', 'http://127.0.0.1:bad/', 'data:text/html,hi']:
+        for url in ['file:///etc/passwd', 'javascript:alert(1)', 'http://u:p@127.0.0.1:19829/',
+                    'http://127.0.0.1:bad/', 'data:text/html,hi', 'http://example.org:bad/',
+                    'http://127.0.0.1:9999/', 'http://localhost:9999/', 'https://u:p@example.org/',
+                    'mailto:a@example.org%0aBcc:x@example.org', 'https://example.org/\nhi',
+                    'http:///missing-host', 'mailto:', 'tel:', 'https://example.org\\\\@evil.example/']:
             self.assertEqual(classify(url), 'deny')
     def test_wrong_origin(self):
         for url in ['http://127.0.0.1:19828/', 'http://localhost:19829/', 'https://127.0.0.1:19829/']:

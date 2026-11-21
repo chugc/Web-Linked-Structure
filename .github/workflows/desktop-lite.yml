@@ -1,100 +1,162 @@
 name: Build lightweight desktop apps
+
 on:
   push:
-    paths: ['desktop-lite/**', 'site/**', 'tests/desktop_lite*', '.github/workflows/desktop-lite.yml']
+    paths: ['desktop-lite/**', 'site/**', 'data/lite-release.json', 'scripts/lite-release.cjs', 'tests/*lite*', '.gitattributes', '.github/workflows/desktop-lite*']
+  pull_request:
+    paths: ['desktop-lite/**', 'site/**', 'data/lite-release.json', 'scripts/lite-release.cjs', 'tests/*lite*', '.gitattributes', '.github/workflows/desktop-lite*']
   workflow_dispatch:
     inputs:
-      publish_beta:
-        description: Publish tested Lite beta release
+      prepare_release:
+        description: Prepare an immutable DRAFT Lite prerelease after both native tests
         type: boolean
         default: false
+
 permissions:
   contents: read
+
+concurrency:
+  group: lite-package-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  linux:
+  validate:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Install system WebKit dependencies
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/lite-release.cjs --check
+      - run: node --test tests/*.test.cjs
+      - run: python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
+
+  linux:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install shared system WebKit dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb
-      - name: Test navigation policy
+          sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb dbus-x11
+      - name: Test navigation and static-server restrictions
         run: python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
-      - name: Package and install
+      - name: Package, verify and install the actual Debian archive
         run: |
           desktop-lite/linux/build-deb.sh
-          sudo apt-get install -y ./desktop-lite/dist/*.deb
-      - name: Test packaged offline navigation, tracker and theme
-        env:
-          WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS: '1'
+          file=$(node -p 'require("./data/lite-release.json").linux.file')
+          node scripts/lite-release.cjs --verify-linux "desktop-lite/dist/$file"
+          sudo apt-get install -y "./desktop-lite/dist/$file"
+      - name: Permit the browser sandbox on the disposable Ubuntu runner
         run: |
-          if ! timeout 65s xvfb-run -a /usr/bin/hsc-2027-lite --smoke > "$RUNNER_TEMP/lite.log" 2>&1; then
-            python3 -c 'import os; s=open(os.path.join(os.environ["RUNNER_TEMP"],"lite.log")).read(); print("::error::"+s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
-            exit 1
+          # Ubuntu 24.04 AppArmor otherwise prevents bubblewrap's user namespace.
+          # This CI-only host setting is NOT an app flag or user installation step.
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           fi
+      - name: Test installed package offline and again after a process restart
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GDK_BACKEND: x11
+        run: |
+          set -euo pipefail
+          profile="$RUNNER_TEMP/lite-profile"
+          for phase in first restart; do
+            extra=()
+            if [ "$phase" = restart ]; then extra+=(--verify-persistence); fi
+            log="$RUNNER_TEMP/lite-$phase.log"
+            if ! timeout 140s dbus-run-session -- xvfb-run -a /usr/bin/chugc-study-portal-lite --smoke \
+                --smoke-profile "$profile" --smoke-report "$RUNNER_TEMP/lite-$phase.json" "${extra[@]}" > "$log" 2>&1; then
+              cat "$log"
+              python3 -c 'import sys; s=open(sys.argv[1]).read(); print("::error title=Linux Lite native smoke::"+s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))' "$log"
+              exit 1
+            fi
+            cat "$log"
+          done
+          file=$(node -p 'require("./data/lite-release.json").linux.file')
+          node scripts/lite-release.cjs --record linux "desktop-lite/dist/$file" "$RUNNER_TEMP/lite-first.json" \
+            "$RUNNER_TEMP/lite-restart.json" desktop-lite/dist/LINUX-VERIFICATION.json
       - uses: actions/upload-artifact@v4
         with:
-          name: lite-linux
-          path: desktop-lite/dist/*.deb
+          name: lite-linux-package
+          path: |
+            desktop-lite/dist/*.deb
+            desktop-lite/dist/LINUX-VERIFICATION.json
           if-no-files-found: error
+          retention-days: 30
+
   windows:
+    needs: validate
     runs-on: windows-2022
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
-      - name: Publish Windows executable
+          dotnet-version: '8.0.x'
+      - name: Build a framework-dependent .NET Framework 4.8 app, not a runtime bundle
         shell: pwsh
-        run: |
-          dotnet publish desktop-lite/windows/HscLite.csproj -c Release -r win-x64 --self-contained false -o desktop-lite/dist/windows -p:PublishSingleFile=true
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item site desktop-lite/dist/windows/site -Recurse
-      - name: Test bundled offline navigation, tracker and theme
+        run: desktop-lite/windows/build.ps1
+      - name: Extract the actual ZIP and test offline quiz, routines and restart persistence
         shell: pwsh
-        run: |
-          $p = Start-Process -FilePath 'desktop-lite/dist/windows/HSC-2027-Lite.exe' -ArgumentList '--smoke' -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Lite smoke test failed: $($p.ExitCode)" }
-      - name: Package Windows ZIP
-        shell: pwsh
-        run: |
-          Compress-Archive -Path desktop-lite/dist/windows/* -DestinationPath desktop-lite/dist/HSC-2027-Lite-0.2.1-beta-win-x64.zip
-          Get-Item desktop-lite/dist/*.zip | Select-Object Name,Length
+        run: desktop-lite/windows/test-package.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: lite-windows
-          path: desktop-lite/dist/*.zip
+          name: lite-windows-package
+          path: |
+            desktop-lite/dist/*.zip
+            desktop-lite/dist/WINDOWS-VERIFICATION.json
           if-no-files-found: error
-  publish:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish_beta
-    needs: [linux, windows]
+          retention-days: 30
+
+  draft:
+    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.event_name == 'workflow_dispatch' && inputs.prepare_release
+    needs: [validate, linux, windows]
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: write
+      actions: read
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: release
+        run: node scripts/lite-release.cjs --github-output >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
-          pattern: lite-*
+          pattern: lite-*-package
           path: release
           merge-multiple: true
-      - name: Publish release with checksums
+      - name: Independently verify package contents, native-tested hashes, sizes and provenance
+        run: node scripts/lite-release.cjs --prepare release
+      - name: Create a draft only; never reuse a public version or overwrite assets
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.release.outputs.tag }}
+          APP_VERSION: ${{ steps.release.outputs.version }}
+          WINDOWS_FILE: ${{ steps.release.outputs.windows_file }}
+          LINUX_FILE: ${{ steps.release.outputs.linux_file }}
         run: |
           set -euo pipefail
-          cd release
-          test -f HSC-2027-Lite-0.2.1-beta-win-x64.zip
-          test -f HSC-2027-Lite-0.2.1-beta-linux.deb
-          sha256sum *.zip *.deb > SHA256SUMS.txt
-          cat > notes.txt <<'NOTES'
-          # HSC 2027 Lite beta
-
-          Windows 10/11 x64: ZIP পুরোপুরি extract করে HSC-2027-Lite.exe চালান। Microsoft Edge WebView2 Runtime ও .NET 10 Desktop Runtime (x64) প্রয়োজন; না থাকলে Microsoft থেকে আলাদাভাবে ইনস্টল করতে হবে। প্রথমবার runtime ডাউনলোডের জন্য ইন্টারনেট ও অতিরিক্ত স্থান লাগবে। এটি unsigned beta, SmartScreen সতর্ক করতে পারে।
-
-          Linux: Ubuntu/Debian-ভিত্তিক সিস্টেমে .deb ইনস্টল করুন (যেমন `sudo apt install ./HSC-2027-Lite-0.2.1-beta-linux.deb`)। Python 3, GTK ও WebKitGTK 4.1 প্যাকেজ ইনস্টল হতে পারে; অন্য Linux distribution-এ এই .deb সরাসরি চলবে না।
-
-          প্যাকেজে থাকা পৃষ্ঠা ও ট্র্যাকার অফলাইনে চলে; ভিডিও, WhatsApp, বাইরের লিংক ও ফন্টের জন্য ইন্টারনেট লাগে। সাইটের নতুন তথ্য পেতে নতুন অ্যাপ সংস্করণ লাগবে। Lite অ্যাপের ট্র্যাকার পুরোনো Electron অ্যাপ, ওয়েব ও অন্য ডিভাইস থেকে আলাদা; স্বয়ংক্রিয় স্থানান্তর নেই। পুরোনো অ্যাপের তথ্য রাখতে সেটি আনইনস্টল করবেন না। স্বয়ংক্রিয় আপডেট নেই। স্থানীয় পৃষ্ঠার জন্য অ্যাপ শুধু কম্পিউটারের loopback-এ ছোট সার্ভার ব্যবহার করে।
-          NOTES
-          gh release create desktop-lite-v0.2.1-beta *.zip *.deb SHA256SUMS.txt --target "$GITHUB_SHA" --prerelease --title 'HSC 2027 Lite 0.2.1 beta' --notes-file notes.txt
+          git ls-remote --tags origin "refs/tags/$RELEASE_TAG" > "$RUNNER_TEMP/existing-tag.txt"
+          if [ -s "$RUNNER_TEMP/existing-tag.txt" ] || gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo 'Release/tag already exists; refusing to overwrite immutable Lite bytes. Use a new version.' >&2
+            exit 1
+          fi
+          gh release create "$RELEASE_TAG" "release/$WINDOWS_FILE" "release/$LINUX_FILE" \
+            release/SHA256SUMS.txt release/BUILD-INFO.json release/TEST-RESULTS.json release/START-HERE.txt \
+            --target "$GITHUB_SHA" --draft --prerelease --title "CHUGC Study Portal Lite $APP_VERSION — system WebViews" \
+            --notes-file release/RELEASE-NOTES.md
+          echo 'Draft prepared. Review all native and website checks before explicitly publishing it.' >> "$GITHUB_STEP_SUMMARY"

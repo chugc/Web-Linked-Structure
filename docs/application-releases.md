@@ -12,7 +12,7 @@
 
 Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hsc2027`-তেই আছে; installable application ID আলাদা। আগে ডাউনলোড করা Temp/HSC 2027 app overwrite হয় না। নতুন app, পুরোনো app, browser ও device-এর tracker আলাদা; automatic migration/sync নেই। পুরোনো তথ্য রাখতে পুরোনো app/data মুছবেন না। Tracker-এর বিদ্যমান `hsc2027:*` keys ও site-এর quiz/রুটিন অপরিবর্তিত।
 
-Windows installer ও Linux AppImage-এ Chromium/Electron bundle করা হয়—পুরোনো Lite ZIP/.deb নয়; আলাদা .NET বা WebView2 Runtime লাগে না। `desktop-lite/` ঐতিহাসিক/ঐচ্ছিক source হিসেবে রাখা হয়েছে, এই release-এর primary download নয়। ARM desktop build দাবি করা হচ্ছে না।
+পূর্ণ Windows installer ও Linux AppImage-এ Chromium/Electron bundle করা হয়; আলাদা .NET বা WebView2 Runtime লাগে না। এই release ও তার bytes অপরিবর্তিত। পাশাপাশি `desktop-lite/`-এর **আলাদা ছোট system-library সংস্করণ** [`study-portal-lite-v1.0.0-beta.1`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1) Windows x64 ZIP / Linux .deb দেয়; তার prerequisites, testing ও publication আলাদা: [Lite নির্দেশনা](lite-applications.md)। ARM desktop native build দাবি করা হচ্ছে না।
 
 ## Beta signing ও নিরাপত্তা
 

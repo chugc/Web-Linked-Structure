@@ -1,0 +1,51 @@
+CHUGC Study Portal Lite 1.0.0-beta.1
+==================================
+
+This small download does NOT contain Chromium/Electron, a .NET runtime or WebKit.
+It uses the browser engine and framework installed as shared OS components.
+This is an independent student project, not an official college/Store app.
+
+WINDOWS (x64)
+1. Extract the ENTIRE ZIP into a folder. Keep the DLLs, site folder and other files.
+2. Run CHUGC-Study-Portal-Lite.exe. No administrator access or local server is needed.
+3. Requires Windows 10 version 1903 or newer / Windows 11, .NET Framework 4.8+
+   and Microsoft Edge WebView2 Runtime. Framework 4.8 is an OS component on those
+   Windows versions; WebView2 is normally present on Windows 11 and many Windows
+   10 installations, but trimmed/older systems may need it installed separately.
+   .NET 10 Desktop Runtime is NOT required.
+4. Official runtime information: https://developer.microsoft.com/microsoft-edge/webview2/
+   Do not download runtime DLLs from random websites. No automatic runtime install.
+5. This Windows beta is UNSIGNED; SmartScreen may warn. Read warnings and verify
+   the SHA256SUMS.txt from the same GitHub release. Do not disable Windows security.
+
+LINUX
+Use the .deb on Ubuntu 24.04 / Debian 12+ with the required system packages:
+Python 3, PyGObject, GTK 3 and WebKitGTK 4.1 (2.40+).
+  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.1-linux.deb
+Then run chugc-study-portal-lite from the menu or terminal.
+The first dependency installation may need internet and substantially more disk
+space than this small app package. Other distributions cannot install .deb directly.
+Linux uses a public-static-file-only server on 127.0.0.1:19829, never the LAN.
+If that port is occupied (including by the old Lite app), startup fails safely.
+Do not run the app as root or turn off its browser sandbox.
+
+OFFLINE AND DATA
+Bundled pages, Bengali fonts, three study plans, 130-question MCQ and chapter
+tracker work offline. Videos, external portals, WhatsApp and feedback need internet.
+New site content requires a new Lite app package; no automatic binary/site update.
+Progress is local to this Lite installation's separate profile. It does NOT migrate
+or sync from the browser, the full Electron app, Android or older HSC 2027 Lite.
+Keep the old app and its data if you still need that progress.
+Clearing the Lite profile deletes its own local progress.
+
+Windows profile: %LOCALAPPDATA%\CHUGCStudyPortalLite
+Linux profile: $XDG_DATA_HOME/chugc-study-portal-lite (normally ~/.local/share/...)
+The smaller download does not guarantee lower RAM use or a smaller total install
+when system dependencies are missing.
+
+Source, checksums and platform requirements:
+https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1
+https://chugc.cc.cd/android-app.html#lite-download
+
+License: GPL-3.0 for the application source; third-party SDK/system
+components retain their own licenses. See LICENSE-GPL-3.0.txt / package copyright.
