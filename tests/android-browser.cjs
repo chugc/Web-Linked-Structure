@@ -303,6 +303,10 @@ const {config, downloadUrl} = require('../scripts/app-release.cjs');
       for (const name of ['college-info.html', 'college-routine.html', 'honours-info.html', 'hsc-2027-routine.html']) {
         await page.goto('http://127.0.0.1:8765/index.html');
         await page.locator(`.dabi-teaser[href="${name}"]`).click();
+        // A committed URL is not proof that destination CSS/fonts have loaded.
+        // Wait for readiness, not for a smaller width or an arbitrary timeout.
+        await page.waitForURL(url => url.pathname === '/' + name, {waitUntil:'load'});
+        await page.evaluate(() => document.fonts.ready);
         assert.match(page.url(), new RegExp(name.replace('.', '\.') + '$'));
         for (const details of await page.locator('.booklet-source').all()) {
           await details.locator('summary').click();
