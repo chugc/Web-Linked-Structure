@@ -15,15 +15,18 @@ namespace ChugcLite
     internal static class Program
     {
         public const string Product = "CHUGC Study Portal Lite";
-        public const string Version = "1.0.0-beta.1";
+        public const string Version = "1.0.0-beta.2";
         // WebView2 maps this host to the bundled directory, not to the internet.
         // This existing public origin also keeps feedback CORS narrowly scoped.
         public const string Host = "chugc.cc.cd";
         public const string Origin = "https://chugc.cc.cd/";
-        public const string Feedback = "https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/feedback/submit";
+        public const string Feedback = "https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit";
 
         public static bool IsInternal(string text) => Uri.TryCreate(text, UriKind.Absolute, out var uri)
             && uri.Scheme == "https" && uri.Host == Host && uri.Port == 443 && string.IsNullOrEmpty(uri.UserInfo);
+
+        public static bool IsFeedbackRequest(string text, string method, bool offline) => !offline
+            && text == Feedback && (method == "POST" || method == "OPTIONS");
 
         public static bool IsExternal(string text)
         {
@@ -47,6 +50,17 @@ namespace ChugcLite
 
         static void PolicyTest()
         {
+            foreach (var method in new[] { "POST", "OPTIONS" })
+            {
+                if (!IsFeedbackRequest(Feedback, method, false) || IsFeedbackRequest(Feedback, method, true))
+                    throw new Exception("Feedback network mode isolation failed");
+            }
+            foreach (var method in new[] { "GET", "PUT", "DELETE", "post" })
+                if (IsFeedbackRequest(Feedback, method, false)) throw new Exception("Unsafe feedback method: " + method);
+            foreach (var url in new[] { Feedback + "?x=1", Feedback + "/", Feedback + "#x", Feedback.Replace("https:", "http:"),
+                Feedback.Replace(".co/", ".co.evil.example/"), Feedback.Replace("/study-feedback/", "/feedback/"),
+                Feedback.Replace("https://", "https://user:pass@") })
+                if (IsFeedbackRequest(url, "POST", false)) throw new Exception("Unsafe feedback endpoint: " + url);
             foreach (var url in new[] { Origin, Origin + "tracker.html#x", Origin + "routine.html?x=1#science" })
                 if (!IsInternal(url)) throw new Exception("Expected internal URL: " + url);
             foreach (var url in new[] { "https://chugc.cc.cd.evil.example/", "http://chugc.cc.cd/", "https://chugc.cc.cd:444/", "https://u:p@chugc.cc.cd/", "file:///C:/Windows/win.ini", "javascript:alert(1)" })
@@ -92,6 +106,7 @@ namespace ChugcLite
         public string page { get; set; } = "";
         public string name { get; set; } = "";
         public string check { get; set; } = "";
+        public string setup { get; set; } = "";
     }
 
     internal sealed class AppWindow : Form
@@ -168,7 +183,7 @@ namespace ChugcLite
                 core.WebResourceRequested += (_, e) =>
                 {
                     if (Program.IsInternal(e.Request.Uri)) return;
-                    if (!smoke && e.Request.Uri == Program.Feedback && (e.Request.Method == "POST" || e.Request.Method == "OPTIONS")) return;
+                    if (Program.IsFeedbackRequest(e.Request.Uri, e.Request.Method, smoke)) return;
                     e.Response = environment.CreateWebResourceResponse(new MemoryStream(), 403, "External renderer request blocked", "Content-Type: text/plain\r\nCache-Control: no-store");
                 };
                 core.DownloadStarting += (_, e) =>
@@ -181,7 +196,7 @@ namespace ChugcLite
                 if (smoke)
                 {
                     checks = json.Deserialize<SmokeCheck[]>(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "smoke-checks.json")));
-                    if (checks.Length < 7) throw new Exception("Offline smoke checks missing");
+                    if (checks.Length < 8) throw new Exception("Offline smoke checks missing");
                     timeout.Tick += (_, __) => Fail(new TimeoutException("Offline smoke test timed out"));
                     timeout.Start();
                     core.NavigationCompleted += async (_, e) =>
@@ -195,7 +210,17 @@ namespace ChugcLite
                             string expression = stage == 0 && verifyPersistence
                                 ? "localStorage.getItem('hsc2027:physics:0') === '1' && localStorage.getItem('site:theme') === 'dark'"
                                 : checks[stage].check;
+                            if (!string.IsNullOrEmpty(checks[stage].setup))
+                            {
+                                if (checks[stage].setup != "feedback-smoke.js") throw new Exception("Unknown smoke fixture");
+                                await core.ExecuteScriptAsync(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, checks[stage].setup)));
+                            }
                             string result = await core.ExecuteScriptAsync(expression);
+                            for (int attempt = 0; result == "false" && !string.IsNullOrEmpty(checks[stage].setup) && attempt < 240; attempt++)
+                            {
+                                await Task.Delay(50);
+                                result = await core.ExecuteScriptAsync(expression);
+                            }
                             if (result != "true") throw new Exception(checks[stage].name + " failed: " + result);
                             passed.Add(checks[stage].name);
                             if (++stage == checks.Length)

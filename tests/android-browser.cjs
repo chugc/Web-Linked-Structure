@@ -76,7 +76,7 @@ const {config, downloadUrl} = require('../scripts/app-release.cjs');
       await page.context().route('**/*', route => {
         const url = new URL(route.request().url());
         if (url.origin === 'http://127.0.0.1:8765') return route.continue();
-        if (url.origin === 'https://cciwbmtmlrlgpgewiaqk.supabase.co' && url.pathname === '/functions/v1/feedback/submit') return route.fulfill({status:feedbackStatus, contentType:'application/json', headers:{'access-control-allow-origin':'*'}, body:feedbackStatus === 202 ? '{"accepted":true}' : '{"error":"rate_limit"}'});
+        if (url.origin === 'https://cciwbmtmlrlgpgewiaqk.supabase.co' && url.pathname === '/functions/v1/study-feedback/submit') return route.fulfill({status:feedbackStatus, contentType:'application/json', headers:{'access-control-allow-origin':'*'}, body:feedbackStatus === 202 ? '{"accepted":true}' : '{"error":"rate_limit"}'});
         return route.abort();
       });
       await page.goto('http://127.0.0.1:8765/index.html');
@@ -103,7 +103,7 @@ const {config, downloadUrl} = require('../scripts/app-release.cjs');
       assert.equal(await page.locator('#feedback-body').inputValue(), 'পেজটি খোলে না & আমি সাহায্য চাই।');
       feedbackStatus = 202;
       const [request] = await Promise.all([
-        page.waitForRequest(req => req.url().endsWith('/functions/v1/feedback/submit') && req.method() === 'POST'),
+        page.waitForRequest(req => req.url().endsWith('/functions/v1/study-feedback/submit') && req.method() === 'POST'),
         page.locator('.feedback-form button').click()
       ]);
       assert.deepEqual(request.postDataJSON(), {title:'ট্র্যাকারের সমস্যা', body:'পেজটি খোলে না & আমি সাহায্য চাই।'});
@@ -140,7 +140,7 @@ const {config, downloadUrl} = require('../scripts/app-release.cjs');
       const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:360,height:720}});
       await page.goto('http://127.0.0.1:8765/feedback.html');
       assert.equal(await page.locator('.feedback-form button').isDisabled(), true);
-      assert.equal(await page.locator('noscript a[href="https://github.com/numb-netizen/Temp/issues/new"]').count(), 1);
+      assert.equal(await page.locator('noscript a[href="https://github.com/numb-netizen/Web-Linked-Structure/issues/new"]').count(), 1);
       await page.close();
     }
     // Search crawlers and users without scripting must see the content, not opacity-zero sections.

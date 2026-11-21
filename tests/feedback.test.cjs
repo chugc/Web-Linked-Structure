@@ -37,3 +37,16 @@ test('security policy routes sensitive reports privately and ordinary reports pu
   assert.match(policy, /debug build/);
   assert.match(policy, /সবার জন্য দৃশ্যমান/);
 });
+
+
+test('ordinary feedback is this repo only, while the enabled private-security fallback stays explicit', () => {
+  const html = read('feedback.html'), js = read('assets/feedback.js');
+  for (const suffix of ['issues', 'issues/new']) assert.ok(html.includes('https://github.com/numb-netizen/Web-Linked-Structure/' + suffix));
+  assert.doesNotMatch(html, /numb-netizen\/Temp\/issues/);
+  assert.ok(html.includes('https://github.com/numb-netizen/Temp/security/advisories/new'));
+  assert.ok(html.includes('সক্রিয় Temp'));
+  assert.ok(js.includes('/functions/v1/study-feedback/submit'));
+  assert.doesNotMatch(js, /functions\/v1\/feedback\/submit|GITHUB_TOKEN|SERVICE_ROLE_KEY/);
+  for (const token of ["credentials:'omit'", "redirect:'error'", '15000', 'button.disabled', 'form.reset()']) assert.ok(js.includes(token), token);
+  assert.match(html, /assets\/feedback\.js\?v=3/);
+});

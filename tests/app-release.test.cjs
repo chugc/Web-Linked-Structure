@@ -35,6 +35,7 @@ test('dedicated app identities, native versions and all three site downloads sha
 test('cross-platform packaging gates draft creation on validation and all native builds and never publishes automatically', () => {
   const workflow = read('.github/workflows/app-release.yml');
   assert.match(workflow, /needs: \[validate, android, desktop\]/);
+  assert.match(workflow, /inputs\.prepare_release/);
   assert.match(workflow, /--draft --prerelease/);
   assert.match(workflow, /refusing to overwrite/);
   assert.match(workflow, /git ls-remote --tags origin/);

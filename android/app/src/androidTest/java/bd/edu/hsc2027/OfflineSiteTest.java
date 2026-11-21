@@ -12,6 +12,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -74,6 +77,20 @@ public class OfflineSiteTest {
             i.runOnMainSync(() -> web.loadUrl(NavigationPolicy.HOME + "hsc-2027-routine.html"));
             assertPage(i, web, overlay, "সম্ভাব্য রুটিন");
             assertEquals("true", js(i, web, "document.body.textContent.includes('চূড়ান্ত রুটিন নয়')"));
+            i.runOnMainSync(() -> web.loadUrl(NavigationPolicy.HOME + "feedback.html"));
+            assertPage(i, web, overlay, "মতামত");
+            StringBuilder fixture = new StringBuilder();
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                    i.getContext().getAssets().open("feedback-smoke.js"), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) fixture.append(line).append('\n');
+            }
+            assertEquals("true", js(i, web, fixture.toString()));
+            long feedbackUntil = SystemClock.elapsedRealtime() + 20000;
+            while (SystemClock.elapsedRealtime() < feedbackUntil && !"true".equals(js(i, web, "window.__feedbackSmokePassed"))
+                    && "null".equals(js(i, web, "window.__feedbackSmokeError"))) SystemClock.sleep(100);
+            assertEquals("Offline and mocked feedback: " + js(i, web, "window.__feedbackSmokeError"),
+                    "true", js(i, web, "window.__feedbackSmokePassed"));
             i.runOnMainSync(() -> web.loadUrl(NavigationPolicy.HOME + "dabi.html"));
             assertPage(i, web, overlay, "পেজটি সরানো হয়েছে");
             assertEquals("true", js(i, web, "!document.querySelector('#support-form')"));

@@ -1,6 +1,6 @@
 # CHUGC Study Portal {{VERSION}}
 
-এই সাইটের নিজস্ব Android, Windows ও Linux অ্যাপের প্রথম **পরীক্ষামূলক beta**। কলেজের আনুষ্ঠানিক অ্যাপ, Play Store প্রকাশনা বা Microsoft Store সংস্করণ নয়।
+এই সাইটের নিজস্ব Android, Windows ও Linux অ্যাপের নতুন **পরীক্ষামূলক beta.2**। আগের beta.1 release/assets অপরিবর্তিত আছে। কলেজের আনুষ্ঠানিক অ্যাপ, Play Store প্রকাশনা বা Microsoft Store সংস্করণ নয়।
 
 ## কোন ফাইলটি নেবে?
 
@@ -40,6 +40,12 @@ chmod +x CHUGC-Study-Portal-{{VERSION}}-linux-x86_64.AppImage
 - ভিডিও, WhatsApp, feedback ও বাইরের portal-এর জন্য ইন্টারনেট লাগে। Portal password অ্যাপ নেয় না; বাইরের portal নিজস্ব browser-এ খোলে।
 
 App data মুছলে/Android app uninstall করলে স্থানীয় অগ্রগতি হারাবে। এই beta-তে বাস্তব ডিভাইসের সব পরিবেশে কাজ করার নিশ্চয়তা নেই।
+
+## সাইট ও অ্যাপের নিজস্ব feedback
+
+`feedback.html`-এ বিষয় ও বিবরণ পাঠালে GitHub account ছাড়াই গ্রহণের চেষ্টা হয়। **লেখা এই রিপোর public GitHub Issue হবে**—ব্যক্তিগত তথ্য, ফোন/রোল/পাসওয়ার্ড বা নিরাপত্তার দুর্বলতা দেবেন না। অ্যাপ হলে Full/Lite, version ও OS জানান। ইন্টারনেট ও JavaScript লাগে; পুরো CHUGC সাইট/অ্যাপ মিলিয়ে ঘণ্টায় ৫টি গ্রহণ হয়। Issue delivery সাধারণত ১৫ মিনিট অন্তর, GitHub বিলম্ব হতে পারে। Offline/ব্যর্থতায় লেখা থাকে; acknowledgement হারালে আবার পাঠানোয় duplicate হতে পারে। নিরাপত্তা রিপোর্ট শুধু https://github.com/numb-netizen/Temp/security/advisories/new (একই মালিকের আগে থেকে সক্রিয় Temp private পথ; login প্রয়োজন)।
+
+নতুন private `study_feedback_queue`/`study-feedback` service ও এই রিপোর exact signed main worker ব্যবহৃত; Temp-এর পুরোনো queue/function/records/worker অপরিবর্তিত। পুরোনো beta.1 bundled form পুরোনো Temp পথে যেতে পারে—এই নতুন beta.2 বা https://chugc.cc.cd/feedback.html ব্যবহার করুন। Native smoke-এ real network-blocked offline request ও **mocked** accepted/quota/server/network failure পরীক্ষা হয়; production test Issue/submission নয়। Tracker/quiz উত্তর বা credentials পাঠানো হয় না।
 
 ## যাচাই ও সোর্স
 

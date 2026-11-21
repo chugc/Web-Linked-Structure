@@ -36,7 +36,7 @@ function checkConfiguration() {
   assert.ok(read('desktop-lite/windows/Program.cs').includes(`Version = "${config.version}"`));
   assert.ok(read('desktop-lite/linux/hsc-lite.py').includes(`VERSION = '${config.version}'`));
   assert.ok(read('desktop-lite/START-HERE.txt').includes(`${config.productName} ${config.version}`));
-  assert.equal(checks.length, 7);
+  assert.equal(checks.length, 8);
   const page = read('site/android-app.html');
   for (const platform of platforms) assert.ok(page.includes(`href="${downloadUrl(config[platform].file)}"`), `${platform} Lite link`);
   assert.ok(page.includes(`href="${releaseUrl}"`));
@@ -73,7 +73,7 @@ function verifyWindowsTree(directory) {
   const files = walk(directory);
   const main = config.windows.assemblyName + '.exe';
   for (const file of [main, 'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll', 'WEBVIEW2-SDK-LICENSE.txt',
-    'START-HERE.txt', 'smoke-checks.json', 'LICENSE-GPL-3.0.txt']) assert.ok(files.includes(file), file);
+    'START-HERE.txt', 'smoke-checks.json', 'feedback-smoke.js', 'LICENSE-GPL-3.0.txt']) assert.ok(files.includes(file), file);
   assert.ok(files.some(file => file.endsWith('WebView2Loader.dll')), 'WebView2 SDK loader required, not the browser runtime');
   const pe = fs.readFileSync(path.join(directory, main));
   assert.equal(pe.subarray(0, 2).toString(), 'MZ');
@@ -83,13 +83,14 @@ function verifyWindowsTree(directory) {
   assert.ok(fs.statSync(path.join(directory, 'WEBVIEW2-SDK-LICENSE.txt')).size > 200);
   const forbidden = /(^|\/)(?:chrome|msedge|msedgewebview2|electron|hostfxr|hostpolicy|coreclr)(?:[.\/-]|$)|\.runtimeconfig\.json$|v8_context_snapshot|icudtl\.dat/i;
   const adapters = /^(?:Microsoft\.Web\.WebView2\.(?:Core|WinForms)\.dll|WebView2Loader\.dll)$/;
-  const documents = new Set([main, main + '.config', 'WEBVIEW2-SDK-LICENSE.txt', 'START-HERE.txt', 'smoke-checks.json', 'LICENSE-GPL-3.0.txt']);
+  const documents = new Set([main, main + '.config', 'WEBVIEW2-SDK-LICENSE.txt', 'START-HERE.txt', 'smoke-checks.json', 'feedback-smoke.js', 'LICENSE-GPL-3.0.txt']);
   for (const file of files) {
     assert.doesNotMatch(file, forbidden, 'Lite must not redistribute a browser/.NET runtime');
     assert.ok(file.startsWith('site/') || documents.has(file) || adapters.test(file), 'unexpected Windows payload: ' + file);
   }
   verifySite(path.join(directory, 'site'));
   sameFile(path.join(directory, 'smoke-checks.json'), 'desktop-lite/smoke-checks.json');
+  sameFile(path.join(directory, 'feedback-smoke.js'), 'tests/fixtures/feedback-smoke.js');
   sameFile(path.join(directory, 'START-HERE.txt'), 'desktop-lite/START-HERE.txt');
   sameFile(path.join(directory, 'LICENSE-GPL-3.0.txt'), 'LICENSE');
   return files.length;
@@ -120,6 +121,7 @@ function verifyLinuxPackage(file) {
     verifySite(path.join(app, 'site'));
     for (const source of ['hsc-lite.py', 'policy.py', 'server.py']) sameFile(path.join(app, source), 'desktop-lite/linux/' + source);
     sameFile(path.join(app, 'smoke-checks.json'), 'desktop-lite/smoke-checks.json');
+    sameFile(path.join(app, 'feedback-smoke.js'), 'tests/fixtures/feedback-smoke.js');
     sameFile(path.join(payload, 'usr/share/doc', pkg, 'START-HERE.txt'), 'desktop-lite/START-HERE.txt');
     sameFile(path.join(payload, 'usr/share/doc', pkg, 'copyright'), 'LICENSE');
     assert.equal(fs.readlinkSync(path.join(payload, 'usr/bin', pkg)), `/opt/${pkg}/hsc-lite.py`);

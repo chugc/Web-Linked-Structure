@@ -13,7 +13,7 @@ const context = {sourceSha: 'c'.repeat(40), repository: lite.config.repository,
   runUrl: `https://github.com/${lite.config.repository}/actions/runs/123`};
 const hash = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
-test('full installers remain unchanged and Lite has two separate pinned system-WebView downloads', () => {
+test('full and Lite installers have separate pinned download contracts', () => {
   assert.equal(lite.checkConfiguration(), lite.config);
   assert.equal(full.checkConfiguration(), full.config);
   assert.notEqual(lite.config.tag, full.config.tag);
@@ -56,10 +56,12 @@ test('native wrappers keep permissions denied, no native JS bridge, safe navigat
 
 test('both packaged-app test phases share the actual quiz, three routine, worksheet and persistence checks', () => {
   const checks = JSON.parse(read('desktop-lite/smoke-checks.json'));
-  assert.equal(checks.length, 7);
+  assert.equal(checks.length, 8);
   assert.ok(checks.some(c => c.check.includes("['science','arts','commerce']")));
   assert.ok(checks.some(c => c.check.includes('HSC_BANGLA_MCQ_BANK.questions.length !== 130') && c.check.includes('#mcq-confirm-yes') && c.check.includes('.mcq-review-item')));
   assert.ok(checks.some(c => c.check.includes('.sheet-question')));
+  assert.equal(checks.find(c => c.page === 'feedback.html').setup, 'feedback-smoke.js');
+  assert.match(read('.gitattributes'), /^tests\/fixtures\/feedback-smoke\.js text eol=lf$/m);
   for (const file of ['desktop-lite/windows/Program.cs', 'desktop-lite/linux/hsc-lite.py']) {
     const source = read(file);
     for (const text of ['smoke-checks.json', '--verify-persistence', 'persistenceAfterRestart', 'offlineRenderer']) assert.ok(source.includes(text), file + ': ' + text);
@@ -94,6 +96,7 @@ function fixture() {
   fs.mkdirSync(release); fs.mkdirSync(windows);
   fs.cpSync(path.join(root, 'site'), path.join(windows, 'site'), {recursive: true});
   for (const file of ['smoke-checks.json', 'START-HERE.txt']) fs.copyFileSync(path.join(root, 'desktop-lite', file), path.join(windows, file));
+  fs.copyFileSync(path.join(root, 'tests/fixtures/feedback-smoke.js'), path.join(windows, 'feedback-smoke.js'));
   fs.copyFileSync(path.join(root, 'LICENSE'), path.join(windows, 'LICENSE-GPL-3.0.txt'));
   for (const file of ['Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll', 'WebView2Loader.dll']) fs.writeFileSync(path.join(windows, file), 'TEST FIXTURE');
   fs.writeFileSync(path.join(windows, 'WEBVIEW2-SDK-LICENSE.txt'), 'TEST FIXTURE ONLY '.repeat(30));

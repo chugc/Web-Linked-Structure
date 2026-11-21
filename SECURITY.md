@@ -6,12 +6,12 @@
 
 ## গোপনে নিরাপত্তা সমস্যা জানানো
 
-পাবলিক Issue, মতামত ফর্ম বা আলোচনায় দুর্বলতার বিস্তারিত, ব্যক্তিগত তথ্য, পাসওয়ার্ড, token, private key বা অন্যের তথ্য দেবেন না। নিরাপত্তার সমস্যা মনে হলে GitHub-এর [private vulnerability report](https://github.com/numb-netizen/Temp/security/advisories/new) ব্যবহার করুন; সেখানে লগইন প্রয়োজন। এই রিপোর্ট সংগ্রহস্থলের নিরাপত্তা রক্ষণাবেক্ষণকারীদের কাছে ব্যক্তিগতভাবে যায়, সাধারণ Issue হিসেবে প্রকাশিত হয় না।
+পাবলিক Issue, মতামত ফর্ম বা আলোচনায় দুর্বলতার বিস্তারিত, ব্যক্তিগত তথ্য, পাসওয়ার্ড, token, private key বা অন্যের তথ্য দেবেন না। নিরাপত্তার সমস্যা মনে হলে GitHub-এর [private vulnerability report](https://github.com/numb-netizen/Temp/security/advisories/new) ব্যবহার করুন; সেখানে লগইন প্রয়োজন। এই সক্রিয় private পথটি একই মালিকের `numb-netizen/Temp` সংগ্রহস্থলে; সেখানকার নিরাপত্তা রক্ষণাবেক্ষণকারীর কাছে ব্যক্তিগতভাবে যায়, সাধারণ Issue হিসেবে প্রকাশিত হয় না। রিপোর্টে `Web-Linked-Structure / CHUGC Study Portal` ও প্রভাবিত সংস্করণ লিখুন। এই রিপোর নিজস্ব private reporting এখনো বন্ধ; বর্তমান integration দিয়ে সেটিং চালুর অনুরোধ HTTP 403 হওয়ায় অচল লিংক দেওয়া হয়নি।
 
 রিপোর্টে প্রভাবিত পৃষ্ঠা/সংস্করণ, প্রভাব, নিরাপদে পুনরায় দেখার ধাপ এবং সম্ভব হলে প্রতিকারের ধারণা দিন। প্রকৃত ব্যবহারকারীর তথ্য বা সিস্টেমের ক্ষতি না করে পরীক্ষা করুন। গোপন তথ্য পেয়ে থাকলে সেটি রিপোর্টে সরাসরি না দিয়ে রক্ষণাবেক্ষণকারীর নিরাপদ নির্দেশনার জন্য অপেক্ষা করুন। প্রকাশের আগে সমন্বয়ের সুযোগ দিন; প্রতিকারের নির্দিষ্ট সময় বা পুরস্কারের নিশ্চয়তা দেওয়া হচ্ছে না।
 
-সাধারণ ভুল, বৈশিষ্ট্যের অনুরোধ ও সাইট-সংক্রান্ত মতামতের জন্য [মতামত পেজ](https://chugc.cc.cd/feedback.html) বা [GitHub Issues](https://github.com/numb-netizen/Temp/issues) ব্যবহার করুন। এসব Issue **সবার জন্য দৃশ্যমান**।
+সাধারণ ভুল, বৈশিষ্ট্যের অনুরোধ ও সাইট-সংক্রান্ত মতামতের জন্য [মতামত পেজ](https://chugc.cc.cd/feedback.html) বা [GitHub Issues](https://github.com/numb-netizen/Web-Linked-Structure/issues) ব্যবহার করুন। এসব Issue **সবার জন্য দৃশ্যমান**।
 
 ## Reporting in English
 
-Please report suspected vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/numb-netizen/Temp/security/advisories/new), not public issues. Include affected versions, impact and safe reproduction steps; do not include credentials or other people's personal data. Reports require a GitHub account. Ordinary bugs and feature requests belong in public issues. There is no guaranteed response or fix timeline or bounty.
+Please report suspected vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/numb-netizen/Temp/security/advisories/new), not public issues. Include affected versions, impact and safe reproduction steps; do not include credentials or other people's personal data. The enabled private route is in the same owner’s Temp repository; identify this project and affected version in the report. This repository’s own private reporting is not enabled. Reports require a GitHub account. Ordinary bugs and feature requests belong in public issues. There is no guaranteed response or fix timeline or bounty.
