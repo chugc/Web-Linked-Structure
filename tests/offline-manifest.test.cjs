@@ -16,6 +16,7 @@ test('offline manifest covers actual site resources and is deterministic', () =>
     assert.equal(item.size, content.length); assert.equal(item.sha256, crypto.createHash('sha256').update(content).digest('hex'));
   }
   assert.ok(!a.files.some(f => f.path === 'CNAME' || f.path === 'offline-manifest.json'));
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, 'offline-manifest.json'), 'utf8')), a, 'committed snapshot hashes must describe its actual bytes on every OS');
 });
 
 test('unsafe paths and symlinks are rejected', () => {

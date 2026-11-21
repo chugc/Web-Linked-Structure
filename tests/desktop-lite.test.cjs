@@ -73,6 +73,12 @@ test('Lite CI checks both real packages before an explicitly requested draft and
     '--draft --prerelease', 'refusing to overwrite', 'git ls-remote --tags origin']) assert.ok(ci.includes(text), text);
   assert.doesNotMatch(ci, /--clobber|--draft=false|publish_beta|pull_request_target|secrets\.|DISABLE_SANDBOX/);
   assert.equal(fs.existsSync(path.join(root, '.github/workflows/desktop-lite-publish.yml')), false);
+  const attributes = read('.gitattributes');
+  assert.match(attributes, /^site\/\*\* -text$/m, 'hashed snapshot bytes must not undergo Windows CRLF checkout conversion');
+  assert.match(attributes, /^desktop-lite\/\*\* text eol=lf$/m);
+  assert.match(attributes, /^LICENSE text eol=lf$/m);
+  assert.match(attributes, /^docs\/bangla-mcq-sheet\.csv -text /m, 'keep the deliberate BOM/CRLF CSV unchanged');
+  assert.ok(ci.includes("'.gitattributes'"));
 });
 
 function smokeReport(platform, restart) {
@@ -153,5 +159,9 @@ test('release preparation refuses mixed sources/runs, extra files, changed packa
     await assert.rejects(lite.prepareRelease(f.release, context), /size budget/);
     fs.writeFileSync(path.join(f.windows, 'electron.exe'), 'a browser bundle is not Lite');
     assert.throws(() => lite.verifyWindowsTree(f.windows), /browser\/\.NET runtime|unexpected Windows payload/);
+    fs.unlinkSync(path.join(f.windows, 'electron.exe'));
+    const home = path.join(f.windows, 'site/index.html');
+    fs.writeFileSync(home, fs.readFileSync(home, 'utf8').replace(/\n/g, '\r\n'));
+    assert.throws(() => lite.verifyWindowsTree(f.windows), /bundled pages\/fonts\/quiz must match tested source/, 'do not silently normalize away hash-affecting cross-OS changes');
   } finally { fs.rmSync(f.temp, {recursive: true, force: true}); }
 });

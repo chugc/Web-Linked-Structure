@@ -1,9 +1,9 @@
 name: Test website
 on:
   push:
-    paths: ['site/**', 'data/**', 'tests/**', 'scripts/**', '.github/workflows/**', 'CNAME']
+    paths: ['site/**', 'data/**', 'tests/**', 'scripts/**', '.github/workflows/**', '.gitattributes', 'CNAME']
   pull_request:
-    paths: ['site/**', 'data/**', 'tests/**', 'scripts/**', '.github/workflows/**', 'CNAME']
+    paths: ['site/**', 'data/**', 'tests/**', 'scripts/**', '.github/workflows/**', '.gitattributes', 'CNAME']
   workflow_dispatch:
 permissions:
   contents: read
