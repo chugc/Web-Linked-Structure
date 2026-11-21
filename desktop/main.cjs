@@ -88,7 +88,14 @@ async function runSmoke(win) {
   await win.loadURL('hscapp://site/android-app.html');
   assert.equal(await win.webContents.executeJavaScript("document.querySelectorAll('a.android-download,a.windows-download,a.linux-download').length"), 3);
   assert.equal(await win.webContents.executeJavaScript("localStorage.getItem('hsc2027:physics:0')"), '1');
-  console.log('Desktop offline navigation, persistent tracker, three study plans and 130-question MCQ smoke tests passed');
+  await win.loadURL('hscapp://site/feedback.html');
+  const fixture = app.isPackaged ? path.join(process.resourcesPath, 'feedback-smoke.js')
+    : path.join(__dirname, '..', 'tests', 'fixtures', 'feedback-smoke.js');
+  await win.webContents.executeJavaScript(fs.readFileSync(fixture, 'utf8'));
+  await win.webContents.executeJavaScript('window.__feedbackSmokePromise');
+  assert.equal(await win.webContents.executeJavaScript('window.__feedbackSmokeError'), null);
+  assert.equal(await win.webContents.executeJavaScript('window.__feedbackSmokePassed'), true);
+  console.log('Desktop offline navigation, tracker, three study plans, MCQ and offline/mocked feedback smoke tests passed (zero production submissions)');
 }
 app.whenReady().then(async () => {
   protocol.handle('hscapp', request => {

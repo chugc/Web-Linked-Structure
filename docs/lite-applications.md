@@ -1,6 +1,6 @@
 # CHUGC Study Portal Lite — ছোট system-library সংস্করণ
 
-**পূর্ণ apps অপরিবর্তিত**: [`study-portal-v1.0.0-beta.1`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.1)। আলাদা Lite release [`study-portal-lite-v1.0.0-beta.1`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1), download page https://chugc.cc.cd/android-app.html#lite-download । দুই প্যাকেজের exact measured size ও SHA-256 release-এর `BUILD-INFO.json`/`SHA256SUMS.txt`-এ থাকে; একটি archive-ও 12 MiB-এর বেশি হলে publisher ব্যর্থ হয়। এই budget dependency install size নয়।
+**পূর্ণ apps-এর পৃথক release**: [`study-portal-v1.0.0-beta.2`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)। আলাদা Lite release [`study-portal-lite-v1.0.0-beta.2`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2), download page https://chugc.cc.cd/android-app.html#lite-download । দুই প্যাকেজের exact measured size ও SHA-256 release-এর `BUILD-INFO.json`/`SHA256SUMS.txt`-এ থাকে; একটি archive-ও 12 MiB-এর বেশি হলে publisher ব্যর্থ হয়। এই budget dependency install size নয়।
 
 ## System components, সঙ্গে কী নেই
 
@@ -19,7 +19,7 @@ ZIP-এ নিজের ছোট executable, WebView2 **SDK adapter DLL/loader*
 
 ## নিরাপত্তা ও offline scope
 
-- Windows WebView2-এর virtual-host mapping `https://chugc.cc.cd/`-কে bundled `site/` folder-এ resolve করে; live homepage fetch নয়, admin/URL ACL/HTTP listener দরকার নেই। নিজের profile browser-এর cookies/progress শেয়ার করে না। Backend-এর বিদ্যমান CORS origin-ই ব্যবহৃত; allowlist বিস্তৃত করা হয়নি।
+- Windows WebView2-এর virtual-host mapping `https://chugc.cc.cd/`-কে bundled `site/` folder-এ resolve করে; live homepage fetch নয়, admin/URL ACL/HTTP listener দরকার নেই। নিজের profile browser-এর cookies/progress শেয়ার করে না। নতুন পৃথক CHUGC feedback service এই exact origin গ্রহণ করে; Windows renderer শুধু exact submit URL-এর POST/OPTIONS network request ছাড়ে।
 - Linux শুধু public static assets `127.0.0.1:19829`-এ serve করে। Host allowlist, root-bound path resolution, no directory listing, no write API ও symlink-escape rejection আছে। Profile app-data folder-এ, site root-এর মধ্যে নয়। Port occupied হলে fail closed; অন্য process-এর পেজকে app হিসেবে load করে না। পুরোনো Lite-ও একই port নিলে একসঙ্গে চলবে না।
 - দুটোতেই default-deny permissions, unsafe URI rejection ও user-initiated external navigation সাধারণ browser-এ। Windows host objects/web messaging বন্ধ; Linux কোনো script-message/native bridge register করে না। System renderer sandbox চালু; app root হিসেবে চালানো বা sandbox-disable-এর নির্দেশনা নেই। Linux CI-তে disposable host-এর AppArmor user-namespace restriction সরানো হয় যাতে প্রকৃত browser sandbox চলতে পারে; app-এ এই host command নেই।
 - বাংলা fonts, public reading pages, তিন routine, ১৩০-question MCQ/worksheet ও tracker offline। Feedback, ভিডিও, WhatsApp ও external portal online। Portal password কোথাও নেওয়া/সংরক্ষণ করা হয় না। Native test-এ Windows renderer external resource deny করে; Linux dead proxy দিয়ে non-loopback network unavailable করে।
@@ -43,12 +43,12 @@ node scripts/lite-release.cjs --check
 node --test tests/*.test.cjs
 python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
 desktop-lite/linux/build-deb.sh
-node scripts/lite-release.cjs --verify-linux desktop-lite/dist/CHUGC-Study-Portal-Lite-1.0.0-beta.1-linux.deb
-sudo apt install ./desktop-lite/dist/CHUGC-Study-Portal-Lite-1.0.0-beta.1-linux.deb
+node scripts/lite-release.cjs --verify-linux desktop-lite/dist/CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb
+sudo apt install ./desktop-lite/dist/CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb
 chugc-study-portal-lite
 ```
 
-`desktop-lite/smoke-checks.json` দুটো native wrapper এবং Chrome regression-এ একই test expressions সরবরাহ করে: bundled home/fonts, persistent physics chapter/theme, **তিনটি সাত দিনের routine**, **১৩০-question MCQ start/answer/submit/review**, worksheet, full+Lite links, শেষে tracker অক্ষত। একই profile দ্বিতীয় process-এ প্রথমে seed না করে persistence পড়তে হয়। Pure Python tests unsafe navigation, Host/DNS-rebinding, directory/traversal/symlink এবং write-API denial যাচাই করে। Signing/hardware/সব OS version-এর পূর্ণ QA বা accessibility certification দাবি নয়।
+`desktop-lite/smoke-checks.json` দুটো native wrapper এবং Chrome regression-এ একই test expressions সরবরাহ করে: bundled home/fonts, persistent physics chapter/theme, **তিনটি সাত দিনের routine**, **১৩০-question MCQ start/answer/submit/review**, worksheet, full+Lite links, feedback-এর actual blocked offline attempt ও mocked acceptance/quota/failure/edit retention, শেষে tracker অক্ষত। Shared `tests/fixtures/feedback-smoke.js` কেবল smoke mode-এ চলে; production submission হয় না। একই profile দ্বিতীয় process-এ প্রথমে seed না করে persistence পড়তে হয়। Pure Python tests unsafe navigation, Host/DNS-rebinding, directory/traversal/symlink এবং write-API denial যাচাই করে। Signing/hardware/সব OS version-এর পূর্ণ QA বা accessibility certification দাবি নয়।
 
 ## Immutable draft publication
 
@@ -57,4 +57,4 @@ chugc-study-portal-lite
 1. বর্তমান working branch push করে **Build lightweight desktop apps** ও website/native/browser checks green করুন।
 2. সেই exact branch/SHA-এ workflow dispatch `prepare_release=true` দিন। এটি দুই package পুনরায় test করে **draft prerelease** প্রস্তুত করে—automatic public publish নয়। Artifact reuse করে অন্য source-এর package publish করার shortcut নেই। পুরোনো unsafe `desktop-lite-publish.yml` সরানো হয়েছে।
 3. Draft-এর source SHA/run, ঠিক দুই package + `SHA256SUMS.txt`, `BUILD-INFO.json`, `TEST-RESULTS.json`, `START-HERE.txt` review করুন। Tag/release আগে থাকলে publisher ব্যর্থ হবে; assets কখনো clobber নয়। Rebuild-এ নতুন version দিন।
-4. সব relevant checks সফল হলে explicit Lite tag দিয়ে draft public করুন; PR merge/deployment-এর পর live download URLs verify করুন। Full release অপরিবর্তিত থাকবে। Release metadata-র byte sizes dependency downloads অন্তর্ভুক্ত করে না।
+4. সব relevant checks সফল হলে explicit Lite tag দিয়ে draft public করুন; PR merge/deployment-এর পর live download URLs verify করুন। আগের Full/Lite beta.1 releases অপরিবর্তিত থাকবে; বর্তমান Full beta.2-ও আলাদা contract/run-এ তৈরি হয়। Release metadata-র byte sizes dependency downloads অন্তর্ভুক্ত করে না।

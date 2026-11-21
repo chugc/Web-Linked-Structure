@@ -1,8 +1,8 @@
 'use strict';
 // Runs only on the default branch, with GitHub's short-lived job and OIDC tokens.
-const endpoint = 'https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/feedback';
-const audience = 'https://hsc2027.de5.net/feedback-processor';
-const repo = 'numb-netizen/Temp';
+const endpoint = 'https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback';
+const audience = 'https://chugc.cc.cd/study-feedback-processor';
+const repo = 'numb-netizen/Web-Linked-Structure';
 async function json(url, init = {}) {
   const res = await fetch(url, init);
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}`);
@@ -20,7 +20,7 @@ function isDeliveryContext(env = process.env) {
 }
 async function run() {
   // A fork's GITHUB_TOKEN cannot create issues in the owner repository, and its
-  // OIDC identity must not be allowed to drain the shared private queue.
+  // OIDC identity must not be allowed to drain this separately owned queue.
   if (!isDeliveryContext()) {
     console.log(`Feedback delivery belongs to ${repo}; this context is diagnostic-only. No token, queue or issue request was made.`);
     return {skipped: true, owner: repo};

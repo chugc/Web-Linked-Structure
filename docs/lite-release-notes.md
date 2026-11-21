@@ -1,6 +1,6 @@
 # CHUGC Study Portal Lite {{VERSION}}
 
-আগের Android/Windows/Linux **পূর্ণ অ্যাপ অপরিবর্তিত আছে**। এটি আলাদা ছোট **system-WebView** বিকল্প; Electron, Chromium বা ব্যক্তিগত .NET runtime bundle করা হয়নি।
+Full-এর পাশাপাশি নতুন feedback-সহ **Lite beta.2**। আগের Full ও Lite beta.1 releases অপরিবর্তিত আছে। এটি আলাদা ছোট **system-WebView** বিকল্প; Electron, Chromium বা ব্যক্তিগত .NET runtime bundle করা হয়নি।
 
 | প্যাকেজ | ডাউনলোড | প্রকৃত archive-এর মাপ |
 | --- | --- | --- |
@@ -25,6 +25,12 @@
 - Lite, full app, Android, পুরোনো HSC Lite ও browser-এর profile **আলাদা**। Automatic progress migration/sync নেই; পুরোনো progress রাখতে পুরোনো app/data মুছবেন না। Lite profile clear করলে নিজের স্থানীয় progress হারাবে।
 - নতুন site snapshot-এর জন্য নতুন Lite package লাগে; binary/site auto-update নেই। **ছোট archive মানেই dependencies-সহ মোট install size ছোট বা RAM কম—এমন নিশ্চয়তা নয়।**
 
+## সাইট ও অ্যাপের নিজস্ব feedback
+
+`feedback.html`-এ বিষয় ও বিবরণ পাঠালে GitHub account ছাড়াই গ্রহণের চেষ্টা হয়। **লেখা এই রিপোর public GitHub Issue হবে**—ব্যক্তিগত তথ্য, ফোন/রোল/পাসওয়ার্ড বা নিরাপত্তার দুর্বলতা দেবেন না। অ্যাপ হলে Full/Lite, version ও OS জানান। ইন্টারনেট ও JavaScript লাগে; পুরো CHUGC সাইট/অ্যাপ মিলিয়ে ঘণ্টায় ৫টি গ্রহণ হয়। Issue delivery সাধারণত ১৫ মিনিট অন্তর, GitHub বিলম্ব হতে পারে। Offline/ব্যর্থতায় লেখা থাকে; acknowledgement হারালে আবার পাঠানোয় duplicate হতে পারে। নিরাপত্তা রিপোর্ট শুধু https://github.com/numb-netizen/Temp/security/advisories/new (একই মালিকের আগে থেকে সক্রিয় Temp private পথ; login প্রয়োজন)।
+
+নতুন private `study_feedback_queue`/`study-feedback` service ও এই রিপোর exact signed main worker ব্যবহৃত; Temp-এর পুরোনো queue/function/records/worker অপরিবর্তিত। পুরোনো beta.1 bundled form পুরোনো Temp পথে যেতে পারে—এই নতুন beta.2 বা https://chugc.cc.cd/feedback.html ব্যবহার করুন। Native smoke-এ real network-blocked offline request ও **mocked** accepted/quota/server/network failure পরীক্ষা হয়; production test Issue/submission নয়। Tracker/quiz উত্তর বা credentials পাঠানো হয় না।
+
 ## যাচাই ও উৎস
 
 `SHA256SUMS.txt` দুই package এবং public metadata-এর hash রাখে। `BUILD-INFO.json`-এ প্রকৃত byte size, exact source/run ও runtime requirements। `START-HERE.txt`-এ install/data নির্দেশনা। Windows ZIP-এর WebView2 SDK adapter/loader ছাড়া browser engine ও framework runtime বিতরণ করা হয়নি; SDK license এবং bundled fonts-এর license সঙ্গে আছে।
@@ -33,4 +39,5 @@
 - Build and native tests: {{RUN_URL}}
 - এই immutable prerelease: {{RELEASE_URL}}
 - Download page: https://chugc.cc.cd/android-app.html#lite-download
-- Full apps (অপরিবর্তিত): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.1
+- Full apps (পৃথক beta.2): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2
+- আগের Lite beta.1 (অপরিবর্তিত): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1

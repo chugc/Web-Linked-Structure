@@ -1,6 +1,6 @@
 {
   "name": "chugc-study-portal",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "CHUGC Study Portal — the chugc.cc.cd offline study companion for Windows and Linux",
   "author": "CHUGC Study Portal contributors",
   "license": "GPL-3.0-or-later",
@@ -39,6 +39,10 @@
       {
         "from": "../LICENSE",
         "to": "LICENSE-GPL-3.0.txt"
+      },
+      {
+        "from": "../tests/fixtures/feedback-smoke.js",
+        "to": "feedback-smoke.js"
       }
     ],
     "win": {

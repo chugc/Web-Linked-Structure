@@ -31,6 +31,9 @@ jobs:
       - run: node scripts/lite-release.cjs --check
       - run: node --test tests/*.test.cjs
       - run: python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
+      - name: Verify deployed feedback CORS and anonymous denial without submitting or reading messages
+        if: github.event_name == 'workflow_dispatch' && inputs.prepare_release
+        run: node scripts/check-feedback-service.cjs
 
   linux:
     needs: validate

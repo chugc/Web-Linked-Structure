@@ -2,10 +2,15 @@ name: Package CHUGC Study Portal
 
 on:
   push:
-    # A version change on a working branch prepares a draft, never a public release.
+    # Validate/package a version change; draft creation needs explicit dispatch.
     branches-ignore: [main]
     paths: ['data/app-release.json', '.github/workflows/app-release.yml']
   workflow_dispatch:
+    inputs:
+      prepare_release:
+        description: Prepare an immutable DRAFT after all native package tests
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,6 +31,9 @@ jobs:
       - run: node scripts/app-release.cjs --check
       - run: node --test tests/*.test.cjs
       - run: python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
+      - name: Verify deployed feedback CORS and anonymous denial without submitting or reading messages
+        if: github.event_name == 'workflow_dispatch' && inputs.prepare_release
+        run: node scripts/check-feedback-service.cjs
 
   android:
     needs: validate
@@ -137,6 +145,7 @@ jobs:
           retention-days: 30
 
   draft:
+    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.event_name == 'workflow_dispatch' && inputs.prepare_release
     needs: [validate, android, desktop]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

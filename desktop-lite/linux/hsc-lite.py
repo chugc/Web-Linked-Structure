@@ -19,7 +19,7 @@ except (ImportError, ValueError) as ex:
     sys.exit('Install the system dependencies with apt: python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1.\n' + str(ex))
 
 PRODUCT = 'CHUGC Study Portal Lite'
-VERSION = '1.0.0-beta.1'
+VERSION = '1.0.0-beta.2'
 ROOT = pathlib.Path(__file__).resolve().parent / 'site'
 
 
@@ -59,7 +59,7 @@ class Window(Gtk.Window):
         self.add(box)
         if args.smoke:
             self.checks = json.loads((ROOT.parent / 'smoke-checks.json').read_text())
-            if len(self.checks) < 7:
+            if len(self.checks) < 8:
                 raise RuntimeError('Offline smoke checks missing')
             self.web.connect('load-changed', self.smoke_loaded)
             self.web.connect('load-failed', self.load_failed)
@@ -136,14 +136,40 @@ class Window(Gtk.Window):
         if event != WebKit2.LoadEvent.FINISHED or self.busy:
             return
         self.busy = True
+        self.attempt = 0
+        setup = self.checks[self.stage].get('setup')
+        if setup:
+            if setup != 'feedback-smoke.js':
+                self.fail('Unknown smoke fixture')
+                return
+            view.run_javascript((ROOT.parent / setup).read_text(), None, self.smoke_setup, None)
+        else:
+            self.check_current()
+
+    def smoke_setup(self, view, result, _):
+        try:
+            view.run_javascript_finish(result)
+            self.check_current()
+        except Exception as ex:
+            self.fail(ex)
+
+    def check_current(self):
         expression = self.checks[self.stage]['check']
         if self.stage == 0 and self.args.verify_persistence:
             expression = "localStorage.getItem('hsc2027:physics:0') === '1' && localStorage.getItem('site:theme') === 'dark'"
-        view.run_javascript(expression, None, self.checked, None)
+        self.web.run_javascript(expression, None, self.checked, None)
+        return False
 
     def checked(self, view, result, _):
         try:
-            if not view.run_javascript_finish(result).get_js_value().to_boolean():
+            value = view.run_javascript_finish(result).get_js_value()
+            if value.is_string():
+                raise RuntimeError(value.to_string())
+            if not value.to_boolean():
+                if self.checks[self.stage].get('setup') and self.attempt < 240:
+                    self.attempt += 1
+                    GLib.timeout_add(50, self.check_current)
+                    return
                 raise RuntimeError(self.checks[self.stage]['name'] + ' failed')
             self.passed.append(self.checks[self.stage]['name'])
             print('PASS:', self.passed[-1], flush=True)

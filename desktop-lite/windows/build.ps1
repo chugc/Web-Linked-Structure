@@ -26,6 +26,7 @@ if (-not $license) { throw 'The original WebView2 SDK license must accompany its
 Copy-Item $license.FullName (Join-Path $out 'WEBVIEW2-SDK-LICENSE.txt')
 Copy-Item site (Join-Path $out 'site') -Recurse
 Copy-Item desktop-lite/smoke-checks.json $out
+Copy-Item tests/fixtures/feedback-smoke.js $out
 Copy-Item desktop-lite/START-HERE.txt $out
 Copy-Item LICENSE (Join-Path $out 'LICENSE-GPL-3.0.txt')
 node scripts/lite-release.cjs --verify-windows $out

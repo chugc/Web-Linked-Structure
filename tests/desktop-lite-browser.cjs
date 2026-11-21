@@ -20,10 +20,15 @@ const BASE = 'http://127.0.0.1:8765/';
         for (let i = 0; i < checks.length; i++) {
           await page.goto(BASE + checks[i].page);
           const expression = restart && i === 0 ? "localStorage.getItem('hsc2027:physics:0') === '1' && localStorage.getItem('site:theme') === 'dark'" : checks[i].check;
+          if (checks[i].setup) {
+            await page.addScriptTag({path:path.join(__dirname, 'fixtures', checks[i].setup)});
+            await page.waitForFunction('window.__feedbackSmokeError || window.__feedbackSmokePassed === true');
+          }
           assert.equal(await page.evaluate(expression), true, checks[i].name);
         }
         assert.deepEqual(errors, []);
-        assert.deepEqual(external, [], 'bundled Lite features make no external request');
+        assert.deepEqual(external, ['https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit'],
+          'only the intentional offline feedback probe was attempted, intercepted and aborted; no production submission');
         console.log(`PASS shared native Lite smoke expressions; process restart = ${restart}`);
       } finally { await context.close(); }
     }

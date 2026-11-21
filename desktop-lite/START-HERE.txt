@@ -1,4 +1,4 @@
-CHUGC Study Portal Lite 1.0.0-beta.1
+CHUGC Study Portal Lite 1.0.0-beta.2
 ==================================
 
 This small download does NOT contain Chromium/Electron, a .NET runtime or WebKit.
@@ -21,7 +21,7 @@ WINDOWS (x64)
 LINUX
 Use the .deb on Ubuntu 24.04 / Debian 12+ with the required system packages:
 Python 3, PyGObject, GTK 3 and WebKitGTK 4.1 (2.40+).
-  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.1-linux.deb
+  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb
 Then run chugc-study-portal-lite from the menu or terminal.
 The first dependency installation may need internet and substantially more disk
 space than this small app package. Other distributions cannot install .deb directly.
@@ -43,8 +43,20 @@ Linux profile: $XDG_DATA_HOME/chugc-study-portal-lite (normally ~/.local/share/.
 The smaller download does not guarantee lower RAM use or a smaller total install
 when system dependencies are missing.
 
+FEEDBACK (BETA.2)
+Use the in-app feedback page or https://chugc.cc.cd/feedback.html . Internet and
+JavaScript are required; no GitHub login is needed to submit. Your title/body
+will be PUBLIC Issues in numb-netizen/Web-Linked-Structure. Do not include personal
+data, passwords or security vulnerabilities. The whole CHUGC site/apps share a
+five-per-hour limit; queued Issues are processed about every 15 minutes (may delay).
+On failure the text remains; retrying after a lost response can enqueue duplicates.
+Security reports: https://github.com/numb-netizen/Temp/security/advisories/new
+(already-enabled same-owner private Temp route; GitHub login required).
+Temp's old queue/worker and all beta.1 releases
+are unchanged. Older bundled forms may still use that old destination.
+
 Source, checksums and platform requirements:
-https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1
+https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2
 https://chugc.cc.cd/android-app.html#lite-download
 
 License: GPL-3.0 for the application source; third-party SDK/system

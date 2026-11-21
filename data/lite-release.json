@@ -1,19 +1,19 @@
 {
   "productName": "CHUGC Study Portal Lite",
-  "version": "1.0.0-beta.1",
-  "tag": "study-portal-lite-v1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
+  "tag": "study-portal-lite-v1.0.0-beta.2",
   "repository": "numb-netizen/Web-Linked-Structure",
   "maxPackageBytes": 12582912,
   "windows": {
-    "file": "CHUGC-Study-Portal-Lite-1.0.0-beta.1-windows-x64.zip",
+    "file": "CHUGC-Study-Portal-Lite-1.0.0-beta.2-windows-x64.zip",
     "assemblyName": "CHUGC-Study-Portal-Lite",
     "framework": "net48",
     "arch": "x64"
   },
   "linux": {
-    "file": "CHUGC-Study-Portal-Lite-1.0.0-beta.1-linux.deb",
+    "file": "CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb",
     "packageName": "chugc-study-portal-lite",
-    "debianVersion": "1.0.0~beta.1",
+    "debianVersion": "1.0.0~beta.2",
     "architecture": "all"
   }
 }
