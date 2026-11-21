@@ -1,25 +1,43 @@
 name: Deliver site feedback to GitHub Issues
+
+# This repository consumes the shared feedback service, but is NOT its queue owner.
+# The authorized scheduled processor is numb-netizen/Temp. Do not duplicate its cron
+# or broaden the server's OIDC allowlist to silence unauthorized-fork failures.
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
+
 permissions:
   contents: read
-  issues: write
-  id-token: write
+
 concurrency:
   group: feedback-issues
   cancel-in-progress: false
+
 jobs:
-  deliver:
-    if: github.ref == 'refs/heads/main'
+  diagnostic:
+    if: github.repository != 'numb-netizen/Temp' || github.ref != 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Publish queued feedback
+      - name: Explain shared queue ownership without requesting tokens or queue data
+        run: node scripts/process-feedback.cjs
+
+  deliver:
+    if: github.repository == 'numb-netizen/Temp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish queued feedback only from the authorized owner
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/process-feedback.cjs

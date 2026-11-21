@@ -36,7 +36,18 @@ test('GitHub Actions OIDC verifies signature, identity, workflow, audience and e
   const token = payload => { const h=Buffer.from(JSON.stringify({alg:'RS256',kid:'test'})).toString('base64url'), p=Buffer.from(JSON.stringify(payload)).toString('base64url'), data=h+'.'+p; return data+'.'+createSign('RSA-SHA256').update(data).sign(privateKey).toString('base64url'); };
   const req = t => new Request(root+'queue',{headers:{authorization:'Bearer '+t}});
   assert.equal(await verifyActions(req(token(claims)),jwks),true);
-  for (const update of [{ref:'refs/heads/other'},{aud:'wrong'},{repository:'other/repo'},{workflow_ref:'other'},{event_name:'push'},{exp:now-1},{iat:now-901}]) assert.equal(await verifyActions(req(token({...claims,...update})),jwks),false);
+  for (const update of [{ref:'refs/heads/other'},{aud:'wrong'},{repository:'other/repo'},
+    {repository:'numb-netizen/Web-Linked-Structure', workflow_ref:'numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main'},
+    {workflow_ref:'other'},{event_name:'push'},{exp:now-1},{iat:now-901}]) assert.equal(await verifyActions(req(token({...claims,...update})),jwks),false);
+  let databaseCalls = 0;
+  const wrongRepository = req(token({...claims, repository:'numb-netizen/Web-Linked-Structure',
+    workflow_ref:'numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main'}));
+  const unauthorized = await handle(wrongRepository, env, async (...args) => {
+    if (String(args[0]).endsWith('/.well-known/jwks')) return jwks();
+    databaseCalls++; throw Error('Must not read the private queue');
+  });
+  assert.equal(unauthorized.status, 401);
+  assert.equal(databaseCalls, 0, 'the copied scheduler has no queue access; do not broaden the OIDC allowlist');
   const parts=token(claims).split('.'); parts[2]=parts[2].slice(0,-4)+'AAAA';
   assert.equal(await verifyActions(req(parts.join('.')),jwks),false);
 });
@@ -51,6 +62,8 @@ test('issue processor creates once, recovers after mark failure, and marks deliv
   const item = {id:'aabbccdd-1234-4567-8901-123456789abc', title:'Hello', body:'@someone <b>hello</b>', created_at:'2026-01-01T00:00:00Z'};
   const calls = [], created = [];
   let existing = false;
+  Object.assign(process.env, {GITHUB_REPOSITORY:'numb-netizen/Temp', GITHUB_REF:'refs/heads/main',
+    GITHUB_WORKFLOW_REF:'numb-netizen/Temp/.github/workflows/feedback-issues.yml@refs/heads/main', GITHUB_EVENT_NAME:'schedule'});
   process.env.ACTIONS_ID_TOKEN_REQUEST_URL = 'https://oidc.example/token';
   process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN = 'test-only'; process.env.GITHUB_TOKEN = 'test-only';
   global.fetch = async (url, options={}) => {

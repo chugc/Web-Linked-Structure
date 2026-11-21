@@ -86,7 +86,7 @@ test('complex class-routine cells explicitly identify the applicable day, class,
 test('pull requests run the complete browser suite, including all-page default accessibility rules', () => {
   const workflow = read('.github/workflows/site-tests.yml'), browser = read('tests/accessibility-browser.cjs');
   assert.match(workflow, /\n  pull_request:\n/);
-  assert.match(workflow, /for suite in android web-linked galaxy text-motion study-routines bangla-mcq accessibility/);
+  assert.match(workflow, /for suite in android web-linked galaxy text-motion study-routines bangla-mcq desktop-lite accessibility/);
   assert.match(browser, /readdirSync/);
   assert.match(browser, /'target-size':\{enabled:true\}/);
   assert.doesNotMatch(browser, /runOnly:/, 'do not silently omit heading, landmark and other best-practice checks');

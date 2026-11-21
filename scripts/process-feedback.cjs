@@ -13,7 +13,18 @@ function safeText(s) {
   return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/([\\`*_{}\[\]()#+\-.!|])/g,'\\$1').replace(/@/g,'@\u200b');
 }
+function isDeliveryContext(env = process.env) {
+  return env.GITHUB_REPOSITORY === repo && env.GITHUB_REF === 'refs/heads/main'
+    && env.GITHUB_WORKFLOW_REF === `${repo}/.github/workflows/feedback-issues.yml@refs/heads/main`
+    && ['schedule', 'workflow_dispatch'].includes(env.GITHUB_EVENT_NAME);
+}
 async function run() {
+  // A fork's GITHUB_TOKEN cannot create issues in the owner repository, and its
+  // OIDC identity must not be allowed to drain the shared private queue.
+  if (!isDeliveryContext()) {
+    console.log(`Feedback delivery belongs to ${repo}; this context is diagnostic-only. No token, queue or issue request was made.`);
+    return {skipped: true, owner: repo};
+  }
   const tokenUrl = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
   tokenUrl.searchParams.set('audience', audience);
   const oidc = await json(tokenUrl, {headers:{Authorization:'Bearer '+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}});
@@ -38,4 +49,4 @@ async function run() {
   console.log(`Processed ${queue.length} queued feedback item(s).`);
 }
 if (require.main === module) run().catch(error=>{ console.error(error.message); process.exitCode=1; });
-module.exports = {safeText,run};
+module.exports = {safeText,isDeliveryContext,run};

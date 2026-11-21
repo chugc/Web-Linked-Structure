@@ -1,36 +1,49 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
+# Names and Debian metadata come from the same version contract as the site/CI.
+mapfile -t meta < <(node -e 'const c=require("./data/lite-release.json"); for(const v of [c.linux.packageName,c.linux.debianVersion,c.linux.file]) console.log(v)')
+pkg="${meta[0]}"; version="${meta[1]}"; file="${meta[2]}"
 out="${1:-desktop-lite/dist}"
 mkdir -p "$out"
 out="$(realpath "$out")"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-mkdir -p "$tmp/DEBIAN" "$tmp/opt/hsc-2027-lite/site" "$tmp/usr/bin" "$tmp/usr/share/applications" "$tmp/usr/share/icons/hicolor/256x256/apps"
-cp -a site/. "$tmp/opt/hsc-2027-lite/site/"
-cp desktop-lite/linux/{hsc-lite.py,policy.py} "$tmp/opt/hsc-2027-lite/"
-chmod 755 "$tmp/opt/hsc-2027-lite/hsc-lite.py"
-ln -s /opt/hsc-2027-lite/hsc-lite.py "$tmp/usr/bin/hsc-2027-lite"
-cp desktop/build-resources/icon.png "$tmp/usr/share/icons/hicolor/256x256/apps/hsc-2027-lite.png"
-cat > "$tmp/DEBIAN/control" <<'CONTROL'
-Package: hsc-2027-lite
-Version: 0.2.1~beta1
+app="$tmp/opt/$pkg"
+mkdir -p "$tmp/DEBIAN" "$app/site" "$tmp/usr/bin" "$tmp/usr/share/applications" \
+  "$tmp/usr/share/icons/hicolor/256x256/apps" "$tmp/usr/share/doc/$pkg"
+cp -a site/. "$app/site/"
+cp desktop-lite/linux/{hsc-lite.py,policy.py,server.py} "$app/"
+cp desktop-lite/smoke-checks.json "$app/"
+cp desktop-lite/START-HERE.txt "$tmp/usr/share/doc/$pkg/"
+cp LICENSE "$tmp/usr/share/doc/$pkg/copyright"
+chmod 755 "$app/hsc-lite.py"
+ln -s "/opt/$pkg/hsc-lite.py" "$tmp/usr/bin/$pkg"
+cp desktop/build-resources/icon.png "$tmp/usr/share/icons/hicolor/256x256/apps/$pkg.png"
+cat > "$tmp/DEBIAN/control" <<CONTROL
+Package: $pkg
+Version: $version
 Section: education
 Priority: optional
 Architecture: all
-Maintainer: HSC 2027 study site
-Depends: python3, python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1
-Description: HSC 2027 study companion (system WebKit)
- Offline study pages and tracker using the system WebKitGTK browser engine.
+Maintainer: CHUGC Study Portal contributors
+Homepage: https://github.com/numb-netizen/Web-Linked-Structure
+Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 (>= 2.40)
+Installed-Size: $(du -sk "$tmp/opt" "$tmp/usr" | awk '{s+=$1} END {print s}')
+Description: CHUGC Study Portal Lite (system WebKitGTK)
+ Offline Bengali study pages, chapter tracker, three study routines and MCQ.
+ Uses shared system Python, GTK and WebKitGTK, not a bundled browser engine.
 CONTROL
-cat > "$tmp/usr/share/applications/hsc-2027-lite.desktop" <<'DESKTOP'
+cat > "$tmp/usr/share/applications/$pkg.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=HSC 2027 Lite
-Comment=Offline study companion
-Exec=hsc-2027-lite
-Icon=hsc-2027-lite
+Name=CHUGC Study Portal Lite
+Comment=Offline Bengali study companion using system WebKitGTK
+Exec=$pkg
+Icon=$pkg
 Categories=Education;
 Terminal=false
+StartupNotify=true
 DESKTOP
-dpkg-deb --root-owner-group -Zxz --build "$tmp" "$out/HSC-2027-Lite-0.2.1-beta-linux.deb"
+# No maintainer scripts, automatic downloads, custom apt sources or root launcher.
+dpkg-deb --root-owner-group -Zxz --build "$tmp" "$out/$file"

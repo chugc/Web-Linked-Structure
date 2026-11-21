@@ -1,0 +1,37 @@
+[
+  {
+    "page": "index.html",
+    "name": "bundled homepage and local progress seed",
+    "check": "(() => { if (!document.title.includes('HSC 2027') || !document.querySelector('main')) return false; localStorage.setItem('hsc2027:physics:0','1'); localStorage.setItem('site:theme','dark'); return true; })()"
+  },
+  {
+    "page": "tracker.html",
+    "name": "persistent tracker and theme",
+    "check": "localStorage.getItem('hsc2027:physics:0') === '1' && document.querySelector('[data-subject=physics][data-chapter=\"0\"]').classList.contains('done') && document.documentElement.dataset.theme === 'dark'"
+  },
+  {
+    "page": "routine.html",
+    "name": "all three study plans",
+    "check": "['science','arts','commerce'].every(id => { const tab=document.querySelector('#routine-tab-'+id); tab.click(); return tab.getAttribute('aria-selected') === 'true' && !document.getElementById(id).hidden && document.querySelectorAll('#'+id+' .study-week-table tbody tr').length === 7; })"
+  },
+  {
+    "page": "bangla.html",
+    "name": "130-question MCQ answer, submit and review",
+    "check": "(() => { if (!window.HSC_BANGLA_MCQ_BANK || HSC_BANGLA_MCQ_BANK.questions.length !== 130) return false; document.querySelector('#mcq-open').click(); const count=document.querySelector('#mcq-count'); count.value='5'; count.dispatchEvent(new Event('change')); document.querySelector('#mcq-start').click(); const radio=document.querySelector('#mcq-options input'); if (!radio) return false; radio.click(); document.querySelector('#mcq-submit').click(); document.querySelector('#mcq-confirm-yes').click(); const review=document.querySelector('.mcq-review-item'); if (!review) return false; review.querySelector('summary').click(); return !document.querySelector('#mcq-result').hidden && document.querySelectorAll('.mcq-review-item').length === 5 && review.open; })()"
+  },
+  {
+    "page": "assets/bangla-mcq-sheet.html",
+    "name": "offline 130-question reading sheet",
+    "check": "(() => { const answer=document.querySelector('.sheet-answer'); if (!answer) return false; answer.querySelector('summary').click(); return document.querySelectorAll('.sheet-question').length === 130 && answer.open; })()"
+  },
+  {
+    "page": "android-app.html",
+    "name": "full and Lite download links",
+    "check": "document.querySelectorAll('a.android-download,a.windows-download,a.linux-download').length === 3 && document.querySelectorAll('a.windows-lite-download,a.linux-lite-download').length === 2"
+  },
+  {
+    "page": "tracker.html",
+    "name": "chapter progress preserved after quiz and navigation",
+    "check": "localStorage.getItem('hsc2027:physics:0') === '1' && document.querySelector('[data-subject=physics][data-chapter=\"0\"]').classList.contains('done') && document.documentElement.dataset.theme === 'dark'"
+  }
+]
