@@ -104,6 +104,10 @@ without internet. The no-JS fallback is a public Issue link requiring GitHub log
    private reporting is enabled by an authorized maintainer. Never advertise a
    disabled private route or use public Issues for sensitive reports.
 4. Verify new function metadata and RLS/grants without reading feedback contents.
+   Release preparation also runs `scripts/check-feedback-service.cjs` from CI:
+   real OPTIONS for all five exact native/web origins, no CORS for an untrusted
+   origin, and anonymous queue GET must return 401. It sends no submit POST or
+   credential and does not read messages. Failure blocks draft creation.
    Build and test new immutable Full/Lite beta.2 packages; publish only after all
    native/emulator/website checks pass. Never replace the public beta.1 files.
 5. Merge the checked source, let Pages deploy, verify pinned public downloads and
