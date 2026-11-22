@@ -144,7 +144,10 @@ def provision(key, password):
     if not old and names.intersection({KEY_SECRET, PASSWORD_SECRET}):
         raise SigningError("Signing secrets already exist without a pinned public fingerprint. Review them manually; refusing overwrite.")
     # Pin first: an interrupted setup can only be resumed with this SAME key.
-    run(["gh", "variable", "set", FINGERPRINT_VAR, "--repo", REPO, "--env", ENVIRONMENT, "--body", sha])
+    # Use stable REST support: gh 2.23 has no `gh variable` command.
+    variable_url = f"{base}/variables" + (f"/{FINGERPRINT_VAR}" if old else "")
+    run(["gh", "api", "--method", "PATCH" if old else "POST", variable_url, "--input", "-"],
+        data=json.dumps({"name": FINGERPRINT_VAR, "value": sha}).encode())
     run(["gh", "secret", "set", PASSWORD_SECRET, "--repo", REPO, "--env", ENVIRONMENT], data=password.encode())
     run(["gh", "secret", "set", KEY_SECRET, "--repo", REPO, "--env", ENVIRONMENT], data=base64.b64encode(key.read_bytes()))
     print("Protected Android signing secrets configured. Public certificate SHA-256: " + sha)
