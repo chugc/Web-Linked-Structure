@@ -5,3 +5,11 @@ __pycache__/
 
 # Installer/checksum staging belongs in CI artifacts and GitHub Releases, not Git.
 /release/
+/unsigned-candidate/
+
+# Defense in depth: permanent signing keys must live outside this checkout.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
