@@ -134,12 +134,23 @@ class SigningTests(unittest.TestCase):
             with patch.object(signing, 'certificate', return_value=DER), patch.object(signing, 'check_environment'), patch.object(signing, 'gh_json', side_effect=[None, {'secrets': []}]), patch.object(signing, 'run') as child, contextlib.redirect_stdout(io.StringIO()) as output:
                 signing.provision(key, 'local-password')
                 calls = child.call_args_list
-                self.assertEqual(calls[0].args[0][:3], ['gh', 'variable', 'set'])
-                self.assertIn(SHA, calls[0].args[0])
+                self.assertEqual(calls[0].args[0][:4], ['gh', 'api', '--method', 'POST'])
+                self.assertEqual(calls[0].args[0][-2:], ['--input', '-'])
+                self.assertEqual(json.loads(calls[0].kwargs['data']), {'name': signing.FINGERPRINT_VAR, 'value': SHA})
                 self.assertEqual(calls[1].kwargs['data'], b'local-password')
                 self.assertEqual(calls[2].kwargs['data'], base64.b64encode(b'encrypted-fixture'))
                 self.assertNotIn('local-password', output.getvalue())
                 self.assertNotIn('encrypted-fixture', output.getvalue())
+
+    def test_same_key_resume_patches_public_variable_using_legacy_gh_compatible_rest(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            key = Path(temporary) / 'key.p12'
+            key.write_bytes(b'encrypted-fixture')
+            with patch.object(signing, 'certificate', return_value=DER), patch.object(signing, 'check_environment'), patch.object(signing, 'gh_json', side_effect=[{'value': SHA}, {'secrets': [{'name': signing.KEY_SECRET}]}]), patch.object(signing, 'run') as child, contextlib.redirect_stdout(io.StringIO()):
+                signing.provision(key, 'local-password')
+                self.assertEqual(child.call_args_list[0].args[0][:4], ['gh', 'api', '--method', 'PATCH'])
+                self.assertTrue(child.call_args_list[0].args[0][4].endswith('/variables/' + signing.FINGERPRINT_VAR))
+                self.assertEqual(json.loads(child.call_args_list[0].kwargs['data'])['value'], SHA)
 
     def test_private_key_entry_required_not_a_public_certificate_only(self):
         with patch.object(signing, 'keytool', return_value='keytool'), patch.object(signing, 'run', return_value=b'trustedCertEntry'):
