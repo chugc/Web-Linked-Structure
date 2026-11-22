@@ -1,0 +1,60 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const workflow = read('.github/workflows/android-signing.yml');
+const job = name => workflow.split(`\n  ${name}:\n`)[1].split(/\n  [a-z][a-z-]+:\n/)[0];
+
+test('permanent Android key is restricted to manually dispatched own-main protected job', () => {
+  const sign = job('sign');
+  for (const clause of ["github.repository == 'numb-netizen/Web-Linked-Structure'", "github.ref == 'refs/heads/main'", "github.event_name == 'workflow_dispatch'", 'environment: android-signing', 'needs: [check, release-test]']) assert.ok(sign.includes(clause), clause);
+  assert.ok(job('check').includes('check-environment'), 'missing environment must fail before the secret job can auto-create one');
+  assert.ok(workflow.includes('secrets.ANDROID_SIGNING_KEYSTORE_BASE64'));
+  assert.ok(workflow.includes('secrets.ANDROID_SIGNING_PASSWORD'));
+  assert.ok(workflow.includes('vars.ANDROID_SIGNING_CERT_SHA256'));
+  for (const name of ['check', 'release-test', 'install', 'draft']) assert.doesNotMatch(job(name), /\$\{\{\s*secrets\./, `${name} must not receive private signing material`);
+  assert.doesNotMatch(sign, /gradlew|npm ci|smoke-sign|create-key/);
+  assert.doesNotMatch(workflow, /pull_request_target|--clobber|--draft=false/);
+});
+
+test('release signing preserves tested payload, rejects debug/identity/certificate mismatch and uploads public files only', () => {
+  const script = read('scripts/android_signing.py');
+  for (const required of ['PrivateKeyEntry', 'outside_checkout', 'CHUGC_KEY_PASSWORD']) assert.ok(script.includes(required), required);
+  for (const required of ['refusing unsigned/debug fallback', 'application-debuggable', 'android:(?:debuggable|testOnly)', 'Duplicate APK ZIP entries', 'Signing changed the tested APK payload', 'pinned public fingerprint', 'v1-signing-enabled', 'v2-signing-enabled', 'TemporaryDirectory', 'no test APKs or private keys']) assert.ok(script.includes(required), required);
+  const sign = job('sign');
+  assert.match(sign, /path: \|\n\s+release\/android-signed\/\*-android-release\.apk/);
+  assert.doesNotMatch(sign, /path: release\/?\s*$/m);
+  assert.match(sign, /ANDROID-SIGNING-CERT\.der/);
+  assert.match(sign, /certificate_sha256/);
+  assert.match(job('install'), /needs\.sign\.outputs\.certificate_sha256/);
+});
+
+test('real non-debuggable release instrumentation is offline-enforced before signing and actual signed install is gated before draft', () => {
+  assert.ok(job('release-test').includes('-PinstrumentationBuildType=release testReleaseUnitTest assembleRelease assembleReleaseAndroidTest'));
+  const gradle = read('android/app/build.gradle');
+  assert.match(gradle, /testBuildType providers\.gradleProperty\('instrumentationBuildType'\)\.getOrElse\('debug'\)/);
+  assert.match(gradle, /release\s*\{\s*debuggable false/);
+  const offline = read('android/ci/release-signing-test.sh');
+  assert.ok(offline.indexOf('svc wifi disable') < offline.indexOf('am instrument'));
+  assert.ok(offline.indexOf('svc data disable') < offline.indexOf('am instrument'));
+  for (const token of ['smoke-sign', 'OfflineSiteTest', 'requireOffline true', 'INSTRUMENTATION_FAILED', 'RELEASE-TEST-RESULTS.json']) assert.ok(offline.includes(token), token);
+  assert.match(read('android/ci/signed-install-test.sh'), /run-as bd\.edu\.chugc\.studyportal/);
+  assert.ok(job('install').includes('signed-install-test.sh'));
+  assert.match(job('draft'), /needs: \[sign, install\]/);
+  assert.match(job('draft'), /inputs\.prepare_signed_draft/);
+  assert.match(job('draft'), /--target "\$GITHUB_SHA" --draft --prerelease/);
+  assert.match(job('draft'), /refusing to overwrite/);
+  assert.match(job('draft'), /android-signed/);
+});
+
+test('public instructions do not pretend keys were provisioned, packages signed, or old debug data migrates', () => {
+  const docs = read('docs/android-signing.md');
+  for (const required of ['এখনো signed release প্রকাশিত হয়নি', 'create-key', 'provision', 'main', '16', 'backup', '403', 'Windows', 'Linux', 'Play Protect', 'আনইনস্টল', 'private key', 'দুটি environment secret']) assert.ok(docs.includes(required), required);
+  const readme = read('README.md');
+  assert.ok(readme.includes('docs/android-signing.md'));
+  // Existing published source contracts/links and honest warnings stay unchanged.
+  assert.match(require('../data/app-release.json').android.file, /-android-debug\.apk$/);
+  assert.ok(read('site/android-app.html').includes('debug-signed ও debuggable APK'));
+  for (const extension of ['*.jks', '*.keystore', '*.p12', '*.pfx', '*.key']) assert.ok(read('.gitignore').includes(extension));
+});

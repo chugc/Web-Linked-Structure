@@ -1,0 +1,205 @@
+name: Verify and sign Android release
+
+on:
+  push:
+    paths: ['android/**', 'scripts/android_signing.py', 'tests/android_signing_test.py', 'tests/android-signing.test.cjs', '.github/workflows/android-signing.yml']
+  pull_request:
+    paths: ['android/**', 'scripts/android_signing.py', 'tests/android_signing_test.py', 'tests/android-signing.test.cjs', '.github/workflows/android-signing.yml']
+  workflow_dispatch:
+    inputs:
+      prepare_signed_draft:
+        description: Prepare a NEW signed Android draft after protected signing and native tests
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-signing-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    permissions:
+      contents: read
+      deployments: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: node --test tests/*.test.cjs
+      - run: python3 -m unittest discover -s tests -p 'android_signing_test.py' -v
+      - name: Refuse missing or permissive signing environment before any secret job
+        if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/android_signing.py check-environment
+
+  release-test:
+    needs: check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    # This job has NO environment or signing secrets. Never upload test-signed APKs.
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - name: Install Android SDK components
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Build unsigned non-debuggable release and release-targeted instrumentation
+        working-directory: android
+        run: ./gradlew --no-daemon -PinstrumentationBuildType=release testReleaseUnitTest assembleRelease assembleReleaseAndroidTest
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test release payload offline with a throwaway key, never a production key
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash android/ci/release-signing-test.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-tested-unsigned-candidate
+          path: |
+            unsigned-candidate/app-release-unsigned.apk
+            unsigned-candidate/RELEASE-TEST-RESULTS.json
+          if-no-files-found: error
+          retention-days: 7
+
+  sign:
+    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    needs: [check, release-test]
+    environment: android-signing
+    outputs:
+      certificate_sha256: ${{ steps.sign.outputs.certificate_sha256 }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install signer before making secrets available
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: android-tested-unsigned-candidate
+          path: unsigned-candidate
+      - name: Sign exact tested release, pin certificate and erase temporary key
+        id: sign
+        env:
+          ANDROID_SIGNING_KEYSTORE_BASE64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_BASE64 }}
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+          ANDROID_SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          python3 scripts/android_signing.py sign --input unsigned-candidate/app-release-unsigned.apk --test-report unsigned-candidate/RELEASE-TEST-RESULTS.json --output release/android-signed
+          printf 'certificate_sha256=%s\n' "$ANDROID_SIGNING_CERT_SHA256" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-release-signed-public
+          path: |
+            release/android-signed/*-android-release.apk
+            release/android-signed/ANDROID-VERIFICATION.txt
+            release/android-signed/ANDROID-SIGNING-CERT.der
+            release/android-signed/BUILD-INFO.json
+            release/android-signed/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 30
+
+  install:
+    needs: sign
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # No environment, key or password: the signed APK itself is tested here.
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install public verification tools
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0"'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: android-release-signed-public
+          path: release/android-signed
+      - name: Recheck public files and pinned certificate
+        env:
+          EXPECTED_SIGNER: ${{ needs.sign.outputs.certificate_sha256 }}
+        run: python3 scripts/android_signing.py verify-output --directory release/android-signed --fingerprint "$EXPECTED_SIGNER"
+      - name: Enable emulator acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install and launch actual signed release offline, without run-as access
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: bash android/ci/signed-install-test.sh
+
+  draft:
+    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.prepare_signed_draft
+    needs: [sign, install]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: android-release-signed-public
+          path: release/android-signed
+      - name: Create a separate immutable draft; never replace published beta files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./data/app-release.json').version")
+          tag="study-portal-v$version-android-signed"
+          if gh api "repos/$GH_REPO/git/ref/tags/$tag" >/dev/null 2>&1 || gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Tag/release exists; refusing to overwrite an immutable signed release.' >&2
+            exit 1
+          fi
+          cat > "$RUNNER_TEMP/signed-notes.md" <<'NOTES'
+          # CHUGC Study Portal — Android release-signed beta
+
+          Non-debuggable release APK, signed with the maintainer's pinned persistent Android key. Public certificate, checksums, exact source/run and native-test provenance accompany the APK. This is still a sideloaded beta, not Play Store certification; signing does not guarantee removal of Play Protect/installation warnings.
+
+          **Older debug beta APKs use different certificates and cannot be updated in-place with this key. Do not uninstall or clear old app data to avoid losing tracker progress.** Use the online site/feedback form while keeping your old app if needed. No automatic export, migration or sync is provided. Android's signature update checks are never bypassed.
+
+          Windows and Linux packages are not signed by this Android workflow. Existing beta releases remain unchanged. Review exact-source checks and the public certificate fingerprint before publishing this draft or changing site download links.
+          NOTES
+          gh release create "$tag" release/android-signed/* \
+            --target "$GITHUB_SHA" --draft --prerelease \
+            --title "CHUGC Study Portal $version — Android release-signed beta" \
+            --notes-file "$RUNNER_TEMP/signed-notes.md"

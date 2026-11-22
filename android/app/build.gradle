@@ -12,6 +12,15 @@ android {
         versionName '1.0.0-beta.2'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
+    // Release payload tests use a throwaway signer, never the permanent key.
+    testBuildType providers.gradleProperty('instrumentationBuildType').getOrElse('debug')
+    buildTypes {
+        release {
+            debuggable false
+            minifyEnabled false
+            // Intentionally unsigned here. Protected CI signs only the tested APK.
+        }
+    }
     // Keep the original HTTPS origin for localStorage while bundling the site.
     sourceSets {
         main { assets.srcDir '../../site' }
