@@ -23,7 +23,7 @@ function fixture() {
 }
 function clean(dir) { fs.rmSync(dir, {recursive: true, force: true}); }
 
-test('dedicated app identities, native versions and all three site downloads share one release contract', () => {
+test('legacy Full identities, native versions and archive/desktop downloads keep their original release contract', () => {
   assert.equal(checkConfiguration(), config);
   assert.notEqual(config.android.applicationId, 'bd.edu.hsc2027');
   const page = read('site/android-app.html');

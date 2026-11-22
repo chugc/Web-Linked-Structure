@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright-core');
-const {config, downloadUrl} = require('../scripts/app-release.cjs');
+const {config, downloadUrl, signedAndroid, androidDownloadUrl, androidReleaseUrl} = require('../scripts/app-release.cjs');
 
 (async () => {
   const browser = await chromium.launch({headless: true, executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', args: ['--no-sandbox']});
@@ -123,14 +123,23 @@ const {config, downloadUrl} = require('../scripts/app-release.cjs');
         for (const [platform, selector] of [['android','.android-download'],['windows','.windows-download'],['linux','.linux-download']]) {
           const link = page.locator(selector);
           assert.equal(await link.isVisible(),true,`${platform} download at ${width}px, JS ${javaScriptEnabled}`);
-          assert.equal(await link.getAttribute('href'),downloadUrl(config[platform].file));
+          assert.equal(await link.getAttribute('href'),platform === 'android' ? androidDownloadUrl() : downloadUrl(config[platform].file));
           if (javaScriptEnabled) {
             await link.focus();
             assert.equal(await link.evaluate(node=>node===document.activeElement),true);
           }
         }
+        assert.equal(await page.locator('.android-release-link').getAttribute('href'),androidReleaseUrl);
+        assert.equal(await page.locator('.android-checksums').getAttribute('href'),androidDownloadUrl('SHA256SUMS.txt'));
+        assert.equal(await page.locator('.android-debug-download').isVisible(),false,'legacy debug APK is not the primary download');
+        await page.locator('#android-archive summary').click();
+        assert.equal(await page.locator('.android-debug-download').isVisible(),true,'archive remains accessible without JavaScript');
+        assert.equal(await page.locator('.android-debug-download').getAttribute('href'),downloadUrl(config.android.file));
+        await page.locator('.android-fingerprint summary').click();
+        assert.equal(await page.locator('.android-fingerprint code').textContent(),signedAndroid.android.certificateSha256);
+        assert.equal(await page.locator('.android-fingerprint code').isVisible(),true);
         await page.evaluate(()=>document.fonts.ready);
-        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,`three-platform downloads fit ${width}px, JS ${javaScriptEnabled}`);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth),true,`signed/desktop downloads and expanded signer/archive fit ${width}px, JS ${javaScriptEnabled}`);
         assert.equal(await page.locator('a[href*="numb-netizen/Temp/releases"]').count(),0);
         await page.close();
       }
@@ -218,8 +227,10 @@ const {config, downloadUrl} = require('../scripts/app-release.cjs');
       assert.equal(await page.locator('#burger').getAttribute('aria-expanded'), 'true');
       await page.locator('#navLinks a[href="android-app.html"]').click();
       assert.match(page.url(), /android-app\.html$/);
-      assert.equal(await page.locator('a.android-download').getAttribute('href'), downloadUrl(config.android.file));
-      assert.ok(await page.locator('text=debug-signed ও debuggable APK').count());
+      assert.equal(await page.locator('a.android-download').getAttribute('href'), androidDownloadUrl());
+      assert.ok(await page.locator('text=release-signed ও non-debuggable APK').count());
+      assert.equal(await page.locator('#android-signed-release').isVisible(),true);
+      assert.equal(await page.locator('.android-debug-download').isVisible(),false);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, `horizontal overflow at ${width}`);
       await page.close();
     }

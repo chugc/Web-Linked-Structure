@@ -48,13 +48,16 @@ test('real non-debuggable release instrumentation is offline-enforced before sig
   assert.match(job('draft'), /android-signed/);
 });
 
-test('public instructions do not pretend keys were provisioned, packages signed, or old debug data migrates', () => {
+test('instructions distinguish the verified signed publication from historical debug packages and protect the existing key/data', () => {
   const docs = read('docs/android-signing.md');
-  for (const required of ['এখনো signed release প্রকাশিত হয়নি', 'create-key', 'provision', 'main', '16', 'backup', '403', 'Windows', 'Linux', 'Play Protect', 'আনইনস্টল', 'private key', 'দুটি environment secret']) assert.ok(docs.includes(required), required);
+  const published = require('../data/android-signed-release.json');
+  for (const required of ['স্থায়ী key provision সম্পূর্ণ', 'release-signed Android beta প্রকাশিত', 'create-key', 'provision', 'main', '16', 'backup', '403', 'Windows', 'Linux', 'Play Protect', 'আনইনস্টল', 'private key', 'দুটি environment secret', 'নতুন করে তৈরি/replace করবেন না', published.tag, published.sourceCommit, published.workflowRun, published.android.certificateSha256]) assert.ok(docs.includes(required), required);
+  assert.doesNotMatch(docs, /এখনো signed release প্রকাশিত হয়নি|key এখনো provision করা হয়নি/);
   const readme = read('README.md');
   assert.ok(readme.includes('docs/android-signing.md'));
-  // Existing published source contracts/links and honest warnings stay unchanged.
+  // Historical source contracts remain honestly debug-signed, never relabelled.
   assert.match(require('../data/app-release.json').android.file, /-android-debug\.apk$/);
   assert.ok(read('site/android-app.html').includes('debug-signed ও debuggable APK'));
+  assert.ok(read('site/android-app.html').includes('release-signed ও non-debuggable APK'));
   for (const extension of ['*.jks', '*.keystore', '*.p12', '*.pfx', '*.key']) assert.ok(read('.gitignore').includes(extension));
 });

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "repository": "numb-netizen/Web-Linked-Structure",
+  "version": "1.0.0-beta.2",
+  "tag": "study-portal-v1.0.0-beta.2-android-signed",
+  "releaseId": 454599240,
+  "sourceCommit": "6b62d78d10af2a75c6691d8272ef8e50619fc3e1",
+  "workflowRun": "https://github.com/numb-netizen/Web-Linked-Structure/actions/runs/45046015701",
+  "file": "CHUGC-Study-Portal-1.0.0-beta.2-android-release.apk",
+  "android": {
+    "applicationId": "bd.edu.chugc.studyportal",
+    "versionCode": 2,
+    "minSdk": 23,
+    "debuggable": false,
+    "debugSigned": false,
+    "certificateSha256": "b272f92a219ddaa5e9e3b9fc25a5a3d8544080e4bb381e0c7bbe858d301a8fc8"
+  },
+  "automaticProgressMigration": false,
+  "assets": [
+    {
+      "file": "ANDROID-SIGNING-CERT.der",
+      "bytes": 1251,
+      "sha256": "b272f92a219ddaa5e9e3b9fc25a5a3d8544080e4bb381e0c7bbe858d301a8fc8"
+    },
+    {
+      "file": "ANDROID-VERIFICATION.txt",
+      "bytes": 2349,
+      "sha256": "2c078096b88633680bdc7663f57b667875147062d33e6354c80af26ea1979233"
+    },
+    {
+      "file": "BUILD-INFO.json",
+      "bytes": 1197,
+      "sha256": "867f0e88e25f68011c67114edacbfbeb8335c1801a226fc76947de32261b57d2"
+    },
+    {
+      "file": "CHUGC-Study-Portal-1.0.0-beta.2-android-release.apk",
+      "bytes": 4150762,
+      "sha256": "3423325779d6d0ae713f5495f3c0d8a9bc70039c6fd3171b38df2f10e5a094ec"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 382,
+      "sha256": "a9ef9bf7ebd4b1398a9d2fd00c88bd6a3942d7ee0de7f1bf0fbaa8dfeb635f48"
+    }
+  ]
+}

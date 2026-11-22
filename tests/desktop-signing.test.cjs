@@ -31,3 +31,11 @@ test('forced signing, trusted verification and isolated dummy CI build are all r
   assert.match(read('.github/workflows/desktop.yml'), /\.\/scripts\/test-signing\.ps1/);
   assert.equal(require('../desktop/package.json').build.win.signAndEditExecutable, false, 'normal beta remains explicitly unsigned');
 });
+
+test('Windows Full/Lite and Linux instructions distinguish trust, provider custody and verification without claiming completed signing', () => {
+  const docs = read('docs/desktop-signing.md');
+  for (const token of ['Windows Full/Lite এখনো unsigned', 'windows-signing', 'WINDOWS_SIGNING_PFX_BASE64', 'WINDOWS_SIGNING_PFX_PASSWORD', 'WINDOWS_SIGNING_CERT_SHA1', 'publish_signed_beta=false', 'publish_signed_beta=true', 'non-exportable', 'HSM', 'SmartScreen', 'Full Windows', 'Lite ZIP', 'signtool verify /pa /all /v', 'gpg --full-generate-key', 'gpg --armor --export', 'gpg --verify', 'sha256sum --check', 'full public fingerprint', 'encrypted offline backup', 'InRelease', 'private key/passphrase নয়']) assert.ok(docs.includes(token), token);
+  assert.doesNotMatch(docs, /gpg --export-secret|--trust-model always|--allow-unauthenticated|Set-ExecutionPolicy Unrestricted/);
+  assert.ok(read('README.md').includes('docs/desktop-signing.md'));
+  assert.ok(read('docs/lite-applications.md').includes('desktop-signing.md'));
+});
