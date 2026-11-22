@@ -39,5 +39,6 @@ Full-এর পাশাপাশি নতুন feedback-সহ **Lite beta.2*
 - Build and native tests: {{RUN_URL}}
 - এই immutable prerelease: {{RELEASE_URL}}
 - Download page: https://chugc.cc.cd/android-app.html#lite-download
-- Full apps (পৃথক beta.2): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2
+- Full desktop apps / পুরোনো debug Android (পৃথক beta.2, অপরিবর্তিত): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2
+- প্রধান signed Android (পৃথক, Lite signing নয়): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed
 - আগের Lite beta.1 (অপরিবর্তিত): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1

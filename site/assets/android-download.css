@@ -31,6 +31,12 @@
 .android-note p+p{margin-top:14px}
 .android-note a{display:inline-block;margin-top:18px}
 .android-page a:focus-visible{outline:2px solid var(--green2);outline-offset:4px}
+#android-signed-release{margin-bottom:28px;line-height:1.8}
+#android-signed-release p,#android-archive p{color:var(--muted);margin:14px 0 0}
+.android-fingerprint{margin-top:22px}
+.android-fingerprint code{overflow-wrap:anywhere;word-break:break-word}
+#android-archive{margin-top:28px;line-height:1.8}
+#android-archive summary,.android-fingerprint summary{cursor:pointer;color:var(--green2);font-weight:600}
 .desktop-download{margin:0 0 28px;line-height:1.8}
 .desktop-download p{color:var(--muted);margin:14px 0 0}
 .desktop-download .android-actions{margin:20px 0}

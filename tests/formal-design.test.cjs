@@ -22,7 +22,7 @@ test('all 35 pages share one formal shell, a working skip link and exactly one m
     assert.match(html, /কলেজের আনুষ্ঠানিক ওয়েবসাইট নয়/, file);
     assert.equal(withShell(id, html), html, `${file}: shared shell is idempotent`);
     assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/, file);
-    for (const match of html.matchAll(/href="assets\/(?:college-details|teachers|student-group|android-download|feedback)\.css([^"]*)"/g)) assert.equal(match[1], '?v=3', `${file}: updated page styles invalidate old caches`);
+    for (const match of html.matchAll(/href="assets\/(college-details|teachers|student-group|android-download|feedback)\.css([^"]*)"/g)) assert.equal(match[2], match[1] === 'android-download' ? '?v=4' : '?v=3', `${file}: updated page styles invalidate old caches`);
   }
   assert.match(read('physics.html'), /class="active" aria-current="location" href="science.html"/);
   assert.match(read('science.html'), /class="active" aria-current="page" href="science.html"/);

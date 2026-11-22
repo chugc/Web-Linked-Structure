@@ -1,12 +1,16 @@
-# Android স্থায়ী release signing — নিরাপদ setup
+# Android স্থায়ী release signing — বর্তমান release ও key reuse
 
-**বর্তমান অবস্থা: setup/workflow প্রস্তুত; এখনো signed release প্রকাশিত হয়নি।** প্রকাশিত Full/Lite beta.2 ফাইল ও site download links অপরিবর্তিত। Android beta.2 এখনো debug-signed/debuggable, Windows beta unsigned। শুধু workflow যোগ হলে পুরোনো binary signed হয়ে যায় না।
+**বর্তমান অবস্থা: owner-এর স্থায়ী key provision সম্পূর্ণ; release-signed Android beta প্রকাশিত।** প্রধান download: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। APK non-debuggable; source `6b62d78d10af2a75c6691d8272ef8e50619fc3e1`, producing [run 45046015701](https://github.com/numb-netizen/Web-Linked-Structure/actions/runs/45046015701)-এর পাঁচটি gate সফল। [APK hash/public certificate/provenance](android-signed-release-notes.md), [public publication record](../data/android-signed-release.json)। Windows Full/Lite এখনো unsigned; পুরোনো Full/Lite beta.1/beta.2 assets/tags/hashes অপরিবর্তিত, archive Android-গুলো debug-signed/debuggable-ই আছে।
+
+**ইতিমধ্যে provision করা Android key নতুন করে তৈরি/replace করবেন না।** নিচের create-key/provision অংশ প্রথম setup বা একই key দিয়ে recovery/resume-এর reference; আপনার জন্য এখন কাজ হলো আগের key ও password-এর encrypted backup রাখা এবং পরের release-এ **একই key reuse** করা। Integration-এর আগের 403 permission সীমাবদ্ধতা ছিল, key অনুপস্থিত থাকার প্রমাণ নয়; owner setup ও protected run সফল হয়েছে।
+
+বর্তমান public signing-certificate SHA-256: `b272f92a219ddaa5e9e3b9fc25a5a3d8544080e4bb381e0c7bbe858d301a8fc8`। এটি private key নয় বা APK checksum নয়।
 
 ## কোন platform-এ কী লাগবে
 
 - **Android:** নিজস্ব স্থায়ী private key/keystore যথেষ্ট; CA certificate কিনতে হয় না। নিচের tool আপনার নিজের কম্পিউটারে RSA-4096 / PKCS12 key তৈরি করে। একই key ভবিষ্যৎ release-এ ব্যবহার করতে হবে। এটি Play Store অনুমোদন নয় এবং Play Protect/unknown-source সতর্কতা সরার নিশ্চয়তা নয়।
 - **Windows Full ও Lite:** Windows-এ trusted Authenticode code-signing certificate অথবা CA/cloud-HSM signing provider প্রয়োজন। এই Android key দিয়ে Windows sign হয় না। Self-signed test certificate বিশ্বস্ত publisher পরিচয় দেয় না; Windows security/SmartScreen বন্ধ বা নিজের certificate root store-এ install করার নির্দেশ দেওয়া হয় না। বিদ্যমান protected Windows Full workflow-এর শর্ত [README](../README.md#বিশ্বস্ত-windows-code-signing-প্রস্তুত-ব্যবস্থা)-এ আছে; Windows Lite-এর trusted signing integration provider জানা পর্যন্ত বাকি।
-- **Linux AppImage / .deb:** আলাদা GPG/Sigstore/package signature দেওয়া যায়, কিন্তু সেটি Android/Windows platform signature নয়। এই setup Linux package sign বা পরিবর্তন করে না।
+- **Linux AppImage / .deb:** আলাদা GPG/Sigstore/package signature দেওয়া যায়, কিন্তু সেটি Android/Windows platform signature নয়। এই setup Linux package sign বা পরিবর্তন করে না। Windows Full/Lite ও Linux-এর আলাদা করণীয়: [Desktop signing নির্দেশনা](desktop-signing.md)।
 
 ## ১. নিজের computer-এ key তৈরি ও backup
 
@@ -38,7 +42,7 @@ py scripts/android_signing.py create-key --directory "$HOME\chugc-android-signin
 
 1. `android-signing` নামের environment তৈরি করুন।
 2. **Deployment branches and tags → Selected branches and tags** বেছে কেবল **Branch: `main`** দিন। Wildcard, tag বা অন্য branch নয়। Workflow preflight ঠিক এই policy যাচাই করে; environment না থাকলে auto-create করে key নেওয়ার আগেই থেমে যায়।
-3. সম্ভব হলে required reviewer/approval দিন এবং `main`-এ branch protection ও maintainer review চালু করুন। শুধু বিশ্বস্ত maintainers-কে workflow/environment পরিবর্তনের অনুমতি দিন। বর্তমান sandbox integration secret management-এ **403** পেয়েছে; তাই owner-কে নিজের Settings/CLI দিয়ে setup করতে হবে। Password, PAT বা অন্য credential agent-কে পাঠাবেন না।
+3. সম্ভব হলে required reviewer/approval দিন এবং `main`-এ branch protection ও maintainer review চালু করুন। শুধু বিশ্বস্ত maintainers-কে workflow/environment পরিবর্তনের অনুমতি দিন। Sandbox integration secret management-এ **403** পেয়েছিল; owner নিজের Settings/CLI দিয়ে setup সম্পূর্ণ করেছেন। ভবিষ্যতে অনুমোদিত recovery লাগলে owner-এর local access ব্যবহার করুন, এটিকে missing-key diagnosis ধরে setup reset করবেন না। Password, PAT বা অন্য credential agent-কে পাঠাবেন না।
 
 Environment-এর **দুটি environment secret** লাগবে:
 
@@ -72,12 +76,12 @@ Tool password গোপনে নেয়, private-key entry ও fingerprint য�
 সব setup ও backup শেষ হলে [Actions → Verify and sign Android release](https://github.com/numb-netizen/Web-Linked-Structure/actions/workflows/android-signing.yml) → **Run workflow → main** নির্বাচন করুন।
 
 - প্রথমে `prepare_signed_draft=false` রাখুন: কেবল যাচাইকৃত public signed artifacts তৈরি হবে।
-- Draft চাইলে স্পষ্টভাবে `prepare_signed_draft=true` দিন। Existing release/tag থাকলে overwrite নয়—আগে নতুন version নির্ধারণ করতে হবে।
+- Draft চাইলে স্পষ্টভাবে `prepare_signed_draft=true` দিন। বর্তমান beta.2 signed tag ইতিমধ্যে আছে; একই version দিয়ে আর draft/publish করার চেষ্টা নয়। Existing release/tag overwrite নয়—পরের release-এর জন্য আগে নতুন version/versionCode নির্ধারণ করতে হবে।
 - Workflow শুধুমাত্র নিজের repository, `refs/heads/main`, manual dispatch ও সঠিক workflow identity-তে permanent secret পায়। Push/PR/fork-এ কেবল test চলে, permanent key বা publishing job নয়।
 - Key ছাড়াই unsigned **non-debuggable release** ও release-targeted instrumentation build হয়। Disposable test key দিয়ে উভয় APK sign করে আসল Android emulator-এ Wi-Fi/data বন্ধ অবস্থায় fonts/pages, তিন routine, tracker, 130-question quiz ও offline/mock feedback পরীক্ষা হয়। Test private key মুছে যায়; test-signed app/test APK public release-এ যায় না। Production feedback জমা দিয়ে পরীক্ষা করা হয় না।
 - Protected job ঠিক সেই tested unsigned APK-ই sign করে; Gradle/npm/dependency installation secret-bearing step-এ চলে না। Pinned certificate, v1+v2 signature, zip alignment, package/version, non-debuggable/non-testOnly manifest এবং signature বাদে অপরিবর্তিত payload hash যাচাই হয়। Missing/wrong key হলে unsigned/debug fallback নেই। Temporary private keystore cleanup হয়; শুধু পাঁচটি allowlisted public file upload হয়।
 - আরেকটি key-less emulator job প্রকৃত signed APK install/launch করে; `run-as` data debugging নিষিদ্ধ কি না দেখে। এটি পূর্ণ feature instrumentation-এর বিকল্প নয়: পূর্ণ test পূর্বে একই payload-এ throwaway signer দিয়ে হয়েছে, আর exact production APK-তে install/launch যাচাই হয়।
-- সব gate পাসের পর আলাদা **draft prerelease** `study-portal-v<version>-android-signed` তৈরি হতে পারে। এটি স্বয়ংক্রিয় public publish নয়। Public fingerprint, `ANDROID-VERIFICATION.txt`, checksums, `BUILD-INFO.json`, exact source/run ও checks review করে তারপর publish/site links বদলাতে হবে। পুরোনো beta releases ও downloads অপরিবর্তিত থাকবে।
+- সব gate পাসের পর আলাদা **draft prerelease** `study-portal-v<version>-android-signed` তৈরি হতে পারে। এটি স্বয়ংক্রিয় public publish নয়। Public fingerprint, `ANDROID-VERIFICATION.txt`, checksums, `BUILD-INFO.json`, exact source/run ও checks review করে তারপর publish/site links বদলাতে হবে। পুরোনো beta release/tag/bytes অপরিবর্তিত থাকবে; কেবল প্রধান Android download link নতুন verified signed release-এ যাবে।
 
 Public artifact-এর ফাইল: release APK, `ANDROID-VERIFICATION.txt`, public `ANDROID-SIGNING-CERT.der`, `BUILD-INFO.json`, `SHA256SUMS.txt`। **Private keystore/password বা instrumentation APK নয়।** Secret-bearing runner-এ compromised trusted tool/key-use ঝুঁকি পুরোপুরি দূর হয় না; protected main, reviewed workflow/dependencies ও restricted maintainer access অপরিহার্য। GitHub secrets local backup-এর বিকল্প নয়।
 

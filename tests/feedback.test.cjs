@@ -33,8 +33,10 @@ test('security policy routes sensitive reports privately and ordinary reports pu
   const policy = fs.readFileSync(path.join(__dirname,'../SECURITY.md'),'utf8');
   assert.match(policy, /security\/advisories\/new/);
   assert.match(policy, /feedback\.html/);
-  assert.match(policy, /unsigned/);
-  assert.match(policy, /debug build/);
+  assert.match(policy, /Windows Full\/Lite এখনো unsigned/);
+  assert.match(policy, /Android release-signed beta/);
+  assert.match(policy, /non-debuggable/);
+  assert.match(policy, /archive-এর Android beta\.1\/beta\.2 debug APK-গুলো debug-signed\/debuggable/);
   assert.match(policy, /সবার জন্য দৃশ্যমান/);
 });
 

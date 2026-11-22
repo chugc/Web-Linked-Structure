@@ -1,15 +1,48 @@
 'use strict';
-// One release contract for native identities, downloadable filenames and provenance.
+// Historical Full/debug packaging contract. Published signed Android downloads are
+// recorded separately; never relabel old beta bytes or change desktop targets.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const config = require('../data/app-release.json');
+const signedAndroid = require('../data/android-signed-release.json');
 const root = path.resolve(__dirname, '..');
 const platforms = ['android', 'windows', 'linux'];
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const releaseUrl = `https://github.com/${config.repository}/releases/tag/${config.tag}`;
 const downloadUrl = file => `https://github.com/${config.repository}/releases/download/${config.tag}/${file}`;
+const androidReleaseUrl = `https://github.com/${signedAndroid.repository}/releases/tag/${signedAndroid.tag}`;
+const androidDownloadUrl = (file = signedAndroid.file) => `https://github.com/${signedAndroid.repository}/releases/download/${signedAndroid.tag}/${file}`;
+
+// This is a reviewed public publication record, NOT an input to private signing.
+// Native cryptographic/payload/install verification remains in android-signing.yml.
+function checkSignedAndroidMetadata(record = signedAndroid) {
+  assert.equal(record.schemaVersion, 1);
+  assert.equal(record.repository, config.repository);
+  // Published downloads may lag a future native build/version under development.
+  assert.match(record.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
+  assert.equal(record.tag, `study-portal-v${record.version}-android-signed`);
+  assert.equal(record.file, `CHUGC-Study-Portal-${record.version}-android-release.apk`);
+  assert.ok(Number.isSafeInteger(record.releaseId) && record.releaseId > 0);
+  assert.match(record.sourceCommit, /^[a-f0-9]{40}$/);
+  assert.match(record.workflowRun, new RegExp('^https://github\\.com/' + config.repository.replaceAll('.', '\\.') + '/actions/runs/[1-9][0-9]*$'));
+  assert.equal(record.android.applicationId, config.android.applicationId);
+  for (const key of ['versionCode', 'minSdk']) assert.ok(Number.isSafeInteger(record.android[key]) && record.android[key] > 0, `published Android ${key}`);
+  assert.equal(record.android.debuggable, false);
+  assert.equal(record.android.debugSigned, false);
+  assert.equal(record.automaticProgressMigration, false);
+  assert.match(record.android.certificateSha256, /^[a-f0-9]{64}$/);
+  const files = [record.file, 'ANDROID-VERIFICATION.txt', 'ANDROID-SIGNING-CERT.der', 'BUILD-INFO.json', 'SHA256SUMS.txt'];
+  assert.deepEqual(record.assets.map(a => a.file).sort(), files.sort(), 'exactly five public signed Android assets');
+  for (const asset of record.assets) {
+    assert.match(asset.sha256, /^[a-f0-9]{64}$/);
+    assert.ok(Number.isSafeInteger(asset.bytes) && asset.bytes > 0, `${asset.file}: public byte size`);
+  }
+  const cert = record.assets.find(a => a.file === 'ANDROID-SIGNING-CERT.der');
+  assert.equal(cert.sha256, record.android.certificateSha256, 'public DER checksum equals the signer fingerprint');
+  return record;
+}
 
 function checkConfiguration() {
   assert.match(config.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
@@ -41,7 +74,16 @@ function checkConfiguration() {
   for (const token of [`applicationId '${config.android.applicationId}'`, `versionCode ${config.android.versionCode}`, `versionName '${config.version}'`, `minSdk ${config.android.minSdk}`]) assert.ok(gradle.includes(token), token);
   assert.ok(read('android/app/src/main/res/values/strings.xml').includes(`>${config.productName}</string>`));
   const html = read('site/android-app.html');
-  for (const platform of platforms) assert.ok(html.includes(`href="${downloadUrl(config[platform].file)}"`), `${platform} download must match the release`);
+  // The old Android link is deliberately confined to the clearly labelled archive.
+  for (const platform of platforms) assert.ok(html.includes(`href="${downloadUrl(config[platform].file)}"`), `${platform} historical/desktop download must match its release`);
+  checkSignedAndroidMetadata();
+  assert.ok(html.includes(`class="btn btn-p android-download" href="${androidDownloadUrl()}"`), 'primary Android download must be the verified release-signed APK');
+  assert.ok(html.includes(`class="android-release-link" href="${androidReleaseUrl}"`));
+  for (const file of ['SHA256SUMS.txt', 'ANDROID-VERIFICATION.txt', 'ANDROID-SIGNING-CERT.der', 'BUILD-INFO.json']) {
+    assert.ok(html.includes(`href="${androidDownloadUrl(file)}"`), `signed Android ${file}`);
+  }
+  const archive = html.match(/<section[^>]*id="android-archive"[\s\S]*?<\/section>/);
+  assert.ok(archive && archive[0].includes(`class="android-debug-download" href="${downloadUrl(config.android.file)}"`), 'old debug APK belongs only in the archive');
   assert.ok(html.includes(`href="${releaseUrl}"`));
   assert.ok(html.includes(`href="${downloadUrl('SHA256SUMS.txt')}"`));
   assert.ok(html.includes(config.version));
@@ -101,12 +143,12 @@ async function prepareRelease(directory, {sourceSha, runUrl, repository} = {}) {
   return info;
 }
 
-module.exports = {config, platforms, releaseUrl, downloadUrl, checkConfiguration, prepareRelease};
+module.exports = {config, platforms, releaseUrl, downloadUrl, signedAndroid, androidReleaseUrl, androidDownloadUrl, checkSignedAndroidMetadata, checkConfiguration, prepareRelease};
 if (require.main === module) {
   (async () => {
     const [command, directory] = process.argv.slice(2);
     if (command === '--check') {
-      checkConfiguration(); console.log(`App release ${config.tag}: identities, versions and all three site links match.`);
+      checkConfiguration(); console.log(`Historical Full release ${config.tag} and primary signed Android ${signedAndroid.tag}: identities, versions and separate site links match.`);
     } else if (command === '--github-output') {
       checkConfiguration();
       for (const [key, value] of Object.entries({tag: config.tag, version: config.version, android_file: config.android.file,

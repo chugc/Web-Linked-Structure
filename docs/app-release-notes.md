@@ -1,5 +1,7 @@
 # CHUGC Study Portal {{VERSION}}
 
+> এই template পুরোনো Full/debug three-platform publisher-এর জন্য; প্রধান Android download এখন [পৃথক release-signed beta.2](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। এই archive-এর APK signed release হিসেবে relabel করা হয়নি; নতুন Android signing-এর notes আলাদা।
+
 এই সাইটের নিজস্ব Android, Windows ও Linux অ্যাপের নতুন **পরীক্ষামূলক beta.2**। আগের beta.1 release/assets অপরিবর্তিত আছে। কলেজের আনুষ্ঠানিক অ্যাপ, Play Store প্রকাশনা বা Microsoft Store সংস্করণ নয়।
 
 ## কোন ফাইলটি নেবে?
@@ -12,7 +14,7 @@
 
 ### Android
 
-APK ডাউনলোড করে খুলুন। Android চাইলে শুধু ব্যবহৃত browser/file manager-এর জন্য **Install unknown apps** অনুমতি দিন, সতর্কতা পড়ে সিদ্ধান্ত নিন এবং পরে অনুমতি বন্ধ করুন। এটি **debug-signed ও debuggable পরীক্ষামূলক APK**; স্থায়ী release signing key এখনো কনফিগার করা নেই। ভবিষ্যৎ build-এর key ভিন্ন হলে সরাসরি update নাও হতে পারে। এটি স্থায়ী signed production release নয়।
+APK ডাউনলোড করে খুলুন। Android চাইলে শুধু ব্যবহৃত browser/file manager-এর জন্য **Install unknown apps** অনুমতি দিন, সতর্কতা পড়ে সিদ্ধান্ত নিন এবং পরে অনুমতি বন্ধ করুন। এই archive/template-এর APK **debug-signed ও debuggable পরীক্ষামূলক APK**; প্রধান release-signed Android-এর চেয়ে signing key আলাদা। এই debug install-এ নতুন signed APK সরাসরি update হবে না। পুরোনো progress রাখতে app আনইনস্টল/data clear করবেন না; automatic migration/sync নেই। নতুন install-এর জন্য উপরের পৃথক signed release ব্যবহার করুন; এটিও Play Store certification নয়।
 
 নিজস্ব application ID `bd.edu.chugc.studyportal`, তাই আগের `bd.edu.hsc2027` অ্যাপের পাশাপাশি রাখা যাবে। পুরোনো অ্যাপের অগ্রগতি আপনাআপনি আসে না। পুরোনো ডেটা রাখতে পুরোনো অ্যাপ আনইনস্টল করবেন না।
 
