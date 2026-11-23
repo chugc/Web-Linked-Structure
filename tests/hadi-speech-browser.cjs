@@ -35,8 +35,12 @@ const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWi
       const fallback=page.locator('.speech-actions a[target="_blank"]'),url=await fallback.getAttribute('href');
       await context.route(url,route=>route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><title>Source video fixture</title><p>External video link test only.</p>'}));
       const popupPromise=context.waitForEvent('page');await fallback.focus();await page.keyboard.press('Enter');
-      const popup=await popupPromise;await popup.waitForLoadState('domcontentloaded');
-      assert.equal(popup.url(),url);assert.equal(await popup.evaluate(()=>window.opener),null);await popup.close();
+      const popup=await popupPromise;
+      // A noopener tab may emit `page` while its initial empty document is ready;
+      // that document's DOMContentLoaded does not prove the link has navigated.
+      await popup.waitForURL(url,{waitUntil:'domcontentloaded'});
+      assert.equal(popup.url(),url);assert.equal(await popup.title(),'Source video fixture');
+      assert.equal(await popup.evaluate(()=>window.opener),null);await popup.close();
       assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);await context.close();
     }
     for (const mode of ['no-js','offline-media']) {
