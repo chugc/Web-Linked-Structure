@@ -23,7 +23,11 @@ android {
     }
     // Keep the original HTTPS origin for localStorage while bundling the site.
     sourceSets {
-        main { assets.srcDir '../../site' }
+        main {
+            assets.srcDir '../../site'
+            // Large videos are website-only; pages, posters and local quizzes stay bundled.
+            assets.exclude '**/*.mp4'
+        }
         androidTest { assets.srcDir '../../tests/fixtures' } // Test APK only, never production assets.
     }
     compileOptions {

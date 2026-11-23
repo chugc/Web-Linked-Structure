@@ -8,6 +8,8 @@ LICENSE text eol=lf
 tests/fixtures/feedback-smoke.js text eol=lf
 android/ci/*.sh text eol=lf
 scripts/android_signing.py text eol=lf
+# Pinned source checksum for the selective ICT import must be identical on Windows.
+data/mcq/ict-topology-cable.json text eol=lf
 
 # Keep the generated UTF-8/BOM CSV's RFC 4180 CRLF records unchanged on every OS.
 docs/bangla-mcq-sheet.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

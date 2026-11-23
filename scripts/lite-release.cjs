@@ -64,7 +64,8 @@ function sameFile(actual, source) {
   assert.deepEqual(fs.readFileSync(actual), fs.readFileSync(path.join(root, source)), source + ': exact tested source required');
 }
 function verifySite(directory) {
-  const expected = walk(path.join(root, 'site')).sort();
+  // Deliberate website-only media exclusion; every other byte is still checked exactly.
+  const expected = walk(path.join(root, 'site')).filter(file => !file.endsWith('.mp4')).sort();
   assert.deepEqual(walk(directory).sort(), expected, 'no extra or missing bundled files');
   assert.deepEqual(makeManifest(directory), makeManifest(path.join(root, 'site')), 'bundled pages/fonts/quiz must match tested source');
   for (const file of expected) sameFile(path.join(directory, file), 'site/' + file);

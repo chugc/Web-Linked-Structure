@@ -197,7 +197,7 @@ async function checkTrackerStorage(browser) {
 }
 
 (async () => {
-  assert.equal(pageTypes.length,35,'audit every navigable page, including retired notices');
+  assert.equal(pageTypes.length,37,'audit every navigable page, including ICT practice, speech video and retired notices');
   const browser = await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome',args:['--no-sandbox']});
   try {
     for (const width of [390,1440]) {
@@ -232,7 +232,7 @@ async function checkTrackerStorage(browser) {
     await checkFooterCredits(browser);
     const manual = {};
     for (const report of reports) for (const rule of report.incomplete) manual[rule.id]=(manual[rule.id] || 0)+rule.nodes.length;
-    console.log(`Accessibility browser checks passed: ${reports.length} audits (140 all-page, 2 MCQ-sheet, 2 open-menu, 4 storage-fallback, 8 footer); keyboard/focus, 320px/720px reflow, text spacing, all-page no-JS, two-sided credits and independent expiry.`);
+    console.log(`Accessibility browser checks passed: ${reports.length} audits (${pageTypes.length * 4} all-page, 2 MCQ-sheet, 2 open-menu, 4 storage-fallback, 8 footer); keyboard/focus, 320px/720px reflow, text spacing, all-page no-JS, two-sided credits and independent expiry.`);
     console.log('Inconclusive axe nodes need contextual/manual review, not a certification: '+JSON.stringify(manual));
   } finally {
     if (process.env.A11Y_REPORT) {

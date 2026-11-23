@@ -53,6 +53,7 @@ function renderHomeNetwork() {
     ['arts', 'মানবিকের বিষয়', ['arts', ...subjectGroups.arts]],
     ['commerce', 'ব্যবসায় শিক্ষার বিষয়', ['commerce', ...subjectGroups.commerce]],
     ['tools', 'পড়ার টুল ও সহায়তা', [...tools, 'android-app', 'feedback']],
+    ['resources', 'টপিক অনুশীলন ও ভিডিও', ['ict-mcq-test', 'hadi-speech']],
     ['college', 'কলেজ ও কমিউনিটি', college],
   ];
   const directory = directoryGroups.map(([id, title, ids]) => `      <div class="network-directory-group" data-graph-group="${id}">
@@ -101,6 +102,7 @@ function renderConnections(id) {
   const kinds = [
     ['subject', pages[id].kind === 'subject' ? 'সম্পর্কিত বিষয়' : 'বিষয়ে সরাসরি যাও'],
     ['department', 'বিভাগে যাও'], ['tool', 'পড়ার টুল'],
+    ['practice', 'টপিক অনুশীলন'], ['media', 'ভিডিও ও বক্তব্য'],
     ['college', 'কলেজ ও কমিউনিটি'], ['help', 'সহায়তা'],
   ];
   const groups = kinds.map(([kind, title]) => {
