@@ -6,7 +6,7 @@
 
 ## ফরমাল একাডেমিক ডিজাইন
 
-- হালকা reading canvas, নেভি–টিল রং, স্থানীয় **Hind Siliguri** বাংলা ফন্ট এবং একই SVG আইকন সেটে হোম ও ভেতরের ৩৫টি পেজ সাজানো। আগের সংরক্ষিত লাইট/ডার্ক পছন্দ বজায় থাকে; নতুন ব্যবহারকারীর ডিফল্ট লাইট।
+- হালকা reading canvas, নেভি–টিল রং, স্থানীয় **Hind Siliguri** বাংলা ফন্ট এবং একই SVG আইকন সেটে হোম ও ভেতরের ৩৭টি পেজ সাজানো। আগের সংরক্ষিত লাইট/ডার্ক পছন্দ বজায় থাকে; নতুন ব্যবহারকারীর ডিফল্ট লাইট।
 - হোমে বিভাগ, কলেজ বিজ্ঞপ্তি, দরকারি তথ্য, বিষয়ের ডিরেক্টরি ও অনলাইন ক্লাস আলাদা সেকশনে আছে। নেটওয়ার্কের চিত্র native details দিয়ে প্রয়োজনে খোলা যায়।
 - ডিরেক্টরির সার্চ বাংলা নাম ও ইংরেজি URL-নাম (যেমন `physics`) দিয়ে বর্তমান পেজেই ফিল্টার করে; সার্ভারে তথ্য পাঠায় না। JavaScript বন্ধ থাকলে সার্চ/টগল লুকিয়ে সাধারণ লিংক ও মেনু দেখায়।
 - Skip link, keyboard focus, Escape-এ মেনু বন্ধ করা, responsive layout ও reduced-motion সমর্থন আছে। পুরোনো glow, marquee ও অনবরত চলমান heading/scene আর লোড হয় না; নতুন মসৃণ text entrance একবার হয়ে থেমে যায়।
@@ -16,7 +16,7 @@
 
 ## গ্লাসি–গ্যালাক্সি UI ও কলেজের ছবি
 
-- হোমের পুরো ব্যাকগ্রাউন্ডে **ব্যবহারকারীর আপলোড করা কলেজ ভবনের ছবিটি** আছে; আগের আলাদা photo card নয়। ছবির সবুজ, আকাশি ও ইটের উষ্ণ রঙের সঙ্গে deep-teal overlay ও glass panel মেলানো। ফোনে ওপরের background area-তে ভবন দেখা যায়; খুব লম্বা cover crop দিয়ে ছবির সরু অংশ দেখানো হয় না। হোমসহ ৩৫-পেজের shared shell-এ হালকা campus backdrop; light/dark reading preference আগের মতো থাকে।
+- হোমের পুরো ব্যাকগ্রাউন্ডে **ব্যবহারকারীর আপলোড করা কলেজ ভবনের ছবিটি** আছে; আগের আলাদা photo card নয়। ছবির সবুজ, আকাশি ও ইটের উষ্ণ রঙের সঙ্গে deep-teal overlay ও glass panel মেলানো। ফোনে ওপরের background area-তে ভবন দেখা যায়; খুব লম্বা cover crop দিয়ে ছবির সরু অংশ দেখানো হয় না। হোমসহ ৩৭-পেজের shared shell-এ হালকা campus backdrop; light/dark reading preference আগের মতো থাকে।
 - **হালকা অ্যানিমেশন** বোতামটি মেনুতে নয়—সব পেজের মূল কনটেন্টে মাঝ বরাবর থাকে। চাপলে পুরো বন্ধ না হয়ে কম ইফেক্টের **হালকা মোড**, আবার চাপলে পূর্ণ মোড হয়। আগের `site:motion-paused` key-ই রাখা হয়েছে: পুরোনো `1` এখন হালকা মোড বোঝায়। পছন্দ reload, অন্য পেজ ও একই origin-এর অন্য tab-এও মেলে। OS-এর reduced motion সবসময় অগ্রাধিকার পেয়ে সব motion থামায়; tab background-এ গেলেও সাময়িক থামে।
 - JavaScript বা নতুন motion script না চললে sky স্থির ও বোতাম লুকানো থাকে। `backdrop-filter` না থাকলে solid panel, reduced-transparency-তে opaque panel থাকে। কোনো WebGL/canvas, animation loop বা বাইরের runtime dependency নেই। `galaxy.css` / `galaxy.js` আলাদা progressive enhancement, পড়ার মূল design অপরিবর্তিত।
 - একই ছবিটি কলেজ পরিচিতির heading-এরও background। স্থানীয় `college-campus.webp` ১০০০×৪০০, প্রায় ১৩৪ KiB; original upload `docs/images/college-campus-original.png`-এ অক্ষত। প্রত্যাখ্যাত gate photo ও সংবাদপত্রের photo credit সরানো হয়েছে। কোনো AI-তৈরি ক্যাম্পাস বা Facebook/CDN hotlink নেই; background app-এর offline manifest-এ আছে। [ছবির উৎস ও rights সংক্রান্ত নোট](docs/college-photo.md); কোনো open-content license বা কলেজের আনুষ্ঠানিক অনুমোদন দাবি করা হয়নি।
@@ -43,6 +43,13 @@
 - `Temp`-এর `933cbab` snapshot থেকে পৌরনীতি ১ম পত্রের ১ম অধ্যায়ের **Unique e School / মিসকাত স্যার**-এর ক্লাস লিংক বিষয়পেজ ও অনলাইন ক্লাসের তালিকায় যোগ হয়েছে। ভিডিওর বোতাম checkbox-এর বাইরে, তাই ক্লাস খুললে অধ্যায়ের টিক বদলায় না।
 - আটটি বিষয়ের পুরোনো “কী পরিবর্তন হয়েছে” বক্স সরেছে; অধ্যায়, tracker key ও বোর্ড/পাঠ্যবইয়ের সূত্র এবং প্রয়োজনীয় সতর্কতা রাখা আছে। বর্তমান বাংলা MCQ, সঠিক সাহিত্যধরনের লেবেল ও নতুন ডিজাইন/রুটিন আগের মতোই আছে।
 - এটি পুরো repo কপি বা স্বয়ংক্রিয় sync নয়; সূত্র, আনা/না-আনা পরিবর্তন ও পরীক্ষার বিবরণ: [docs/temp-content-sync.md](docs/temp-content-sync.md)।
+
+## নতুন ভিডিও ও ICT টপিক MCQ
+
+- **[হাদির বিশেষ বক্তব্য](https://chugc.cc.cd/hadi-speech.html)** — ১ মিনিট ৫৫ সেকেন্ডের মূল ভিডিও, হোম থেকে লিংক; native player, নিজে চালানো, পোস্টার ও ডাউনলোড। উৎসে যাচাই করা subtitle/পূর্ণ transcript নেই—পেজে এই সীমা স্পষ্ট বলা আছে।
+- **[ICT: টপোলজি ও কেবল](https://chugc.cc.cd/ict-mcq-test.html)** — ২য় অধ্যায়ের একটি টপিকের **২৪টি AI-খসড়া প্রশ্ন ও ব্যাখ্যা**; শিক্ষকের যাচাই বাকি। ১০/২০/২৪টি নিয়ে offline/local test, ঐচ্ছিক ৪০ সেকেন্ড/প্রশ্ন, ৩ বার বাছাইয়ের পরে lock, নম্বর/ভুল/বাদ ও ব্যাখ্যা। সময়সীমা বন্ধ করা যায়; JavaScript না চললেও সব প্রশ্নের শিট পড়া যায়। নাম/ইমেইল লাগে না; উত্তর/নম্বর কোথাও পাঠানো বা সেভ করা হয় না, tracker-এর টিক বদলায় না।
+- `Temp`-এর pinned `f7e5613` থেকে শুধু প্রাসঙ্গিক data/media আনা; online exam backend/analytics নয়। আগের বাংলা MCQ/playlist ও নিজস্ব feedback অপরিবর্তিত। `node scripts/ict-mcq.cjs [--check]` local bank ও HTML sheet তৈরি/যাচাই করে। [সূত্র, checksum, পরীক্ষা ও সীমা](docs/ict-topic-mcq.md)।
+- ৯ MB ভিডিওটি website-only; পেজ/পোস্টার/ICT test offline manifest-এ থাকলেও MP4 থাকে না। পরবর্তী Android/Full/Lite package থেকেও MP4 বাদ পড়ে; অ্যাপে প্রয়োজনে **মূল ভিডিও (GitHub)** বাইরের ব্রাউজারে খুলতে হবে। ইতিমধ্যে প্রকাশিত signed APK বা Full/Lite release বদলায় না; নতুন native package প্রকাশ করা হয়নি।
 
 ## বাংলা ১ম পত্রের MCQ অনুশীলন
 
@@ -88,9 +95,9 @@ node --test tests/*.test.cjs
 
 `node scripts/site-shell.cjs --check` স্থানীয় আইকন সেট এবং `node scripts/site-navigation.cjs --check` ফাইল না বদলে নেভিগেশন/shared shell হালনাগাদ আছে কি না যাচাই করে। পরীক্ষা ও Pages deployment-এ এই যাচাই চলে। Generated HTML রিপোতেই থাকে, তাই শুধু `site/` সার্ভ করলেই সাইট চলে।
 
-Browser পরীক্ষাগুলো: `tests/android-browser.cjs`, `tests/web-linked-browser.cjs`, `tests/galaxy-browser.cjs`, `tests/text-motion-browser.cjs`, `tests/study-routines-browser.cjs`, `tests/bangla-mcq-browser.cjs` ও `tests/accessibility-browser.cjs`। শেষটি axe-core 4.10.3 দিয়ে সব **৩৫টি পেজে mobile/desktop ও light/dark মিলিয়ে ১৪০টি audit**, সঙ্গে MCQ sheet, খোলা মেনু, storage fallback ও footer credits মিলিয়ে **১৫৬টি audit** চালায়। শুধু WCAG-tagged নিয়ম নয়—default heading/landmark নিয়ম এবং WCAG 2.2 target-size-ও চালু থাকে। সব পেজে keyboard skip link, ৩২০/৭২০ px reflow, text spacing, প্রকৃত no-JS fallback, tracker storage ব্যর্থতা ও footer-এর স্বাধীন মেয়াদও পরীক্ষা হয়।
+Browser পরীক্ষাগুলো: CI-তে Android presentation, web-linked, galaxy, text motion, তিন study routine, বাংলা MCQ, ICT MCQ, speech playback, desktop Lite ও accessibility—**১০টি suite** চলে। Primary axe-core 4.10.3 suite-এ **৩৭টি পেজে mobile/desktop ও light/dark মিলিয়ে ১৪৮টি audit**, সঙ্গে MCQ sheet, খোলা মেনু, storage fallback ও footer credits মিলিয়ে **১৬৪টি audit** থাকে। Default heading/landmark নিয়ম ও WCAG 2.2 target-size চালু; সব পেজে skip link, ৩২০/৭২০ px reflow, text spacing, প্রকৃত no-JS এবং tracker-storage fallback-ও পরীক্ষা হয়।
 
-বাংলা MCQ suite-এ চার স্ক্রিনসাইজে light/dark অনুশীলন ও ১৭টি audit, study routines-এ blocked-script fallback-সহ ১৪টি এবং galaxy পূর্ণ/হালকা control-এ আরও ৮টি audit আছে—সব মিলিয়ে **১৯৫টি automated accessibility audit**। এগুলো পূর্ণ manual accessibility certification নয়; gradient/photo-র inconclusive ফল আলাদা review দরকার। [Accessibility review ও সীমাবদ্ধতা](docs/accessibility-review.md) দেখুন। CI pull request ও push-এ সাতটি suite চালায়, test-only `playwright-core`/`axe-core` ইনস্টল করে, port 8765-এ static site সার্ভ করে এবং accessibility report সংরক্ষণ করে।
+বাংলা MCQ-তে ১৭টি, study routines-এ ১৪টি, galaxy-তে ৮টি এবং নতুন ICT active/result state-এ আরও ৮টি audit—সব মিলিয়ে **২১১টি automated accessibility audit**। Speech suite আসল স্থানীয় MP4 চালানো ও play-এর আগে media request না হওয়া পরীক্ষা করে। এগুলো পূর্ণ manual accessibility certification নয়; ভিডিওর যাচাই করা caption/transcript এখনো নেই এবং gradient/photo-র inconclusive ফলের আলাদা review দরকার। [Accessibility review ও সীমাবদ্ধতা](docs/accessibility-review.md) দেখুন। CI pull request ও push-এ test-only Playwright/axe দিয়ে port 8765-এর static site পরীক্ষা করে; কোনো production feedback/test submission লাগে না।
 
 
 ## ফিচারসমূহ

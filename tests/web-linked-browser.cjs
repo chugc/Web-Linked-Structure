@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const {chromium} = require('playwright-core');
 const {pages, subjects} = require('../scripts/site-graph.cjs');
 const BASE = 'http://127.0.0.1:8765/';
+const directoryIds = Object.keys(pages).filter(id => id !== 'index');
 const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 const localOnly = route => route.request().url().startsWith(BASE) ? route.continue() : route.abort();
 async function assertPage(page, pattern) {
@@ -146,12 +147,15 @@ async function checkChapterVideo(page, javaScriptEnabled) {
       await page.goto(BASE + 'index.html#structure');
       const input = page.getByRole('searchbox');
       const visibleIds = () => page.locator('.network-directory a[data-page]:visible').evaluateAll(links => links.map(link => link.dataset.page));
-      assert.equal((await visibleIds()).length, 31);
-      assert.match(await page.locator('#directory-status').textContent(), /৩১/);
+      assert.equal((await visibleIds()).length, directoryIds.length);
+      assert.ok((await page.locator('#directory-status').textContent()).startsWith(directoryIds.length.toLocaleString('bn-BD') + 'টি'));
       for (const query of ['পদার্থবিজ্ঞান','PHYSICS','  physics  ']) {
         await input.fill(query);
         assert.deepEqual(await visibleIds(), ['physics'], query);
         assert.equal(await page.locator('.network-diagram').isVisible(), false);
+      }
+      for (const [query, id] of [['টপোলজি', 'ict-mcq-test'], ['হাদির', 'hadi-speech'], ['ict-mcq-test', 'ict-mcq-test']]) {
+        await input.fill(query); assert.deepEqual(await visibleIds(), [id], 'new resource search: ' + query);
       }
       await input.fill('বাংলা ২');
       assert.deepEqual(await visibleIds(), ['bangla-2']);
@@ -165,10 +169,10 @@ async function checkChapterVideo(page, javaScriptEnabled) {
       await page.locator('#directory-empty [data-search-reset]').click();
       assert.equal(await input.inputValue(), '');
       assert.equal(await input.evaluate(el => el === document.activeElement), true);
-      assert.equal((await visibleIds()).length, 31);
+      assert.equal((await visibleIds()).length, directoryIds.length);
       await input.fill('রসায়ন');
       await page.keyboard.press('Escape');
-      assert.equal((await visibleIds()).length, 31);
+      assert.equal((await visibleIds()).length, directoryIds.length);
       await input.fill('physics');
       await page.keyboard.press('Enter');
       assert.match(page.url(), /index\.html#structure$/);
@@ -223,7 +227,7 @@ async function checkChapterVideo(page, javaScriptEnabled) {
       assert.equal(await page.locator('.network-chip[data-page="android-app"]').isVisible(), false);
     }
     await page.goto(BASE + 'index.html#structure');
-    assert.match(await page.locator('#directory-status').textContent(), /৩০/);
+    assert.ok((await page.locator('#directory-status').textContent()).startsWith((directoryIds.length - 1).toLocaleString('bn-BD') + 'টি'));
     await page.getByRole('searchbox').fill('android');
     assert.equal(await page.locator('#directory-empty').isVisible(), true);
     await context.close();

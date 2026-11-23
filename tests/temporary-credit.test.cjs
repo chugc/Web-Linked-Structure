@@ -24,7 +24,7 @@ function run(now) {
 
 test('every shared page shows separate Mahadin/Morshed attributions and loads the independent expiry script', () => {
   const names = fs.readdirSync(site).filter(name => name.endsWith('.html') && name !== 'googleb7da7b15e33059e0.html');
-  assert.equal(names.length, 35);
+  assert.equal(names.length, 37);
   for (const name of names) {
     const html = fs.readFileSync(path.join(site, name), 'utf8');
     assert.equal((html.match(/id="temporary-credit"/g) || []).length, 1, name);

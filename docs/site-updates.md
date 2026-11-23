@@ -55,6 +55,7 @@ node scripts/site-navigation.cjs
 node scripts/generate-sitemap.cjs
 node scripts/breadcrumbs.cjs
 node scripts/bangla-mcq.cjs --check
+node scripts/ict-mcq.cjs --check
 node scripts/offline-manifest.cjs site
 node --test tests/*.test.cjs
 ```
@@ -66,6 +67,9 @@ node tests/study-routines-browser.cjs
 node tests/text-motion-browser.cjs
 node tests/galaxy-browser.cjs
 node tests/bangla-mcq-browser.cjs
+node tests/ict-mcq-browser.cjs
+node tests/hadi-speech-browser.cjs
+node tests/desktop-lite-browser.cjs
 node tests/android-browser.cjs
 node tests/web-linked-browser.cjs
 node tests/accessibility-browser.cjs

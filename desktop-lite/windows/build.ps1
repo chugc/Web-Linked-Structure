@@ -25,6 +25,8 @@ $license = Get-ChildItem $sdk -File -Recurse | Where-Object { $_.Name -match '^L
 if (-not $license) { throw 'The original WebView2 SDK license must accompany its adapters' }
 Copy-Item $license.FullName (Join-Path $out 'WEBVIEW2-SDK-LICENSE.txt')
 Copy-Item site (Join-Path $out 'site') -Recurse
+# Explicitly remove website-only video after the recursive copy.
+Get-ChildItem -LiteralPath (Join-Path $out 'site') -Recurse -File -Filter '*.mp4' | Remove-Item -Force
 Copy-Item desktop-lite/smoke-checks.json $out
 Copy-Item tests/fixtures/feedback-smoke.js $out
 Copy-Item desktop-lite/START-HERE.txt $out
