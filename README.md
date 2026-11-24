@@ -51,6 +51,13 @@
 - `Temp`-এর pinned `f7e5613` থেকে শুধু প্রাসঙ্গিক data/media আনা; online exam backend/analytics নয়। আগের বাংলা MCQ/playlist ও নিজস্ব feedback অপরিবর্তিত। `node scripts/ict-mcq.cjs [--check]` local bank ও HTML sheet তৈরি/যাচাই করে। [সূত্র, checksum, পরীক্ষা ও সীমা](docs/ict-topic-mcq.md)।
 - ৯ MB ভিডিওটি website-only; পেজ/পোস্টার/ICT test offline manifest-এ থাকলেও MP4 থাকে না। পরবর্তী Android/Full/Lite package থেকেও MP4 বাদ পড়ে; অ্যাপে প্রয়োজনে **মূল ভিডিও (GitHub)** বাইরের ব্রাউজারে খুলতে হবে। ইতিমধ্যে প্রকাশিত signed APK বা Full/Lite release বদলায় না; নতুন native package প্রকাশ করা হয়নি।
 
+## পুরোনো কলেজ সাইটের তথ্য, গ্যালারি ও শিক্ষক-সূত্র
+
+- **[আর্কাইভের তথ্য](https://chugc.cc.cd/college-info.html#archive-info)** — ১৪ এপ্রিল ২০২৬-এর সংরক্ষিত পাতার EIIN/ঠিকানা, আলাদা পুরোনো যোগাযোগ এবং প্রকাশের তারিখসহ ঐতিহাসিক নোটিশের উল্লেখ। Capture date তথ্য হালনাগাদের তারিখ নয়; পুরোনো ফরমকে চালু আবেদন বলা হয় না। বইয়ের ইতিহাস/বর্তমান রাখা যোগাযোগ বদলানো হয়নি; পুরোনো `?page_id=167`-কে সঠিকভাবে ফলাফলের পৃষ্ঠা বলা হয়েছে।
+- **[ফটো গ্যালারি](https://chugc.cc.cd/college-info.html#photo-gallery)** — আগের ব্যবহারকারী-প্রদত্ত ক্যাম্পাসের লোকাল ছবি এবং আর্কাইভের ক্যাপশনসহ দুইটি পুরোনো ছবির উৎস। বাইরের ছবি শুধু নিজে বোতাম চাপলে লোড হয়; ১৫ সেকেন্ডে না এলে স্পষ্ট error ও মূল ছবির link থাকে। No-JS-তেও source link আছে। দূরের JPEG এই পরিবেশে নামানো/ছবি দেখে যাচাই করা যায়নি; fixture tests সত্যিকারের Wayback availability-এর প্রমাণ নয়। বাইরের ছবিগুলো offline bundle-এ নেই।
+- **[শিক্ষকতথ্যের উৎস](https://chugc.cc.cd/teachers.html#teacher-sources)** — আগের ১৪টি ছবিযুক্ত পরিচিতি, ফোন ও শিক্ষক পরিষদ অপরিবর্তিত। যাচাইকৃত teacher Facebook URL প্রতিষ্ঠা করা যায়নি, তাই কোনো অনুমানভিত্তিক profile/SDK/embed যোগ হয়নি; পুরোনো তালিকা আলাদা করে চিহ্নিত।
+- `data/college-archive.json` ও `node scripts/college-archive.cjs [--check]` তারিখসহ HTML তৈরি/যাচাই করে। ১২৩টি local offline resource; remote images/MP4 বাদ থাকে। বিস্তারিত [সূত্র, network/native সীমা ও পরীক্ষা](docs/college-archive-gallery.md)।
+
 ## বাংলা ১ম পত্রের MCQ অনুশীলন
 
 - `bangla.html#bangla-mcq`-তে **MCQ টেস্ট দাও**: অধ্যায়, প্রশ্নের ধরন, প্রশ্নসংখ্যা ও সময় বেছে সরাসরি উত্তর দেওয়া যায়। শেষে নম্বর, সঠিক উত্তর, ব্যাখ্যা ও উৎস দেখা যায়; ভুল/বাদ দেওয়া প্রশ্ন আবার দেওয়া যায়।
@@ -95,9 +102,9 @@ node --test tests/*.test.cjs
 
 `node scripts/site-shell.cjs --check` স্থানীয় আইকন সেট এবং `node scripts/site-navigation.cjs --check` ফাইল না বদলে নেভিগেশন/shared shell হালনাগাদ আছে কি না যাচাই করে। পরীক্ষা ও Pages deployment-এ এই যাচাই চলে। Generated HTML রিপোতেই থাকে, তাই শুধু `site/` সার্ভ করলেই সাইট চলে।
 
-Browser পরীক্ষাগুলো: CI-তে Android presentation, web-linked, galaxy, text motion, তিন study routine, বাংলা MCQ, ICT MCQ, speech playback, desktop Lite ও accessibility—**১০টি suite** চলে। Primary axe-core 4.10.3 suite-এ **৩৭টি পেজে mobile/desktop ও light/dark মিলিয়ে ১৪৮টি audit**, সঙ্গে MCQ sheet, খোলা মেনু, storage fallback ও footer credits মিলিয়ে **১৬৪টি audit** থাকে। Default heading/landmark নিয়ম ও WCAG 2.2 target-size চালু; সব পেজে skip link, ৩২০/৭২০ px reflow, text spacing, প্রকৃত no-JS এবং tracker-storage fallback-ও পরীক্ষা হয়।
+Browser পরীক্ষাগুলো: CI-তে Android presentation, web-linked, galaxy, text motion, তিন study routine, বাংলা MCQ, ICT MCQ, speech playback, college archive/gallery, desktop Lite ও accessibility—**১১টি suite** চলে। Primary axe-core 4.10.3 suite-এ **৩৭টি পেজে mobile/desktop ও light/dark মিলিয়ে ১৪৮টি audit**, সঙ্গে MCQ sheet, খোলা মেনু, storage fallback ও footer credits মিলিয়ে **১৬৪টি audit** থাকে। Default heading/landmark নিয়ম ও WCAG 2.2 target-size চালু; সব পেজে skip link, ৩২০/৭২০ px reflow, text spacing, প্রকৃত no-JS এবং tracker-storage fallback-ও পরীক্ষা হয়।
 
-বাংলা MCQ-তে ১৭টি, study routines-এ ১৪টি, galaxy-তে ৮টি এবং নতুন ICT active/result state-এ আরও ৮টি audit—সব মিলিয়ে **২১১টি automated accessibility audit**। Speech suite আসল স্থানীয় MP4 চালানো ও play-এর আগে media request না হওয়া পরীক্ষা করে। এগুলো পূর্ণ manual accessibility certification নয়; ভিডিওর যাচাই করা caption/transcript এখনো নেই এবং gradient/photo-র inconclusive ফলের আলাদা review দরকার। [Accessibility review ও সীমাবদ্ধতা](docs/accessibility-review.md) দেখুন। CI pull request ও push-এ test-only Playwright/axe দিয়ে port 8765-এর static site পরীক্ষা করে; কোনো production feedback/test submission লাগে না।
+বাংলা MCQ-তে ১৭টি, study routines-এ ১৪টি, galaxy-তে ৮টি, ICT active/result state-এ ৮টি ও archive/gallery-তে ৮টি audit—primary suite-সহ সব মিলিয়ে **২১৯টি automated accessibility audit**। Speech suite আসল স্থানীয় MP4 চালানো ও play-এর আগে media request না হওয়া পরীক্ষা করে। এগুলো পূর্ণ manual accessibility certification নয়; ভিডিওর যাচাই করা caption/transcript এখনো নেই এবং gradient/photo-র inconclusive ফলের আলাদা review দরকার। [Accessibility review ও সীমাবদ্ধতা](docs/accessibility-review.md) দেখুন। CI pull request ও push-এ test-only Playwright/axe দিয়ে port 8765-এর static site পরীক্ষা করে; কোনো production feedback/test submission লাগে না।
 
 
 ## ফিচারসমূহ

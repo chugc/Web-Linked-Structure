@@ -44,7 +44,7 @@ Every audit uses the **default axe rules plus the WCAG 2.2 `target-size` rule**,
 
 The viewport checks exercise zoom-equivalent **CSS reflow widths**, not a claim that every browser's native zoom or text-only zoom has been manually tested.
 
-Four interactive suites also use default axe plus target-size rules: **Bangla MCQ (17 audits)** for setup/running/confirmation/results/fallback states, **study routines (14)** including the unenhanced three-plan fallback, **galaxy controls (8)** for full/lite and light/dark, and **ICT topic MCQ (8)** for active/graded local tests at 320/1440 px in both themes. That is **211 automated audits** across these five suites. All **ten** browser suites remain part of CI: Android presentation, web-linked navigation, galaxy, text motion, study routines, Bangla MCQ, ICT MCQ, speech playback, desktop Lite and accessibility.
+Five interactive suites also use default axe plus target-size rules: **Bangla MCQ (17 audits)** for setup/running/confirmation/results/fallback states, **study routines (14)** including the unenhanced three-plan fallback, **galaxy controls (8)** for full/lite and light/dark, **ICT topic MCQ (8)** for active/graded local tests, and **college archive/gallery (8)** for loaded/error images and teacher-source notes. That is **219 automated audits** including the primary suite. All **eleven** browser suites remain part of CI: Android presentation, web-linked navigation, galaxy, text motion, study routines, Bangla MCQ, ICT MCQ, speech playback, college archive/gallery, desktop Lite and accessibility. Archive image tests use explicit fixtures, not real third-party images; their passing result does not verify remote availability or the full visual content of the original photos. See [the dated archive review](college-archive-gallery.md).
 
 The website test workflow runs on relevant **pull requests and pushes**, has a 20-minute limit, and uploads the primary accessibility report for seven days, including inconclusive findings. No real portal login, student submission or feedback queue delivery is needed for these tests.
 
@@ -60,7 +60,7 @@ NODE_PATH="$PWD/.cache/study-tools/node_modules" \
   node tests/accessibility-browser.cjs
 ```
 
-Set `CHROME_PATH` if Chrome is not at `/usr/bin/google-chrome`. Run the other nine `tests/*-browser.cjs` entry points as listed in the workflow. Generated reports, browser binaries and screenshots belong in ignored `.cache/`, not the published site.
+Set `CHROME_PATH` if Chrome is not at `/usr/bin/google-chrome`. Run the other ten `tests/*-browser.cjs` entry points as listed in the workflow. Generated reports, browser binaries and screenshots belong in ignored `.cache/`, not the published site.
 
 ## New video and ICT topic
 
