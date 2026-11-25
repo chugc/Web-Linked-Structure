@@ -17,7 +17,7 @@ test('all navigable pages load the saved theme early and provide an offline SVG 
     assert.match(html, /class="theme-toggle"[^>]*aria-label="ডার্ক মোড"[^>]*aria-pressed="false"[^>]*hidden/);
     for (const icon of ['theme-moon', 'theme-sun']) assert.ok(html.includes(`icon ${icon}`), name);
   }
-  assert.equal(pages, 35);
+  assert.equal(pages, 37);
   const manifest = require('../scripts/offline-manifest.cjs').makeManifest(site).files;
   for (const asset of ['assets/theme.js', 'assets/theme.css', 'assets/icons.svg']) assert.ok(manifest.some(x => x.path === asset), asset);
 });

@@ -1,0 +1,13 @@
+.speech-content{padding-top:10px}
+.speech-wrap{max-width:980px}
+.speech-wrap>h2{font-size:26px;line-height:1.7}
+.speech-video{max-width:560px;margin:22px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;scroll-margin-top:calc(var(--header-height) + 20px)}
+.speech-video video{display:block;width:100%;height:auto;aspect-ratio:1/1;background:#000}
+.speech-video figcaption{font-size:13px;color:var(--muted);background:var(--panel);line-height:1.8;padding:12px 16px}
+.speech-note{max-width:800px;color:var(--muted);font-size:15px;line-height:1.9;margin:16px 0}
+.speech-note a{color:var(--green2);text-decoration:underline;text-underline-offset:3px}
+.speech-actions{margin:22px 0}
+.speech-actions .btn{white-space:normal}
+.speech-access{max-width:800px;color:var(--text);margin-top:24px}
+.speech-access h2{font-size:20px;line-height:1.7;margin-bottom:8px}
+.speech-access p{margin:0}

@@ -10,9 +10,9 @@ const site = path.join(__dirname, '../site');
 const read = file => fs.readFileSync(path.join(site, file), 'utf8');
 const script = read('assets/galaxy.js');
 
-test('all 35 pages place one labelled lite-mode control inside main, never in the menu', () => {
+test('all 37 pages place one labelled lite-mode control inside main, never in the menu', () => {
   const pages = fs.readdirSync(site).filter(name => name.endsWith('.html') && !name.startsWith('google'));
-  assert.equal(pages.length, 35);
+  assert.equal(pages.length, 37);
   for (const file of pages) {
     const html = read(file);
     assert.ok(html.includes(renderGalaxyBackdrop()), file);

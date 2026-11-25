@@ -41,9 +41,9 @@ function setup({count = 3, reduced = false, lite = false, hidden = false, unsupp
   return {attrs,handlers,docHandlers,nodes,animations,observers,mutations,media,document,enter};
 }
 
-test('all 35 shared pages load finite text entrances after the existing motion control', () => {
+test('all 37 shared pages load finite text entrances after the existing motion control', () => {
   const names=fs.readdirSync(site).filter(name=>name.endsWith('.html') && !name.startsWith('google'));
-  assert.equal(names.length,35);
+  assert.equal(names.length,37);
   for (const name of names) {
     const html=read(name);
     assert.equal(html.split('assets/text-motion.js?v=2').length-1,1,name);

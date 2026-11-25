@@ -21,5 +21,7 @@ test('the news-based HSC schedule is partial, explicitly provisional and cites p
 test('college sources are attributed and unverified portraits are not invented', () => {
   const college = read('college-info.html'), teachers = read('teachers.html');
   for (const item of ['১২৯৪১২','১৮০২','https://chugc.edu.bd/?page_id=167','http://services.nu.edu.bd/nu-app/college/profile/1802','প্রতিষ্ঠার সাল এক নয়']) assert.ok(college.includes(item), item);
-  for (const item of ['মিলি আক্তার তমা','মোহাম্মদ সাফায়েত মিয়া','যাচাইযোগ্য পরিষ্কার ছবি পাওয়া যায়নি','https://chugc.edu.bd/']) assert.ok(teachers.includes(item), item);
+  for (const item of ['মিলি আক্তার তমা','মোহাম্মদ সাফায়েত মিয়া','নতুন offline portrait বা social profile যোগ করা হয়নি','বর্তমান নিয়োগ, কর্মস্থল বা পদোন্নতি যাচাই করা নয়','https://chugc.edu.bd/']) assert.ok(teachers.includes(item), item);
+  const historical = teachers.match(/<section class="teacher-section" id="historical-online-teachers">[\s\S]*?<\/section>/)[0];
+  assert.doesNotMatch(historical, /<img|href="(?:tel:|https:\/\/(?:www\.)?facebook\.com)/, 'do not invent portraits, new contacts or guessed accounts');
 });

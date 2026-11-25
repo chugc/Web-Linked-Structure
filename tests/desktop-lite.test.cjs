@@ -94,7 +94,7 @@ function fixture() {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'chugc-lite-fixture-'));
   const release = path.join(temp, 'release'), windows = path.join(temp, 'windows');
   fs.mkdirSync(release); fs.mkdirSync(windows);
-  fs.cpSync(path.join(root, 'site'), path.join(windows, 'site'), {recursive: true});
+  fs.cpSync(path.join(root, 'site'), path.join(windows, 'site'), {recursive: true, filter: source => !source.endsWith('.mp4')});
   for (const file of ['smoke-checks.json', 'START-HERE.txt']) fs.copyFileSync(path.join(root, 'desktop-lite', file), path.join(windows, file));
   fs.copyFileSync(path.join(root, 'tests/fixtures/feedback-smoke.js'), path.join(windows, 'feedback-smoke.js'));
   fs.copyFileSync(path.join(root, 'LICENSE'), path.join(windows, 'LICENSE-GPL-3.0.txt'));
@@ -163,6 +163,10 @@ test('release preparation refuses mixed sources/runs, extra files, changed packa
     fs.writeFileSync(path.join(f.windows, 'electron.exe'), 'a browser bundle is not Lite');
     assert.throws(() => lite.verifyWindowsTree(f.windows), /browser\/\.NET runtime|unexpected Windows payload/);
     fs.unlinkSync(path.join(f.windows, 'electron.exe'));
+    const video = path.join(f.windows, 'site/assets/hadis-special-speech.mp4');
+    fs.writeFileSync(video, 'website-only media must not sneak into the offline package');
+    assert.throws(() => lite.verifyWindowsTree(f.windows), /no extra or missing bundled files/);
+    fs.unlinkSync(video);
     const home = path.join(f.windows, 'site/index.html');
     fs.writeFileSync(home, fs.readFileSync(home, 'utf8').replace(/\n/g, '\r\n'));
     assert.throws(() => lite.verifyWindowsTree(f.windows), /bundled pages\/fonts\/quiz must match tested source/, 'do not silently normalize away hash-affecting cross-OS changes');

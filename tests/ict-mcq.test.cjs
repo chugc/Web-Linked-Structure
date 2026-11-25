@@ -1,273 +1,112 @@
+'use strict';
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const vm = require('node:vm');
-const core = require('../site/assets/mcq-core.js');
-const bank = require('../data/ict-mcq.json');
-const {validateIctBank, sheetRows, outputs, generate} = require('../scripts/ict-mcq.cjs');
+const crypto = require('node:crypto');
+const {execFileSync} = require('node:child_process');
+const core = require('../site/assets/ict-mcq-core.js');
+const generator = require('../scripts/ict-mcq.cjs');
+const bank = require('../site/assets/ict-mcq-bank.js');
+const {pages, graph, hrefFor} = require('../scripts/site-graph.cjs');
+const {makeManifest} = require('../scripts/offline-manifest.cjs');
+const root = path.resolve(__dirname, '..');
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const copy = () => structuredClone(bank);
+function random(seed) { return () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed / 4294967296; }; }
 
-const ROOT = path.join(__dirname, '..');
-const read = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
-const clone = value => JSON.parse(JSON.stringify(value));
+test('the exact pinned 24 ICT drafts and explanations remain separate from the PDF-based Bangla bank', () => {
+  assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root, generator.SOURCE))).digest('hex'), generator.SOURCE_SHA256);
+  assert.deepEqual(bank, generator.loadBank()); core.validateBank(bank);
+  const raw = JSON.parse(read(generator.SOURCE));
+  assert.deepEqual(bank.questions.map(q => q.id), Array.from({length:24}, (_, i) => `ict-topology-cable-${String(i + 1).padStart(3, '0')}`));
+  bank.questions.forEach((q, i) => {
+    assert.deepEqual([q.prompt, ...q.options, q.explanation, q.difficulty], raw.questions.ict['1'][i]);
+    assert.equal(q.answer, 0); assert.ok(q.explanation.length >= 60);
+  });
+  assert.equal(bank.source, 'ai_draft'); assert.equal(bank.teacherVerified, false);
+  assert.match(bank.sourceNote, /শিক্ষকের যাচাই বাকি/);
+  assert.equal(bank.provenance.commit, generator.SOURCE_COMMIT);
+  assert.equal(bank.topic, 'network-topology-cable');
+  assert.equal(require('../data/bangla-mcq.json').questions.length, 130);
+  assert.match(read('.gitattributes'), /^data\/mcq\/ict-topology-cable\.json text eol=lf$/m);
+});
 
-test('ICT bank has 48 validated chapter-aligned questions across all 6 ICT chapters', () => {
-  assert.equal(validateIctBank(bank), true);
-  assert.equal(bank.schemaVersion, 1);
-  assert.equal(bank.subject, 'ict');
-  assert.equal(bank.chapters.length, 6);
-  assert.equal(bank.questions.length, 48);
+test('invalid or misleading topic banks fail closed', () => {
+  const mutations = [b=>{b.schemaVersion=2;}, b=>{b.subject='bangla';}, b=>{b.topic='all';}, b=>{b.teacherVerified=true;}, b=>{b.source='verified';},
+    b=>{b.sourceNote='';}, b=>{b.questions.pop();}, b=>{b.questions[0].id=b.questions[1].id;}, b=>{b.questions[0].prompt=b.questions[1].prompt;},
+    b=>{b.questions[0].options[0]=b.questions[0].options[1];}, b=>{b.questions[0].answer=4;}, b=>{b.questions[0].explanation='';}, b=>{b.questions[0].difficulty='approved';}];
+  for (const mutate of mutations) { const b=copy(); mutate(b); assert.throws(()=>core.validateBank(b), /Invalid ICT/); }
+});
 
-  const ictHtml = read('site/ict.html');
-  const trackerHtml = read('site/tracker.html');
-  for (let index = 0; index < bank.chapters.length; index++) {
-    const chapter = bank.chapters[index];
-    assert.equal(chapter.trackerChapter, String(index));
-    const chapterQuestions = bank.questions.filter(q => q.chapterId === chapter.id);
-    assert.equal(chapterQuestions.length, 8, chapter.id);
-    for (const html of [ictHtml, trackerHtml]) {
-      assert.ok(html.includes(`data-subject="ict" data-chapter="${chapter.trackerChapter}"`), chapter.id);
+test('10/20/24 unique questions and shuffled options always carry the correct answer without mutating the source', () => {
+  const before=JSON.stringify(bank); const byId=new Map(bank.questions.map(q=>[q.id,q]));
+  for (const count of [10,20,24]) for (let seed=1;seed<=12;seed++) {
+    const a=core.createAttempt(bank,count,{now:0,random:random(seed)});
+    assert.equal(a.questions.length,count); assert.equal(new Set(a.questions.map(q=>q.id)).size,count);
+    assert.equal(a.deadline,count*40000); assert.deepEqual(a.answers,Array(count).fill(null));
+    for (const q of a.questions) {
+      const source=byId.get(q.id);
+      assert.deepEqual(q.options.slice().sort(),source.options.slice().sort());
+      assert.equal(q.options[q.answer],source.options[source.answer]);
     }
   }
+  assert.notDeepEqual(core.createAttempt(bank,24,{random:random(1)}).questions,core.createAttempt(bank,24,{random:random(2)}).questions);
+  assert.equal(JSON.stringify(bank),before);
+  for (const count of [0,5,25,100,'10',NaN]) assert.throws(()=>core.createAttempt(bank,count));
+  assert.throws(()=>core.createAttempt(bank,10,{now:Infinity}));
+  assert.throws(()=>core.shuffle([1,2],()=>1));
 });
 
-test('invalid ICT MCQ answer keys, duplicate options, duplicate IDs and bad chapters fail closed', () => {
-  const mutations = [
-    b => { b.schemaVersion = 2; },
-    b => { b.subject = 'physics'; },
-    b => { b.questions[0].answer = 4; },
-    b => { b.questions[0].answer = '0'; },
-    b => { b.questions[0].options[2] = b.questions[0].options[0]; },
-    b => { b.questions[1].id = b.questions[0].id; },
-    b => { b.questions[0].chapterId = 'missing-chapter'; },
-    b => { b.questions[0].explanation = ''; }
-  ];
-  for (const mutate of mutations) {
-    const candidate = clone(bank);
-    mutate(candidate);
-    assert.throws(() => validateIctBank(candidate), /Invalid ICT MCQ/);
-  }
+test('three distinct picks lock a question; unchanged, invalid, expired and finished choices do not count', () => {
+  const a=core.createAttempt(bank,10,{now:0,random:random(4)});
+  assert.equal(core.choose(a,0,0,1),true); assert.equal(a.picks[0],1);
+  assert.equal(core.choose(a,0,0,2),false); assert.equal(a.picks[0],1);
+  assert.equal(core.choose(a,0,1,3),true); assert.equal(core.choose(a,0,2,4),true);
+  assert.equal(core.choose(a,0,3,5),false); assert.equal(a.answers[0],2); assert.equal(a.picks[0],3);
+  for (const [i,answer] of [[-1,0],[10,0],[1,4],[1,0.5],[0.5,0]]) assert.equal(core.choose(a,i,answer,5),false);
+  assert.equal(core.choose(a,1,0,a.deadline),false); assert.equal(a.answers[1],null);
+  core.finish(a,5); assert.equal(core.choose(a,1,0,6),false);
 });
 
-test('generated ICT browser bank, script-free sheet and CSV export stay in sync', () => {
-  assert.deepEqual(require('../site/assets/ict-mcq-bank.js'), bank);
-  assert.deepEqual(generate(true), []);
-  assert.equal(sheetRows(bank).length, 49);
-  assert.ok(sheetRows(bank).every(row => row.length === 13));
-
-  const sheet = read('site/assets/ict-mcq-sheet.html');
-  assert.equal((sheet.match(/class="sheet-question"/g) || []).length, 48);
-  assert.equal((sheet.match(/class="sheet-answer"/g) || []).length, 48);
-  assert.doesNotMatch(sheet, /<script\b/);
-  assert.match(sheet, /\.\.\/ict\.html#ict-mcq/);
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  for (const q of bank.questions) {
-    assert.ok(sheet.includes(`data-question-id="${q.id}"`), q.id);
-    assert.ok(sheet.includes(esc(q.explanation)), q.id);
-  }
-
-  const csvText = read('docs/ict-mcq-sheet.csv');
-  assert.ok(csvText.startsWith('\uFEFF"ID"'));
-  assert.match(read('.gitattributes'), /docs\/ict-mcq-sheet\.csv -text whitespace=[^\n]*cr-at-eol/);
-
-  const candidate = clone(bank);
-  candidate.questions[0].prompt = '<script>alert(1)</script>';
-  candidate.questions[0].id = 'ict-"<&';
-  const rendered = outputs(candidate);
-  assert.ok(rendered.get('site/assets/ict-mcq-sheet.html').includes('data-question-id="ict-&quot;&lt;&amp;"'));
-  assert.ok(rendered.get('site/assets/ict-mcq-sheet.html').includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
-  assert.ok(!rendered.get('site/assets/ict-mcq-bank.js').includes('<script>'));
+test('absolute deadlines, untimed mode and idempotent grading distinguish correct/wrong/skipped', () => {
+  const a=core.createAttempt(bank,10,{now:1000,random:random(5)});
+  assert.equal(core.remainingSeconds(a,1000),400); assert.equal(core.remainingSeconds(a,1001),400);
+  assert.equal(core.expired(a,400999),false); assert.equal(core.expired(a,401000),true); assert.equal(core.remainingSeconds(a,999999),0);
+  core.choose(a,0,a.questions[0].answer,1001); core.choose(a,1,(a.questions[1].answer+1)%4,1002);
+  const result=core.finish(a,2000);
+  assert.deepEqual(result,{correct:1,wrong:1,skipped:8,total:10,timeUp:false}); assert.equal(core.finish(a,999999),result);
+  const timed=core.createAttempt(bank,20,{now:0}); assert.equal(core.finish(timed,800000).timeUp,true);
+  const untimed=core.createAttempt(bank,24,{now:0,timed:false});
+  assert.equal(core.remainingSeconds(untimed,9e12),null); assert.equal(core.expired(untimed,9e12),false);
+  untimed.questions.forEach((q,i)=>assert.equal(core.choose(untimed,i,q.answer,9e12),true));
+  assert.deepEqual(core.finish(untimed,9e12),{correct:24,wrong:0,skipped:0,total:24,timeUp:false});
 });
 
-test('ICT page mounts one progressive-enhancement MCQ desk and keeps offline manifest synced', () => {
-  const html = read('site/ict.html');
-  const main = html.match(/<main\b[\s\S]*?<\/main>/)[0];
-  const nav = html.match(/<nav>[\s\S]*?<\/nav>/)[0];
-  assert.equal((html.match(/id="ict-mcq"/g) || []).length, 1);
-  assert.ok(main.includes('id="ict-mcq"'));
-  assert.ok(!nav.includes('ict-mcq-open'));
-  assert.ok(main.includes('id="ict-mcq-open" aria-controls="ict-mcq-app" hidden'));
-  assert.ok(main.indexOf('id="ict-mcq"') < main.indexOf('data-subject="ict"'));
-  assert.match(main, /সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না/);
-
-  for (const [asset, version] of [['mcq-core.js', 1], ['ict-mcq-bank.js', 1], ['ict-mcq.js', 1]]) {
-    assert.equal((html.match(new RegExp(`src="assets/${asset.replace('.', '\\.')}\\?v=${version}"`, 'g')) || []).length, 1);
-  }
-
-  const js = read('site/assets/ict-mcq.js');
-  assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|localStorage|sessionStorage|innerHTML|eval\(/);
-  assert.doesNotMatch(js, /\.replaceChildren\(/);
-
-  const manifest = require('../scripts/offline-manifest.cjs').makeManifest(path.join(ROOT, 'site'));
-  const paths = new Set(manifest.files.map(f => f.path));
-  for (const file of ['ict.html', 'assets/mcq-core.js', 'assets/ict-mcq-bank.js', 'assets/ict-mcq.js', 'assets/bangla-mcq.css', 'assets/mcq-sheet.css', 'assets/ict-mcq-sheet.html']) {
-    assert.ok(paths.has(file), file);
-  }
-  assert.equal(paths.has('data/ict-mcq.json'), false);
-  assert.equal(paths.has('docs/ict-mcq-sheet.csv'), false);
+test('the generated static sheet, escaped text and local scripts support honest no-JS/offline fallback', () => {
+  execFileSync(process.execPath,['scripts/ict-mcq.cjs','--check'],{cwd:root});
+  assert.deepEqual(generator.generate(true),[]);
+  const html=read('site/ict-mcq-test.html'); assert.ok(html.includes(generator.renderSheet(bank)));
+  assert.equal((html.match(/class="ict-sheet-question"/g)||[]).length,24);
+  assert.match(html, /<form id="ict-test-setup"[^>]*hidden>/);
+  assert.match(html, /AI-লিখিত খসড়া প্রশ্ন/); assert.match(html, /কোনো শিক্ষক এখনো এগুলো যাচাই করেননি/);
+  assert.match(html, /ICT ২য় অধ্যায়/); assert.match(html, /সময়সীমা থাকবে না/);
+  const b=copy(); b.questions[0].prompt='<script>alert("not markup")</script>';
+  assert.doesNotMatch(generator.renderSheet(b), /<script>/); assert.match(generator.renderSheet(b), /&lt;script&gt;/);
+  const source=['ict-mcq-core.js','ict-mcq-test.js'].map(f=>read('site/assets/'+f)).join('\n');
+  assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|supabase|localStorage|sessionStorage|innerHTML|outerHTML|\.chap/);
+  assert.match(source, /textContent/); assert.match(source, /visibilitychange/); assert.match(source, /pagehide/);
+  const manifest=makeManifest(path.join(root,'site')).files.map(f=>f.path);
+  for (const file of ['ict-mcq-test.html','assets/ict-mcq-core.js','assets/ict-mcq-bank.js','assets/ict-mcq-test.js','assets/ict-mcq-test.css']) assert.ok(manifest.includes(file),file);
 });
 
-test('ICT MCQ interactive script starts, navigates, grades and resets cleanly in a DOM harness', () => {
-  const nodesById = {};
-  function makeNode(tag, id) {
-    const listeners = {};
-    const attrs = {};
-    let text = '';
-    const node = {
-      tagName: String(tag || 'div').toUpperCase(),
-      id: id || '',
-      className: '',
-      value: '',
-      type: '',
-      name: '',
-      checked: false,
-      disabled: false,
-      hidden: false,
-      open: false,
-      max: 0,
-      dataset: {},
-      children: [],
-      parentElement: null,
-      parentNode: null,
-      style: {},
-      get textContent() { return text; },
-      set textContent(v) {
-        text = String(v);
-        if (v === '') this.children = [];
-      },
-      setAttribute(k, v) { attrs[k] = String(v); if (k === 'id') { this.id = String(v); nodesById[this.id] = this; } },
-      getAttribute(k) { return Object.prototype.hasOwnProperty.call(attrs, k) ? attrs[k] : null; },
-      removeAttribute(k) { delete attrs[k]; },
-      toggleAttribute(k, force) {
-        const next = force === undefined ? !Object.prototype.hasOwnProperty.call(attrs, k) : Boolean(force);
-        if (next) attrs[k] = ''; else delete attrs[k];
-      },
-      appendChild(child) {
-        if (child && typeof child === 'object') {
-          child.parentNode = this;
-          child.parentElement = this;
-          this.children.push(child);
-          if (child.id) nodesById[child.id] = child;
-        }
-        return child;
-      },
-      append(...items) {
-        for (const item of items) this.appendChild(typeof item === 'string' ? {textContent: item} : item);
-      },
-      remove() {
-        if (this.parentNode) {
-          const idx = this.parentNode.children.indexOf(this);
-          if (idx >= 0) this.parentNode.children.splice(idx, 1);
-        }
-      },
-      querySelector(sel) {
-        if (sel.startsWith('#')) return nodesById[sel.slice(1)] || null;
-        if (sel === 'input') {
-          let found = null;
-          (function walk(n) {
-            for (const c of n.children || []) {
-              if (!found && c.tagName === 'INPUT') { found = c; return; }
-              walk(c);
-            }
-          }(this));
-          return found;
-        }
-        return null;
-      },
-      addEventListener(type, fn) { (listeners[type] = listeners[type] || []).push(fn); },
-      dispatch(type, extra) {
-        const evt = Object.assign({type, target: this, preventDefault() {}}, extra || {});
-        for (const fn of listeners[type] || []) fn.call(this, evt);
-      },
-      click() { this.dispatch('click'); },
-      focus() { document.activeElement = this; },
-      scrollIntoView() {}
-    };
-    if (id) nodesById[id] = node;
-    return node;
-  }
-
-  const rootNode = makeNode('section', 'ict-mcq');
-  const ids = [
-    'ict-mcq-open', 'ict-mcq-close', 'ict-mcq-fallback', 'ict-mcq-app', 'ict-mcq-setup', 'ict-mcq-setup-title',
-    'ict-mcq-config', 'ict-mcq-chapter', 'ict-mcq-category', 'ict-mcq-count', 'ict-mcq-duration',
-    'ict-mcq-availability', 'ict-mcq-start', 'ict-mcq-running', 'ict-mcq-live', 'ict-mcq-question-index',
-    'ict-mcq-answered', 'ict-mcq-progress', 'ict-mcq-palette', 'ict-mcq-clock', 'ict-mcq-question-meta',
-    'ict-mcq-prompt', 'ict-mcq-options', 'ict-mcq-prev', 'ict-mcq-clear', 'ict-mcq-next', 'ict-mcq-submit',
-    'ict-mcq-exit', 'ict-mcq-confirm', 'ict-mcq-confirm-title', 'ict-mcq-confirm-text', 'ict-mcq-confirm-yes',
-    'ict-mcq-confirm-no', 'ict-mcq-result', 'ict-mcq-result-title', 'ict-mcq-score', 'ict-mcq-percent',
-    'ict-mcq-correct', 'ict-mcq-wrong', 'ict-mcq-skipped', 'ict-mcq-result-reason', 'ict-mcq-retry',
-    'ict-mcq-retry-wrong', 'ict-mcq-new', 'ict-mcq-csv', 'ict-mcq-review'
-  ];
-  for (const id of ids) rootNode.appendChild(makeNode('div', id));
-  const clockWrap = makeNode('div', 'ict-mcq-clock-wrap');
-  clockWrap.appendChild(nodesById['ict-mcq-clock']);
-
-  nodesById['ict-mcq-open'].hidden = true;
-  nodesById['ict-mcq-setup'].hidden = true;
-  nodesById['ict-mcq-running'].hidden = true;
-  nodesById['ict-mcq-confirm'].hidden = true;
-  nodesById['ict-mcq-result'].hidden = true;
-  nodesById['ict-mcq-csv'].hidden = true;
-
-  const allOpt = makeNode('option');
-  allOpt.value = 'all';
-  nodesById['ict-mcq-chapter'].appendChild(allOpt);
-  nodesById['ict-mcq-chapter'].value = 'all';
-  nodesById['ict-mcq-category'].value = 'all';
-  nodesById['ict-mcq-count'].value = '5';
-  nodesById['ict-mcq-duration'].value = '0';
-
-  const document = {
-    activeElement: null,
-    hidden: false,
-    body: makeNode('body'),
-    documentElement: {classList: {contains: () => false}},
-    querySelector: sel => sel === '#ict-mcq' ? rootNode : null,
-    createElement: tag => makeNode(tag),
-    createTextNode: t => ({textContent: String(t)}),
-    addEventListener: () => {}
-  };
-  const window = {
-    HSC_MCQ: core,
-    HSC_ICT_MCQ_BANK: bank,
-    document,
-    setInterval: () => 1,
-    clearInterval: () => {},
-    addEventListener: () => {}
-  };
-
-  vm.runInNewContext(read('site/assets/ict-mcq.js'), {
-    window, document, Math, Date, Number, String, Array, Object, Map, Set, Boolean, setInterval: () => 1, clearInterval: () => {}, setTimeout: () => {}
-  });
-
-  assert.equal(nodesById['ict-mcq-open'].hidden, false);
-  assert.equal(nodesById['ict-mcq-fallback'].hidden, true);
-  assert.equal(nodesById['ict-mcq-chapter'].children.length, 7); // 'all' + 6 chapters
-
-  nodesById['ict-mcq-open'].click();
-  assert.equal(nodesById['ict-mcq-setup'].hidden, false);
-
-  nodesById['ict-mcq-chapter'].value = 'ict-ch3';
-  nodesById['ict-mcq-chapter'].dispatch('change');
-  nodesById['ict-mcq-count'].value = '5';
-  nodesById['ict-mcq-config'].dispatch('submit');
-
-  assert.equal(nodesById['ict-mcq-running'].hidden, false);
-  assert.equal(nodesById['ict-mcq-options'].children.length, 4);
-  assert.equal(nodesById['ict-mcq-palette'].children.length, 5);
-
-  // Select first option on question 1
-  const firstOptionInput = nodesById['ict-mcq-options'].children[0].children[0];
-  firstOptionInput.checked = true;
-  firstOptionInput.dispatch('change');
-  assert.match(nodesById['ict-mcq-answered'].textContent, /১টির উত্তর দেওয়া হয়েছে/);
-
-  // Submit via inline confirmation
-  nodesById['ict-mcq-submit'].click();
-  assert.equal(nodesById['ict-mcq-confirm'].hidden, false);
-  nodesById['ict-mcq-confirm-yes'].click();
-
-  assert.equal(nodesById['ict-mcq-result'].hidden, false);
-  assert.equal(nodesById['ict-mcq-review'].children.length, 5);
+test('the topic is reciprocally discoverable without reclassifying subjects or changing ICT tracker identities', () => {
+  assert.equal(pages['ict-mcq-test'].kind,'practice'); assert.equal(pages['ict-mcq-test'].subject,'ict');
+  for (const id of ['index','ict','classes','tracker','feedback']) assert.ok(graph[id].has('ict-mcq-test')&&graph['ict-mcq-test'].has(id));
+  assert.equal(hrefFor('ict-mcq-test','classes'),'classes.html#class-ict');
+  assert.equal(hrefFor('ict-mcq-test','tracker'),'tracker.html#track-ict');
+  const ict=read('site/ict.html');
+  assert.deepEqual([...ict.matchAll(/data-subject="ict" data-chapter="(\d+)"/g)].map(m=>Number(m[1])),[0,1,2,3,4,5]);
+  assert.match(ict, /class="btn btn-p" href="ict-mcq-test\.html"/);
+  assert.match(read('site/index.html'), /href="ict-mcq-test\.html"/);
 });

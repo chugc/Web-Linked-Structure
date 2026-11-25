@@ -10,6 +10,8 @@ const pages = {
   english: {label: 'English 1st Paper', kind: 'subject', icon: '🌍'},
   'english-2': {label: 'English 2nd Paper', kind: 'subject', icon: '📘'},
   ict: {label: 'তথ্য ও যোগাযোগ প্রযুক্তি (ICT)', shortLabel: 'ICT', kind: 'subject', icon: '💻'},
+  'ict-mcq-test': {label: 'ICT MCQ: টপোলজি ও কেবল', kind: 'practice', subject: 'ict', icon: '💻'},
+  'hadi-speech': {label: 'হাদির বিশেষ বক্তব্য', kind: 'media', icon: '🎥'},
   physics: {label: 'পদার্থবিজ্ঞান ১ম ও ২য় পত্র', shortLabel: 'পদার্থবিজ্ঞান', kind: 'subject', icon: '⚛️'},
   chemistry: {label: 'রসায়ন ১ম ও ২য় পত্র', shortLabel: 'রসায়ন', kind: 'subject', icon: '🧪'},
   math: {label: 'উচ্চতর গণিত ১ম ও ২য় পত্র', shortLabel: 'উচ্চতর গণিত', kind: 'subject', icon: '📐'},
@@ -76,12 +78,16 @@ connect('tracker', 'hsc-2027-routine');
 connect('student-group', 'feedback');
 connect('student-group', 'android-app');
 connect('android-app', 'feedback');
+// Topic practice is not a new subject or tracker chapter. The speech is not an ICT lesson.
+for (const id of ['ict', 'classes', 'tracker', 'feedback']) connect('ict-mcq-test', id);
+for (const id of ['student-group', 'feedback']) connect('hadi-speech', id);
 
 const fileOf = id => `${id}.html`;
 function hrefFor(from, to) {
   // Jump straight to this subject's resources, without changing any storage key.
-  let fragment = pages[from].kind === 'subject' && ['classes', 'tracker'].includes(to)
-    ? `#${to === 'classes' ? 'class' : 'track'}-${from}` : '';
+  const subject = pages[from].kind === 'subject' ? from : pages[from].subject;
+  let fragment = subject && ['classes', 'tracker'].includes(to)
+    ? `#${to === 'classes' ? 'class' : 'track'}-${subject}` : '';
   if (to === 'routine') {
     const department = departments.includes(from) ? from : departments.find(id => subjectGroups[id].includes(from));
     if (department) fragment = `#${department}`;

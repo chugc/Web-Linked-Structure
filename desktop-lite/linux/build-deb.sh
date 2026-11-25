@@ -13,6 +13,8 @@ app="$tmp/opt/$pkg"
 mkdir -p "$tmp/DEBIAN" "$app/site" "$tmp/usr/bin" "$tmp/usr/share/applications" \
   "$tmp/usr/share/icons/hicolor/256x256/apps" "$tmp/usr/share/doc/$pkg"
 cp -a site/. "$app/site/"
+# Website-only video must not inflate the small offline package.
+find "$app/site" -type f -name '*.mp4' -delete
 cp desktop-lite/linux/{hsc-lite.py,policy.py,server.py} "$app/"
 cp desktop-lite/smoke-checks.json "$app/"
 cp tests/fixtures/feedback-smoke.js "$app/"

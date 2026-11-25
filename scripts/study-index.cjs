@@ -69,6 +69,27 @@ function buildIndex() {
       keywords: 'ict mcq quiz html binary c sql আইসিটি এমসিকিউ কুইজ টেস্ট'
     },
     {
+      id: 'tool-ict-topic-mcq',
+      title: 'ICT টপোলজি ও কেবল MCQ টেস্ট (২৪ প্রশ্ন)',
+      subtitle: '২য় অধ্যায়: নেটওয়ার্ক টপোলজি ও কেবল অনুশীলন',
+      href: 'ict-mcq-test.html',
+      keywords: 'ict topology cable network star bus ring mesh fiber coaxial twisted pair টপোলজি কেবল নেটওয়ার্ক'
+    },
+    {
+      id: 'tool-hadi-speech',
+      title: 'হাদির বিশেষ বক্তব্য (ভিডিও)',
+      subtitle: 'শিক্ষার্থীদের ভবিষ্যৎ, চাকরি ও সততা নিয়ে বক্তব্য',
+      href: 'hadi-speech.html',
+      keywords: 'hadi speech video হাদির বিশেষ বক্তব্য ভিডিও'
+    },
+    {
+      id: 'tool-college-archive',
+      title: 'কলেজ আর্কাইভ ও ফটো গ্যালারি',
+      subtitle: 'সংরক্ষিত পুরোনো নোটিশ, যোগাযোগ ও ক্যাম্পাস ছবি',
+      href: 'college-info.html#archive-info',
+      keywords: 'college archive gallery photo eiin notice আর্কাইভ গ্যালারি ছবি নোটিশ'
+    },
+    {
       id: 'tool-focus-timer',
       title: 'ফোকাস স্টাডি টাইমার (পোমোডোরো সেশন)',
       subtitle: '২৫/৩৫/৪৫ মিনিটের পড়ার সেশন ও বিরতি টাইমার',
