@@ -124,9 +124,169 @@ ${groups}
 <!-- PAGE CONNECTIONS:END -->`;
 }
 
+function renderStudyDashboard() {
+  return `<!-- STUDY DASHBOARD:START -->
+<section class="study-dashboard" id="study-dashboard" aria-labelledby="study-dashboard-title">
+  <div class="wrap">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">স্মার্ট স্টাডি হাব · HSC ২০২৭</div>
+        <h2 class="title" id="study-dashboard-title">তোমার প্রস্তুতি ও <span class="grad">কুইক টুলস</span></h2>
+        <p class="lead">নিজের বিভাগের অগ্রগতি এক নজরে দেখো এবং সরাসরি MCQ অনুশীলন, ফোকাস টাইমার বা ট্র্যাকারে চলে যাও।</p>
+      </div>
+      <a class="section-link" href="tracker.html">পূর্ণ ট্র্যাকার খোলো ${icon('arrow')}</a>
+    </div>
+    <div class="dashboard-shell" id="dashboard-live" data-active-dept="all" data-no-text-motion hidden>
+      <div class="dashboard-top">
+        <div class="dashboard-summary">
+          <div class="dashboard-pct-row"><strong class="dashboard-pct" id="dashboard-pct">০%</strong><span class="dashboard-count" id="dashboard-count">সব বিভাগের নির্বাচিত আইটেম: ০টি সম্পন্ন</span></div>
+          <div class="dashboard-bar"><i id="dashboard-bar"></i></div>
+        </div>
+        <div class="dashboard-dept-filter" role="group" aria-label="বিভাগ অনুযায়ী অগ্রগতি দেখো">
+          <button class="filter-pill" type="button" data-dash-dept="all" aria-pressed="true">সব বিভাগ</button>
+          <button class="filter-pill" type="button" data-dash-dept="science" aria-pressed="false">বিজ্ঞান</button>
+          <button class="filter-pill" type="button" data-dash-dept="arts" aria-pressed="false">মানবিক</button>
+          <button class="filter-pill" type="button" data-dash-dept="commerce" aria-pressed="false">ব্যবসায়</button>
+        </div>
+      </div>
+      <div class="dashboard-groups">
+        <a class="dashboard-group-card" id="dash-card-common" href="tracker.html#tracker-tools"><div class="dashboard-group-head"><strong>সাধারণ আবশ্যিক</strong><span id="dash-cnt-common">০/০ · ০%</span></div><small>বাংলা, English ও ICT</small><div class="dashboard-mini-bar"><i id="dash-bar-common"></i></div></a>
+        <a class="dashboard-group-card" id="dash-card-science" href="science.html"><div class="dashboard-group-head"><strong>বিজ্ঞান বিভাগ</strong><span id="dash-cnt-science">০/০ · ০%</span></div><small>পদার্থ, রসায়ন, গণিত ও জীব</small><div class="dashboard-mini-bar"><i id="dash-bar-science"></i></div></a>
+        <a class="dashboard-group-card" id="dash-card-arts" href="arts.html"><div class="dashboard-group-head"><strong>মানবিক বিভাগ</strong><span id="dash-cnt-arts">০/০ · ০%</span></div><small>সমাজবিজ্ঞান, পৌরনীতি, অর্থনীতি ও ইতিহাস</small><div class="dashboard-mini-bar"><i id="dash-bar-arts"></i></div></a>
+        <a class="dashboard-group-card" id="dash-card-commerce" href="commerce.html"><div class="dashboard-group-head"><strong>ব্যবসায় শিক্ষা</strong><span id="dash-cnt-commerce">০/০ · ০%</span></div><small>হিসাববিজ্ঞান, ব্যবসায়, ফিন্যান্স ও বিপণন</small><div class="dashboard-mini-bar"><i id="dash-bar-commerce"></i></div></a>
+      </div>
+      <div class="dashboard-next">
+        <p id="dashboard-next-text">তোমার বিভাগের যেকোনো বিষয় থেকে আজকের পড়া শুরু করো।</p>
+        <a class="btn btn-p" id="dashboard-next-link" href="ict.html">ICT প্রস্তুতি শুরু করো →</a>
+      </div>
+    </div>
+    <div class="study-tool-grid">
+      <a class="study-tool-card" href="ict.html#ict-mcq"><div class="study-tool-top"><span class="study-tool-icon">${icon('network')}</span><span class="study-tool-badge">নতুন · ৪৮ প্রশ্ন</span></div><h3>ICT MCQ অনুশীলন</h3><p>সংখ্যা পদ্ধতি, লজিক গেট, HTML, C প্রোগ্রামিং ও SQL-এর অধ্যায়ভিত্তিক টেস্ট ও ব্যাখ্যা।</p><span class="study-tool-go">টেস্ট দাও ${icon('arrow')}</span></a>
+      <a class="study-tool-card" href="bangla.html#bangla-mcq"><div class="study-tool-top"><span class="study-tool-icon">${icon('book')}</span><span class="study-tool-badge">১৩০ প্রশ্ন</span></div><h3>বাংলা ১ম পত্র MCQ</h3><p>গদ্য, কবিতা, উপন্যাস ও নাটকের অধ্যায় বেছে সময় ধরে বা সময় ছাড়া অনুশীলন করো।</p><span class="study-tool-go">অনুশীলন শুরু করো ${icon('arrow')}</span></a>
+      <a class="study-tool-card" href="routine.html#focus-timer"><div class="study-tool-top"><span class="study-tool-icon">${icon('clock')}</span><span class="study-tool-badge">নতুন · পোমোডোরো</span></div><h3>ফোকাস স্টাডি টাইমার</h3><p>২৫, ৩৫ বা ৪৫ মিনিটের মনোযোগী সেশন ও বিরতি ধরে প্রতিদিন নিয়মিত পড়া শেষ করো।</p><span class="study-tool-go">টাইমার খোলো ${icon('arrow')}</span></a>
+      <a class="study-tool-card" href="tracker.html"><div class="study-tool-top"><span class="study-tool-icon">${icon('checklist')}</span><span class="study-tool-badge">ফিল্টার ও ব্যাকআপ</span></div><h3>স্মার্ট অধ্যায় ট্র্যাকার</h3><p>নিজের বিভাগের বাকি অধ্যায় আলাদা করে দেখো এবং অগ্রগতির ব্যাকআপ ফাইল সংরক্ষণ রাখো।</p><span class="study-tool-go">অগ্রগতি দেখো ${icon('arrow')}</span></a>
+    </div>
+  </div>
+</section>
+<!-- STUDY DASHBOARD:END -->`;
+}
+
+function renderTrackerTools() {
+  return `<!-- TRACKER TOOLS:START -->
+  <div class="tracker-tools" id="tracker-tools" role="group" aria-labelledby="tracker-tools-title" data-no-text-motion hidden>
+    <h2 class="sr-only" id="tracker-tools-title">ট্র্যাকার ফিল্টার ও অগ্রগতি ব্যাকআপ</h2>
+    <div class="tracker-dept-pills" role="group" aria-label="বিভাগ অনুযায়ী ট্র্যাকার ফিল্টার">
+      <button class="filter-pill" type="button" data-dept-filter="all" aria-pressed="true">সব বিষয় (১৭)</button>
+      <button class="filter-pill" type="button" data-dept-filter="common" aria-pressed="false">সাধারণ আবশ্যিক (৫)</button>
+      <button class="filter-pill" type="button" data-dept-filter="science" aria-pressed="false">বিজ্ঞান + সাধারণ (৯)</button>
+      <button class="filter-pill" type="button" data-dept-filter="arts" aria-pressed="false">মানবিক + সাধারণ (৯)</button>
+      <button class="filter-pill" type="button" data-dept-filter="commerce" aria-pressed="false">ব্যবসায় + সাধারণ (৯)</button>
+    </div>
+    <div class="tracker-controls-grid">
+      <div class="tracker-field">
+        <label for="tracker-search">বিষয় বা অধ্যায় খুঁজুন</label>
+        <input id="tracker-search" type="search" autocomplete="off" placeholder="যেমন: ভেক্টর, HTML, লালসালু, সমাস, physics…">
+      </div>
+      <div class="tracker-field">
+        <label for="tracker-state">দেখানোর ধরন</label>
+        <select id="tracker-state">
+          <option value="all">সব অধ্যায় ও আইটেম</option>
+          <option value="todo">শুধু বাকি অধ্যায়</option>
+          <option value="done">শুধু সম্পন্ন অধ্যায়</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-g" type="button" id="tracker-filter-reset" hidden>সব ফিল্টার মুছুন</button>
+      </div>
+    </div>
+    <div class="tracker-filter-meta">
+      <p class="tracker-filter-status" id="tracker-filter-status" role="status" aria-live="polite"></p>
+    </div>
+    <details class="tracker-backup">
+      <summary><span>${icon('download')} অগ্রগতি ব্যাকআপ ও রিস্টোর</span><small>ডিভাইস বা ব্রাউজার বদলালেও টিক সংরক্ষণ রাখুন</small></summary>
+      <div class="tracker-backup-body">
+        <p>তোমার টিক দেওয়া অধ্যায়গুলো ব্রাউজারেই থাকে; সার্ভারে যায় না। নিচের ফাইল বা ব্যাকআপ কোড সংরক্ষণ করে রাখলে পরে যেকোনো সময় ফিরিয়ে আনা যাবে।</p>
+        <div class="tracker-backup-actions">
+          <button class="btn btn-p" type="button" id="tracker-export-json">${icon('download')} ব্যাকআপ ফাইল নামাও (.json)</button>
+          <button class="btn btn-g" type="button" id="tracker-import-btn">${icon('checklist')} ফাইল থেকে রিস্টোর করো</button>
+          <input type="file" id="tracker-import-file" accept=".json,application/json" hidden>
+        </div>
+        <div class="tracker-code-box">
+          <label for="tracker-backup-code">ব্যাকআপ কোড (কপি বা পেস্ট করে ব্যবহার করুন)</label>
+          <textarea id="tracker-backup-code" rows="2" placeholder="ব্যাকআপ কোড তৈরি করুন অথবা আগের সংরক্ষিত কোড এখানে পেস্ট করে রিস্টোর চাপুন…"></textarea>
+          <div class="tracker-code-actions">
+            <button class="btn btn-g" type="button" id="tracker-copy-code">ব্যাকআপ কোড কপি করো</button>
+            <button class="btn btn-g" type="button" id="tracker-apply-code">কোড থেকে রিস্টোর করো</button>
+          </div>
+        </div>
+        <p class="tracker-backup-status" id="tracker-backup-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+  </div>
+  <div class="tracker-empty" id="tracker-empty" hidden>
+    <h3>মিলছে এমন কোনো অধ্যায় পাওয়া যায়নি</h3>
+    <p>অন্য কোনো শব্দ বা ফিল্টার বেছে আবার চেষ্টা করো।</p>
+    <button class="btn btn-g" type="button" id="tracker-empty-reset">সব অধ্যায় দেখুন</button>
+  </div>
+  <!-- TRACKER TOOLS:END -->`;
+}
+
+function renderFocusTimer() {
+  return `<!-- FOCUS TIMER:START -->
+<section class="focus-timer-section" id="focus-timer" aria-labelledby="focus-timer-title">
+  <div class="wrap">
+    <div class="focus-timer-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">পোমোডোরো ও মনোযোগ সেশন</p>
+          <h2 class="title" id="focus-timer-title">মনোযোগ ধরে রেখে <span class="grad">পড়ার টাইমার</span></h2>
+          <p class="lead">উপরের রুটিনের সেশন অনুযায়ী সময় বেছে নাও। ট্যাব বদলালেও ঘড়ির আসল সময় ধরে হিসাব ঠিক থাকবে।</p>
+        </div>
+      </div>
+      <p class="timer-fallback" id="focus-fallback">ইন্টারঅ্যাকটিভ টাইমার চালাতে JavaScript প্রয়োজন। JavaScript বন্ধ থাকলে উপরের রুটিনের সময়সূচি দেখে নিজের ঘড়িতে সেশন ধরে পড়ো।</p>
+      <div class="focus-timer-grid" id="focus-timer-controls" data-no-text-motion hidden>
+        <div class="focus-display">
+          <strong class="focus-clock" id="focus-clock" role="timer" aria-live="off">২৫:০০</strong>
+          <span class="focus-phase" id="focus-phase">২৫ মিনিটের ফোকাস সেশনের জন্য প্রস্তুত</span>
+          <progress class="focus-progress" id="focus-progress" value="0" max="1500" aria-label="চলমান সেশনের অগ্রগতি"></progress>
+          <p class="focus-completed" id="focus-completed">এই ভিজিটে সম্পন্ন সেশন: ০টি</p>
+        </div>
+        <div class="focus-controls-col">
+          <div class="focus-presets" role="group" aria-label="সেশনের সময় বেছে নাও">
+            <button class="filter-pill" type="button" data-focus-minutes="25" aria-pressed="true">২৫ মিনিট · পোমোডোরো</button>
+            <button class="filter-pill" type="button" data-focus-minutes="45" aria-pressed="false">৪৫ মিনিট · গভীর পড়া</button>
+            <button class="filter-pill" type="button" data-focus-minutes="35" aria-pressed="false">৩৫ মিনিট · অনুশীলন</button>
+            <button class="filter-pill" type="button" data-focus-minutes="5" aria-pressed="false">৫ মিনিট · ছোট বিরতি</button>
+          </div>
+          <div class="focus-subject-row">
+            <div class="focus-subject-field">
+              <label for="focus-subject">এই সেশনে কোন বিষয় পড়বে? (ঐচ্ছিক)</label>
+              <select id="focus-subject">
+                <option value="">সাধারণ মনোযোগ সেশন</option>
+              </select>
+            </div>
+            <a class="btn btn-g focus-subject-link" id="focus-subject-link" href="tracker.html" hidden>বিষয় পেজ খোলো ↗</a>
+          </div>
+          <div class="focus-action-btns">
+            <button class="btn btn-p" type="button" id="focus-start">সেশন শুরু করো</button>
+            <button class="btn btn-g" type="button" id="focus-reset">রিসেট করো</button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="focus-live" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+<!-- FOCUS TIMER:END -->`;
+}
+
 function decorateTracker(html) {
+  const toolsBlock = /<!-- TRACKER TOOLS:START -->[\s\S]*?<!-- TRACKER TOOLS:END -->/;
+  const next = toolsBlock.test(html)
+    ? html.replace(toolsBlock, renderTrackerTools())
+    : html.replace('<div class="track-grid">', `${renderTrackerTools()}\n  <div class="track-grid">`);
   const seen = new Set();
-  return html.replace(/<div class="tcard" data-subject="([^"]+)"(?: id="track-[^"]+")?>([\s\S]*?<\/header>)(?:\n  <a class="tracker-subject-link"[^>]*>[^<]*<\/a>)?/g, (all, id, header) => {
+  return next.replace(/<div class="tcard" data-subject="([^"]+)"(?: id="track-[^"]+")?>([\s\S]*?<\/header>)(?:\n  <a class="tracker-subject-link"[^>]*>[^<]*<\/a>)?/g, (all, id, header) => {
     if (!subjects.includes(id)) throw new Error(`Unknown tracker subject: ${id}`);
     const anchor = seen.has(id) ? '' : ` id="track-${id}"`;
     seen.add(id);
@@ -170,6 +330,10 @@ function decorateStudyContent(id, html) {
     const legacy = /<section style="padding-top:10px">[\s\S]*?<\/section>/;
     if (!block.test(next) && !legacy.test(next)) throw new Error('Cannot find the study routine content');
     next = next.replace(block.test(next) ? block : legacy, renderStudyRoutines());
+    const timerBlock = /<!-- FOCUS TIMER:START -->[\s\S]*?<!-- FOCUS TIMER:END -->/;
+    next = timerBlock.test(next)
+      ? next.replace(timerBlock, renderFocusTimer())
+      : next.replace('<!-- STUDY ROUTINES:END -->', '<!-- STUDY ROUTINES:END -->\n' + renderFocusTimer());
     next = next.replace(/\n?<link rel="stylesheet" href="assets\/study-routines\.css[^"<>]*">/g, '');
     next = next.replace(/(<link rel="stylesheet" href="assets\/style\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/study-routines.css?v=1">');
     next = next.replace(/\n?<script src="assets\/study-routines\.js[^"<>]*"><\/script>/g, '');
@@ -180,6 +344,10 @@ function decorateStudyContent(id, html) {
     next = next.replace(/(<header class="page-head">[\s\S]*?)(\n  <\/div>\n<\/header>)/, `$1\n${renderDepartmentRoutine(id)}$2`);
   }
   if (id === 'index') {
+    const dashBlock = /<!-- STUDY DASHBOARD:START -->[\s\S]*?<!-- STUDY DASHBOARD:END -->/;
+    next = dashBlock.test(next)
+      ? next.replace(dashBlock, renderStudyDashboard())
+      : next.replace('<section id="departments"', renderStudyDashboard() + '\n<section id="departments"');
     const block = /<!-- ROUTINE PREVIEW:START -->[\s\S]*?<!-- ROUTINE PREVIEW:END -->/;
     next = block.test(next) ? next.replace(block, renderRoutinePreview())
       : next.replace("<!-- COLLEGE NOTICE: PARENTS' MEETING 2026 -->", renderRoutinePreview() + "\n\n<!-- COLLEGE NOTICE: PARENTS' MEETING 2026 -->");
@@ -235,4 +403,4 @@ if (require.main === module) {
     process.exitCode = 1;
   } else console.log(check ? 'Web-linked navigation is up to date' : `Web-linked navigation updated on ${stale.length} page(s)`);
 }
-module.exports = {diagramNodes, diagramEdges, renderHomeNetwork, renderConnections, decorateTracker, decorateClasses, updatePage, generate};
+module.exports = {diagramNodes, diagramEdges, renderHomeNetwork, renderConnections, renderStudyDashboard, renderTrackerTools, renderFocusTimer, decorateTracker, decorateClasses, updatePage, generate};

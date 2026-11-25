@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=1">
 <link rel="stylesheet" href="assets/syllabus.css?v=1">
 </head>
 <body data-page="tracker">
@@ -58,6 +59,11 @@
   <p id="galaxy-help">পুরোনো ডিভাইসে কম ইফেক্টে অ্যানিমেশন চালু রাখুন।</p>
 </div>
 <!-- GALAXY CONTROL:END -->
+<!-- QUICK FINDER:START -->
+<div class="quick-finder-bar" id="quick-finder-bar" role="group" aria-label="দ্রুত অনুসন্ধান" data-no-text-motion hidden>
+  <button class="quick-finder-trigger" type="button" id="quick-finder-open" aria-haspopup="dialog" aria-controls="quick-finder-dialog" aria-expanded="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg><span class="quick-finder-label">পেজ, বিষয় বা অধ্যায় দ্রুত খুঁজুন…</span><kbd class="quick-finder-shortcut" aria-hidden="true">Ctrl K</kbd></button>
+</div>
+<!-- QUICK FINDER:END -->
 <!-- PAGE CONNECTIONS:START -->
 <aside class="page-connections wrap" aria-label="এই পেজের সংযোগ">
   <h2 class="sr-only">এই পেজের সংযোগ</h2>
@@ -85,6 +91,63 @@
     </div>
     <button class="reset" id="resetBtn">↺ রিসেট করো</button>
   </div>
+  <!-- TRACKER TOOLS:START -->
+  <div class="tracker-tools" id="tracker-tools" role="group" aria-labelledby="tracker-tools-title" data-no-text-motion hidden>
+    <h2 class="sr-only" id="tracker-tools-title">ট্র্যাকার ফিল্টার ও অগ্রগতি ব্যাকআপ</h2>
+    <div class="tracker-dept-pills" role="group" aria-label="বিভাগ অনুযায়ী ট্র্যাকার ফিল্টার">
+      <button class="filter-pill" type="button" data-dept-filter="all" aria-pressed="true">সব বিষয় (১৭)</button>
+      <button class="filter-pill" type="button" data-dept-filter="common" aria-pressed="false">সাধারণ আবশ্যিক (৫)</button>
+      <button class="filter-pill" type="button" data-dept-filter="science" aria-pressed="false">বিজ্ঞান + সাধারণ (৯)</button>
+      <button class="filter-pill" type="button" data-dept-filter="arts" aria-pressed="false">মানবিক + সাধারণ (৯)</button>
+      <button class="filter-pill" type="button" data-dept-filter="commerce" aria-pressed="false">ব্যবসায় + সাধারণ (৯)</button>
+    </div>
+    <div class="tracker-controls-grid">
+      <div class="tracker-field">
+        <label for="tracker-search">বিষয় বা অধ্যায় খুঁজুন</label>
+        <input id="tracker-search" type="search" autocomplete="off" placeholder="যেমন: ভেক্টর, HTML, লালসালু, সমাস, physics…">
+      </div>
+      <div class="tracker-field">
+        <label for="tracker-state">দেখানোর ধরন</label>
+        <select id="tracker-state">
+          <option value="all">সব অধ্যায় ও আইটেম</option>
+          <option value="todo">শুধু বাকি অধ্যায়</option>
+          <option value="done">শুধু সম্পন্ন অধ্যায়</option>
+        </select>
+      </div>
+      <div>
+        <button class="btn btn-g" type="button" id="tracker-filter-reset" hidden>সব ফিল্টার মুছুন</button>
+      </div>
+    </div>
+    <div class="tracker-filter-meta">
+      <p class="tracker-filter-status" id="tracker-filter-status" role="status" aria-live="polite"></p>
+    </div>
+    <details class="tracker-backup">
+      <summary><span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg> অগ্রগতি ব্যাকআপ ও রিস্টোর</span><small>ডিভাইস বা ব্রাউজার বদলালেও টিক সংরক্ষণ রাখুন</small></summary>
+      <div class="tracker-backup-body">
+        <p>তোমার টিক দেওয়া অধ্যায়গুলো ব্রাউজারেই থাকে; সার্ভারে যায় না। নিচের ফাইল বা ব্যাকআপ কোড সংরক্ষণ করে রাখলে পরে যেকোনো সময় ফিরিয়ে আনা যাবে।</p>
+        <div class="tracker-backup-actions">
+          <button class="btn btn-p" type="button" id="tracker-export-json"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#download"></use></svg> ব্যাকআপ ফাইল নামাও (.json)</button>
+          <button class="btn btn-g" type="button" id="tracker-import-btn"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#checklist"></use></svg> ফাইল থেকে রিস্টোর করো</button>
+          <input type="file" id="tracker-import-file" accept=".json,application/json" hidden>
+        </div>
+        <div class="tracker-code-box">
+          <label for="tracker-backup-code">ব্যাকআপ কোড (কপি বা পেস্ট করে ব্যবহার করুন)</label>
+          <textarea id="tracker-backup-code" rows="2" placeholder="ব্যাকআপ কোড তৈরি করুন অথবা আগের সংরক্ষিত কোড এখানে পেস্ট করে রিস্টোর চাপুন…"></textarea>
+          <div class="tracker-code-actions">
+            <button class="btn btn-g" type="button" id="tracker-copy-code">ব্যাকআপ কোড কপি করো</button>
+            <button class="btn btn-g" type="button" id="tracker-apply-code">কোড থেকে রিস্টোর করো</button>
+          </div>
+        </div>
+        <p class="tracker-backup-status" id="tracker-backup-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
+  </div>
+  <div class="tracker-empty" id="tracker-empty" hidden>
+    <h3>মিলছে এমন কোনো অধ্যায় পাওয়া যায়নি</h3>
+    <p>অন্য কোনো শব্দ বা ফিল্টার বেছে আবার চেষ্টা করো।</p>
+    <button class="btn btn-g" type="button" id="tracker-empty-reset">সব অধ্যায় দেখুন</button>
+  </div>
+  <!-- TRACKER TOOLS:END -->
   <div class="track-grid"><div class="tcard" data-subject="physics" id="track-physics">
   <header><h3>পদার্থবিজ্ঞান ১ম ও ২য় পত্র</h3><span class="cnt">০/২১</span></header>
   <a class="tracker-subject-link" href="physics.html">বিষয়ের প্রস্তুতি পেজ ↗</a>
@@ -353,5 +416,7 @@
 <script src="assets/interface.js?v=2"></script>
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
+<script src="assets/study-index.js?v=1"></script>
+<script src="assets/upgrade.js?v=1"></script>
 </body>
 </html>

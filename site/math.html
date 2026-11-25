@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=1">
 <link rel="stylesheet" href="assets/syllabus.css?v=1">
 </head>
 <body data-page="math">
@@ -59,6 +60,11 @@
   <p id="galaxy-help">পুরোনো ডিভাইসে কম ইফেক্টে অ্যানিমেশন চালু রাখুন।</p>
 </div>
 <!-- GALAXY CONTROL:END -->
+<!-- QUICK FINDER:START -->
+<div class="quick-finder-bar" id="quick-finder-bar" role="group" aria-label="দ্রুত অনুসন্ধান" data-no-text-motion hidden>
+  <button class="quick-finder-trigger" type="button" id="quick-finder-open" aria-haspopup="dialog" aria-controls="quick-finder-dialog" aria-expanded="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg><span class="quick-finder-label">পেজ, বিষয় বা অধ্যায় দ্রুত খুঁজুন…</span><kbd class="quick-finder-shortcut" aria-hidden="true">Ctrl K</kbd></button>
+</div>
+<!-- QUICK FINDER:END -->
 <!-- PAGE CONNECTIONS:START -->
 <aside class="page-connections wrap" aria-label="এই পেজের সংযোগ">
   <h2 class="sr-only">এই পেজের সংযোগ</h2>
@@ -125,5 +131,7 @@
 <script src="assets/interface.js?v=2"></script>
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
+<script src="assets/study-index.js?v=1"></script>
+<script src="assets/upgrade.js?v=1"></script>
 </body>
 </html>
