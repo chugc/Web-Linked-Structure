@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const core = require('../site/assets/mcq-core.js');
 const bank = require('../data/ict-mcq.json');
-const {validateIctBank, sheetRows, outputs, generate} = require('../scripts/ict-mcq.cjs');
+const {validateIctBank, sheetRows, outputs, generate} = require('../scripts/ict-full-mcq.cjs');
 
 const ROOT = path.join(__dirname, '..');
 const read = name => fs.readFileSync(path.join(ROOT, name), 'utf8');
@@ -50,12 +50,12 @@ test('invalid ICT MCQ answer keys, duplicate options, duplicate IDs and bad chap
 });
 
 test('generated ICT browser bank, script-free sheet and CSV export stay in sync', () => {
-  assert.deepEqual(require('../site/assets/ict-mcq-bank.js'), bank);
+  assert.deepEqual(require('../site/assets/ict-full-mcq-bank.js'), bank);
   assert.deepEqual(generate(true), []);
   assert.equal(sheetRows(bank).length, 49);
   assert.ok(sheetRows(bank).every(row => row.length === 13));
 
-  const sheet = read('site/assets/ict-mcq-sheet.html');
+  const sheet = read('site/assets/ict-full-mcq-sheet.html');
   assert.equal((sheet.match(/class="sheet-question"/g) || []).length, 48);
   assert.equal((sheet.match(/class="sheet-answer"/g) || []).length, 48);
   assert.doesNotMatch(sheet, /<script\b/);
@@ -66,17 +66,17 @@ test('generated ICT browser bank, script-free sheet and CSV export stay in sync'
     assert.ok(sheet.includes(esc(q.explanation)), q.id);
   }
 
-  const csvText = read('docs/ict-mcq-sheet.csv');
+  const csvText = read('docs/ict-full-mcq-sheet.csv');
   assert.ok(csvText.startsWith('\uFEFF"ID"'));
-  assert.match(read('.gitattributes'), /docs\/ict-mcq-sheet\.csv -text whitespace=[^\n]*cr-at-eol/);
+  assert.match(read('.gitattributes'), /docs\/ict-full-mcq-sheet\.csv -text whitespace=[^\n]*cr-at-eol/);
 
   const candidate = clone(bank);
   candidate.questions[0].prompt = '<script>alert(1)</script>';
   candidate.questions[0].id = 'ict-"<&';
   const rendered = outputs(candidate);
-  assert.ok(rendered.get('site/assets/ict-mcq-sheet.html').includes('data-question-id="ict-&quot;&lt;&amp;"'));
-  assert.ok(rendered.get('site/assets/ict-mcq-sheet.html').includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
-  assert.ok(!rendered.get('site/assets/ict-mcq-bank.js').includes('<script>'));
+  assert.ok(rendered.get('site/assets/ict-full-mcq-sheet.html').includes('data-question-id="ict-&quot;&lt;&amp;"'));
+  assert.ok(rendered.get('site/assets/ict-full-mcq-sheet.html').includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.ok(!rendered.get('site/assets/ict-full-mcq-bank.js').includes('<script>'));
 });
 
 test('ICT page mounts one progressive-enhancement MCQ desk and keeps offline manifest synced', () => {
@@ -90,21 +90,21 @@ test('ICT page mounts one progressive-enhancement MCQ desk and keeps offline man
   assert.ok(main.indexOf('id="ict-mcq"') < main.indexOf('data-subject="ict"'));
   assert.match(main, /সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না/);
 
-  for (const [asset, version] of [['mcq-core.js', 1], ['ict-mcq-bank.js', 1], ['ict-mcq.js', 1]]) {
+  for (const [asset, version] of [['mcq-core.js', 1], ['ict-full-mcq-bank.js', 1], ['ict-full-mcq.js', 1]]) {
     assert.equal((html.match(new RegExp(`src="assets/${asset.replace('.', '\\.')}\\?v=${version}"`, 'g')) || []).length, 1);
   }
 
-  const js = read('site/assets/ict-mcq.js');
+  const js = read('site/assets/ict-full-mcq.js');
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|localStorage|sessionStorage|innerHTML|eval\(/);
   assert.doesNotMatch(js, /\.replaceChildren\(/);
 
   const manifest = require('../scripts/offline-manifest.cjs').makeManifest(path.join(ROOT, 'site'));
   const paths = new Set(manifest.files.map(f => f.path));
-  for (const file of ['ict.html', 'assets/mcq-core.js', 'assets/ict-mcq-bank.js', 'assets/ict-mcq.js', 'assets/bangla-mcq.css', 'assets/mcq-sheet.css', 'assets/ict-mcq-sheet.html']) {
+  for (const file of ['ict.html', 'assets/mcq-core.js', 'assets/ict-full-mcq-bank.js', 'assets/ict-full-mcq.js', 'assets/bangla-mcq.css', 'assets/mcq-sheet.css', 'assets/ict-full-mcq-sheet.html']) {
     assert.ok(paths.has(file), file);
   }
   assert.equal(paths.has('data/ict-mcq.json'), false);
-  assert.equal(paths.has('docs/ict-mcq-sheet.csv'), false);
+  assert.equal(paths.has('docs/ict-full-mcq-sheet.csv'), false);
 });
 
 test('ICT MCQ interactive script starts, navigates, grades and resets cleanly in a DOM harness', () => {
@@ -230,14 +230,14 @@ test('ICT MCQ interactive script starts, navigates, grades and resets cleanly in
   };
   const window = {
     HSC_MCQ: core,
-    HSC_ICT_MCQ_BANK: bank,
+    HSC_ICT_FULL_MCQ_BANK: bank,
     document,
     setInterval: () => 1,
     clearInterval: () => {},
     addEventListener: () => {}
   };
 
-  vm.runInNewContext(read('site/assets/ict-mcq.js'), {
+  vm.runInNewContext(read('site/assets/ict-full-mcq.js'), {
     window, document, Math, Date, Number, String, Array, Object, Map, Set, Boolean, setInterval: () => 1, clearInterval: () => {}, setTimeout: () => {}
   });
 

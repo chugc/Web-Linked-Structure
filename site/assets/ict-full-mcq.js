@@ -4,7 +4,7 @@
   const root = document.querySelector('#ict-mcq');
   if (!root) return;
   const $ = id => root.querySelector('#' + id);
-  const bank = window.HSC_ICT_MCQ_BANK, core = window.HSC_MCQ;
+  const bank = window.HSC_ICT_FULL_MCQ_BANK, core = window.HSC_MCQ;
   if (!core || !bank || bank.schemaVersion !== 1 || !Array.isArray(bank.questions) || !bank.questions.length || !Array.isArray(bank.chapters)) return;
   const bn = n => Number(n).toLocaleString('bn-BD');
   const chapterNames = new Map(bank.chapters.map(c => [c.id, c.title]));
