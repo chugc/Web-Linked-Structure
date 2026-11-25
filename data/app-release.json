@@ -2,7 +2,7 @@
   "productName": "CHUGC Study Portal",
   "version": "1.0.0-beta.2",
   "tag": "study-portal-v1.0.0-beta.2",
-  "repository": "numb-netizen/Web-Linked-Structure",
+  "repository": "chugc/Web-Linked-Structure",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
     "versionCode": 2,

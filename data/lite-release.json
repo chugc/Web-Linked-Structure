@@ -2,7 +2,7 @@
   "productName": "CHUGC Study Portal Lite",
   "version": "1.0.0-beta.2",
   "tag": "study-portal-lite-v1.0.0-beta.2",
-  "repository": "numb-netizen/Web-Linked-Structure",
+  "repository": "chugc/Web-Linked-Structure",
   "maxPackageBytes": 12582912,
   "windows": {
     "file": "CHUGC-Study-Portal-Lite-1.0.0-beta.2-windows-x64.zip",

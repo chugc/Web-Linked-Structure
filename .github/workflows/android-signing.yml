@@ -36,7 +36,7 @@ jobs:
       - run: node --test tests/*.test.cjs
       - run: python3 -m unittest discover -s tests -p 'android_signing_test.py' -v
       - name: Refuse missing or permissive signing environment before any secret job
-        if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+        if: github.repository == 'chugc/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/android_signing.py check-environment
@@ -83,7 +83,7 @@ jobs:
           retention-days: 7
 
   sign:
-    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.repository == 'chugc/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
     needs: [check, release-test]
     environment: android-signing
     outputs:
@@ -164,7 +164,7 @@ jobs:
           script: bash android/ci/signed-install-test.sh
 
   draft:
-    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.prepare_signed_draft
+    if: github.repository == 'chugc/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.prepare_signed_draft
     needs: [sign, install]
     runs-on: ubuntu-24.04
     timeout-minutes: 10

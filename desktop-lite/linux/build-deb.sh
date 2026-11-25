@@ -30,7 +30,7 @@ Section: education
 Priority: optional
 Architecture: all
 Maintainer: CHUGC Study Portal contributors
-Homepage: https://github.com/numb-netizen/Web-Linked-Structure
+Homepage: https://github.com/chugc/Web-Linked-Structure
 Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 (>= 2.40)
 Installed-Size: $(du -sk "$tmp/opt" "$tmp/usr" | awk '{s+=$1} END {print s}')
 Description: CHUGC Study Portal Lite (system WebKitGTK)

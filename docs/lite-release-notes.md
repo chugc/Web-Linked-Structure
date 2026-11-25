@@ -35,10 +35,10 @@ Full-এর পাশাপাশি নতুন feedback-সহ **Lite beta.2*
 
 `SHA256SUMS.txt` দুই package এবং public metadata-এর hash রাখে। `BUILD-INFO.json`-এ প্রকৃত byte size, exact source/run ও runtime requirements। `START-HERE.txt`-এ install/data নির্দেশনা। Windows ZIP-এর WebView2 SDK adapter/loader ছাড়া browser engine ও framework runtime বিতরণ করা হয়নি; SDK license এবং bundled fonts-এর license সঙ্গে আছে।
 
-- Source commit: [`{{SOURCE_SHA}}`](https://github.com/numb-netizen/Web-Linked-Structure/commit/{{SOURCE_SHA}})
+- Source commit: [`{{SOURCE_SHA}}`](https://github.com/chugc/Web-Linked-Structure/commit/{{SOURCE_SHA}})
 - Build and native tests: {{RUN_URL}}
 - এই immutable prerelease: {{RELEASE_URL}}
 - Download page: https://chugc.cc.cd/android-app.html#lite-download
-- Full desktop apps / পুরোনো debug Android (পৃথক beta.2, অপরিবর্তিত): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2
-- প্রধান signed Android (পৃথক, Lite signing নয়): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed
-- আগের Lite beta.1 (অপরিবর্তিত): https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1
+- Full desktop apps / পুরোনো debug Android (পৃথক beta.2, অপরিবর্তিত): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2
+- প্রধান signed Android (পৃথক, Lite signing নয়): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed
+- আগের Lite beta.1 (অপরিবর্তিত): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.1
