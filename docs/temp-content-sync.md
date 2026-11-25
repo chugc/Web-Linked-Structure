@@ -1,5 +1,20 @@
 # Selective website-content update from Temp
 
+This file records separate pinned imports, not an ongoing mirror.
+
+## Latest update: speech video and one ICT topic
+
+The newer reviewed source is **[`f7e5613d3d1a267eac896ff07ae2a9cc80423e1d`](https://github.com/numb-netizen/Temp/commit/f7e5613d3d1a267eac896ff07ae2a9cc80423e1d)**. It supplies **হাদির বিশেষ বক্তব্য** (the final 9 MB / 115-second MP4 and poster) and **24 AI-draft topology/cable MCQs with explanations**, a topic within **ICT chapter two**, not a replacement for the Bangla quiz.
+
+- Home, subject and reciprocal graph links expose the two new pages using this site's accepted shell.
+- The ICT test is adapted to a fully local bank, 10/20/24 questions, optional 40-second-per-question timing, three-pick locking, explanations and a script-free HTML sheet. Draft/teacher-verification warnings remain explicit.
+- The video is explicit-play only and stays outside offline updates/future native packages; a pinned external-browser fallback is provided. Verified captions/full transcript remain unavailable and are disclosed, not invented.
+- Temp's exam backend, keys, analytics and migrations are **not imported**. Existing 130-question Bangla practice, playlist, tracker identities/progress, routines, feedback and signed download contracts remain independent. No Sheet/backend changes or new native release occur.
+- Exact file SHA-256 values, data/schema decisions, packaging exclusions and regression coverage: **[ICT/video selective-import review](ict-topic-mcq.md)**.
+
+The sections below are the **historical first import** at `933cbab`; their validation totals and “not imported” list describe that earlier task, not the new local ICT feature.
+
+
 ## Pinned source
 
 Compared the public website files in [`numb-netizen/Temp`](https://github.com/numb-netizen/Temp) at **[`933cbabcfacc307b2681a3c4baf703786c9c7dad`](https://github.com/numb-netizen/Temp/commit/933cbabcfacc307b2681a3c4baf703786c9c7dad)** with the current working copy. This is a selective, reviewed content update, **not a merge, full mirror or continuous sync**. It does not modify the source repository.

@@ -1,0 +1,57 @@
+/* Inherit the portal's Bengali fonts, light/dark palette and focus treatment. */
+.ict-practice{padding-top:10px}
+.ict-practice-wrap{max-width:980px}
+.ict-draft-note{color:var(--text);margin:0 0 22px}
+.ict-practice a:not(.btn){text-decoration:underline;text-underline-offset:3px;color:var(--green2)}
+.ict-topic-notes,.ict-sheet{border:1px solid var(--line);border-radius:12px;padding:18px 22px;background:var(--panel);margin:22px 0}
+.ict-topic-notes>summary,.ict-sheet>summary{font-weight:600;cursor:pointer;min-height:44px;align-content:center}
+.ict-topic-notes p,.ict-sheet>p,.ict-source-note{line-height:1.9;color:var(--muted);margin:12px 0}
+.ict-topic-notes .table-wrap{overflow-x:auto;margin-top:14px;max-width:100%}
+.ict-topic-notes table{width:100%;border-collapse:collapse;min-width:440px;font-size:15px}
+.ict-topic-notes caption{text-align:left;font-weight:600;padding:10px;color:var(--text)}
+.ict-topic-notes th,.ict-topic-notes td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.ict-topic-notes th{background:var(--accent-soft);color:var(--text)}
+.ict-test{padding:26px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:26px 0;scroll-margin-top:calc(var(--header-height) + 20px)}
+.ict-test h2{font-size:25px;line-height:1.6;margin:8px 0 18px}
+.ict-test p,.ict-test li{line-height:1.85}
+.ict-test p{margin:12px 0}
+.ict-test #ict-test-status{font-size:14px;color:var(--muted)}
+.ict-count-label{display:block;font-weight:600;margin:18px 0 8px}
+.ict-test select{font:inherit;max-width:100%;min-height:46px;padding:9px 36px 9px 12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px}
+.ict-timed-label{display:flex;align-items:center;gap:12px;margin-top:22px;min-height:44px;cursor:pointer}
+.ict-timed-label input,.ict-test-option input{width:20px;height:20px;flex:none;accent-color:var(--green2)}
+#ict-test-rules{padding-left:22px;margin:18px 0}
+#ict-test-rules li{margin:8px 0}
+.ict-test-timer{display:inline-block;border:1px solid var(--line);border-radius:7px;padding:8px 14px;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.ict-test-timer.is-low{color:var(--red);border-color:currentColor}
+.ict-test-list{list-style:none;padding:0;margin:22px 0}
+.ict-test-question{border-block-start:1px solid var(--line);padding:22px 0;margin:0}
+.ict-test-question fieldset{border:0;padding:0;margin:0;min-width:0}
+.ict-test-stem{font-weight:600;font-size:18px;line-height:1.8;white-space:pre-line;max-width:100%;overflow-wrap:anywhere;margin:0 0 10px;padding:0}
+.ict-question-id{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.ict-test-option{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:13px 15px;min-height:48px;margin:10px 0;cursor:pointer}
+.ict-test-option input{margin:4px 0 0}
+.ict-test-option span{min-width:0;overflow-wrap:anywhere}
+.ict-test-option:has(input:checked){outline:2px solid var(--green2);outline-offset:1px}
+.ict-test-picks{font-size:14px;color:var(--muted)}
+.is-locked .ict-test-picks{font-weight:600;color:var(--text)}
+.ict-test.is-done .ict-test-option{cursor:default}
+.ict-test-option.is-right{border:2px solid var(--green2)}
+.ict-test-option.is-wrong{border:2px solid var(--red)}
+.ict-test-mark{display:block;margin-left:auto;font-size:13px;white-space:nowrap;color:var(--green2)}
+.is-wrong .ict-test-mark{color:var(--red)}
+.ict-test-feedback{font-weight:600}
+.ict-test-explanation{border-left:3px solid var(--green2);padding:12px 16px;background:var(--accent-soft);border-radius:5px}
+.ict-test-score,.ict-test-confirm{border:2px solid var(--green2);border-radius:8px;padding:18px;font-size:17px;background:var(--accent-soft)}
+.ict-test-score:focus,.ict-test-picks:focus{outline:3px solid var(--green2);outline-offset:4px}
+.ict-test-confirm{margin-top:18px}
+.ict-sheet{scroll-margin-top:calc(var(--header-height) + 20px)}
+.ict-sheet-question{padding:20px 0;border-top:1px solid var(--line);margin-top:18px}
+.ict-sheet-question h3{font-size:18px;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+.ict-sheet-question p{line-height:1.9;margin:10px 0}
+.ict-sheet-options{list-style:none;margin:14px 0;padding:0}
+.ict-sheet-options li{padding:6px 0;line-height:1.8}
+.ict-sheet-question details{border-left:3px solid var(--green2);background:var(--accent-soft);padding:8px 14px;margin-top:14px}
+.ict-sheet-question summary{cursor:pointer;min-height:44px;align-content:center;font-weight:600}
+@media(max-width:600px){.ict-test,.ict-topic-notes,.ict-sheet{padding:16px}.ict-test-stem,.ict-sheet-question h3{font-size:17px}.ict-test-option{padding:12px 10px;gap:9px;flex-wrap:wrap}.ict-test-option>span{flex:1;min-width:0}.ict-test-mark{flex-basis:100%;margin-left:29px;white-space:normal}.ict-test h2{font-size:22px}.ict-test .btns{align-items:stretch;flex-direction:column}}
+@media print{.ict-test{display:none}.ict-topic-notes,.ict-sheet{box-shadow:none}.ict-sheet-question{break-inside:avoid}}

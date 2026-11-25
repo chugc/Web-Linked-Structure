@@ -62,6 +62,6 @@ test('a content sync never replaces the accepted quiz, corrected literary genres
   assert.equal(require('../data/bangla-mcq.json').questions.length, 130);
   assert.ok(bangla.includes('সম্পূর্ণ বিষয়ের ওয়ান শট ক্লাস'));
   for (const name of fs.readdirSync(site).filter(name=>name.endsWith('.html'))) {
-    assert.doesNotMatch(read(name), /clarity\.ms\/tag|mcq-test\.html|assets\/mcq-test\.js/, name+' does not inherit unrelated analytics or the other exam backend');
+    assert.doesNotMatch(read(name), /clarity\.ms\/tag|["'/]mcq-test\.html|assets\/mcq-test\.js|jwzznffykcxghigkwzab/, name+' does not inherit unrelated analytics or the other exam backend');
   }
 });

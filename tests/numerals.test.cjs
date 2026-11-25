@@ -17,7 +17,7 @@ test('readable Bengali digits are a scoped, local font without changing Bengali 
   assert.match(css, /tabular-nums;letter-spacing:normal/);
   assert.doesNotMatch(css, /@import|https?:|content:/);
   const pages = fs.readdirSync(site).filter(name=>name.endsWith('.html') && !name.startsWith('google'));
-  assert.equal(pages.length,35);
+  assert.equal(pages.length,37);
   for (const file of pages) {
     const html = read(file);
     assert.equal(html.split('assets/numerals.css?v=1').length - 1,1,file);
