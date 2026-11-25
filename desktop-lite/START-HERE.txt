@@ -1,4 +1,4 @@
-CHUGC Study Portal Lite 1.0.0-beta.2
+CHUGC Study Portal Lite 1.0.0-beta.3
 ==================================
 
 This small download does NOT contain Chromium/Electron, a .NET runtime or WebKit.
@@ -21,7 +21,7 @@ WINDOWS (x64)
 LINUX
 Use the .deb on Ubuntu 24.04 / Debian 12+ with the required system packages:
 Python 3, PyGObject, GTK 3 and WebKitGTK 4.1 (2.40+).
-  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb
+  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.3-linux.deb
 Then run chugc-study-portal-lite from the menu or terminal.
 The first dependency installation may need internet and substantially more disk
 space than this small app package. Other distributions cannot install .deb directly.
@@ -29,10 +29,12 @@ Linux uses a public-static-file-only server on 127.0.0.1:19829, never the LAN.
 If that port is occupied (including by the old Lite app), startup fails safely.
 Do not run the app as root or turn off its browser sandbox.
 
-OFFLINE AND DATA
+OFFLINE AND DATA + VERIFIED SITE SYNC (BETA.3)
 Bundled pages, Bengali fonts, three study plans, 130-question MCQ and chapter
 tracker work offline. Videos, external portals, WhatsApp and feedback need internet.
-New site content requires a new Lite app package; no automatic binary/site update.
+When online, beta.3 checks https://web.chugc.workers.dev/offline-manifest.json and
+stages updated site pages only after verifying every file's size and SHA-256 hash;
+binary executables never auto-update.
 Progress is local to this Lite installation's separate profile. It does NOT migrate
 or sync from the browser, the full Electron app, Android or older HSC 2027 Lite.
 Keep the old app and its data if you still need that progress.
@@ -43,21 +45,20 @@ Linux profile: $XDG_DATA_HOME/chugc-study-portal-lite (normally ~/.local/share/.
 The smaller download does not guarantee lower RAM use or a smaller total install
 when system dependencies are missing.
 
-FEEDBACK (BETA.2)
-Use the in-app feedback page or https://chugc.cc.cd/feedback.html . Internet and
-JavaScript are required; no GitHub login is needed to submit. Your title/body
-will be PUBLIC Issues in numb-netizen/Web-Linked-Structure. Do not include personal
-data, passwords or security vulnerabilities. The whole CHUGC site/apps share a
-five-per-hour limit; queued Issues are processed about every 15 minutes (may delay).
+FEEDBACK
+Use the in-app feedback page or https://web.chugc.workers.dev/feedback.html .
+Internet and JavaScript are required; no GitHub login is needed to submit. Your
+title/body will be PUBLIC Issues in chugc/Web-Linked-Structure. Do not include
+personal data, passwords or security vulnerabilities. The whole CHUGC site/apps
+share a five-per-hour limit; queued Issues are processed about every 15 minutes.
 On failure the text remains; retrying after a lost response can enqueue duplicates.
 Security reports: https://github.com/numb-netizen/Temp/security/advisories/new
 (already-enabled same-owner private Temp route; GitHub login required).
-Temp's old queue/worker and all beta.1 releases
-are unchanged. Older bundled forms may still use that old destination.
 
 Source, checksums and platform requirements:
-https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2
-https://chugc.cc.cd/android-app.html#lite-download
+https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.3
+https://web.chugc.workers.dev/android-app.html#lite-download
 
-License: GPL-3.0 for the application source; third-party SDK/system
-components retain their own licenses. See LICENSE-GPL-3.0.txt / package copyright.
+Copyright (c) 2026 Chunarughat Government College HSC 2027 Study Portal contributors.
+All rights reserved for proprietary project materials; third-party SDK/font/system
+components retain their own licenses. See COPYRIGHT.txt / package copyright.

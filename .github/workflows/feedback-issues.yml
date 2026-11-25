@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   diagnostic:
-    if: github.repository != 'numb-netizen/Web-Linked-Structure' || github.ref != 'refs/heads/main'
+    if: github.repository != 'chugc/Web-Linked-Structure' || github.ref != 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -27,7 +27,7 @@ jobs:
         run: node scripts/process-feedback.cjs
 
   deliver:
-    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.ref == 'refs/heads/main'
+    if: github.repository == 'chugc/Web-Linked-Structure' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

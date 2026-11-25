@@ -6,7 +6,7 @@
   const $ = id => root.querySelector('#' + id);
   const bank = window.HSC_ICT_FULL_MCQ_BANK, core = window.HSC_MCQ;
   if (!core || !bank || bank.schemaVersion !== 1 || !Array.isArray(bank.questions) || !bank.questions.length || !Array.isArray(bank.chapters)) return;
-  const bn = n => Number(n).toLocaleString('bn-BD');
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const chapterNames = new Map(bank.chapters.map(c => [c.id, c.title]));
   const categoryLabel = cat => cat === 'problem' ? 'কোড, সংখ্যা ও প্রয়োগ' : 'ধারণাগত প্রশ্ন';
   let session = null, current = 0, active = false, timer = null, lastResult = null, lastPool = [], lastMinutes = 0, lastCount = 10, confirmation = null, warned = false;
@@ -211,4 +211,26 @@
   if (!document.documentElement.classList.contains('hsc-android-app') && typeof Blob !== 'undefined' && typeof URL.createObjectURL === 'function') $('ict-mcq-csv').hidden = false;
   $('ict-mcq-fallback').hidden = true;
   updateAvailability();
+  function openForChapter(chapterId) {
+    if (!chapterNames.has(chapterId)) return false;
+    if (active) stopTimer();
+    active = false;
+    $('ict-mcq-chapter').value = chapterId;
+    showSetup();
+    return true;
+  }
+  if (typeof document.querySelectorAll === 'function') {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mcq-chapter]'), link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('data-mcq-chapter');
+        if (openForChapter(id)) e.preventDefault();
+      });
+    });
+  }
+  try {
+    if (typeof URLSearchParams !== 'undefined' && typeof location !== 'undefined' && location.search) {
+      const requested = new URLSearchParams(location.search).get('chapter');
+      if (requested) openForChapter(requested);
+    }
+  } catch (_) {}
 })();

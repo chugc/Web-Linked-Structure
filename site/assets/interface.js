@@ -69,7 +69,7 @@
     });
     clear.hidden = !input.value;
     empty.hidden = count !== 0;
-    status.textContent = count.toLocaleString('bn-BD') + (query ? 'টি পেজ পাওয়া গেছে' : 'টি পেজে সরাসরি যাওয়ার লিংক');
+    status.textContent = String(count).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }) + (query ? 'টি পেজ পাওয়া গেছে' : 'টি পেজে সরাসরি যাওয়ার লিংক');
     if (diagram) diagram.hidden = !!query;
   }
   function reset() {

@@ -1,7 +1,8 @@
 /* HSC 2027 — shared site script */
 const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const bn = n => Number(n).toLocaleString("bn-BD");
+const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+const bn = n => String(n).replace(/\d/g, d => BN_DIGITS[d]);
 
 /* ---------- COUNTDOWN (home page) ---------- */
 const target = new Date("2027-06-06T10:00:00+06:00").getTime();

@@ -21,7 +21,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pages_status:
+    runs-on: ubuntu-latest
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Check whether GitHub Pages is enabled on this repository
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          enabled="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.has_pages' 2>/dev/null || echo false)"
+          echo "enabled=${enabled}" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" != "true" ]; then
+            echo "GitHub Pages is disabled on ${GITHUB_REPOSITORY} (hosted via Cloudflare Workers at https://web.chugc.workers.dev); skipping Pages deploy."
+          fi
+
   deploy:
+    needs: pages_status
+    if: needs.pages_status.outputs.enabled == 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

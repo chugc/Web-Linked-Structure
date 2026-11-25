@@ -3,7 +3,7 @@
 // NO submit POST, credentials, private queue read, test record or Issue creation.
 const assert = require('node:assert/strict');
 const endpoint = 'https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback';
-const origins = ['https://chugc.cc.cd', 'https://hsc2027.de5.net', 'https://numb-netizen.github.io', 'hscapp://site', 'http://127.0.0.1:19829'];
+const origins = ['https://web.chugc.workers.dev', 'https://chugc.cc.cd', 'https://hsc2027.de5.net', 'hscapp://site', 'http://127.0.0.1:19829'];
 async function checkService(fetcher = fetch) {
   for (const origin of [...origins, 'https://untrusted.example']) {
     const response = await fetcher(endpoint + '/submit', {method:'OPTIONS', redirect:'error', signal:AbortSignal.timeout(15000),

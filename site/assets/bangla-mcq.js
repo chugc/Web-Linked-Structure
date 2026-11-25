@@ -6,7 +6,7 @@
   const $ = id => root.querySelector('#' + id);
   const bank = window.HSC_BANGLA_MCQ_BANK, core = window.HSC_MCQ;
   try { if (!core) return; core.validateBank(bank); } catch (_) { return; }
-  const bn = n => n.toLocaleString('bn-BD');
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const chapterNames = new Map(bank.chapters.map(c => [c.id, c.title]));
   let session = null, current = 0, active = false, timer = null, lastResult = null, lastPool = [], lastMinutes = 0, lastCount = 10, confirmation = null, warned = false;
   function node(tag, text, className) {
@@ -176,4 +176,26 @@
   if (!document.documentElement.classList.contains('hsc-android-app') && typeof Blob !== 'undefined' && typeof URL.createObjectURL === 'function') $('mcq-csv').hidden = false;
   $('mcq-fallback').hidden = true;
   updateAvailability();
+  function openForChapter(chapterId) {
+    if (!chapterNames.has(chapterId)) return false;
+    if (active) stopTimer();
+    active = false;
+    $('mcq-chapter').value = chapterId;
+    showSetup();
+    return true;
+  }
+  if (typeof document.querySelectorAll === 'function') {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mcq-chapter]'), link => {
+      link.addEventListener('click', e => {
+        const id = link.getAttribute('data-mcq-chapter');
+        if (openForChapter(id)) e.preventDefault();
+      });
+    });
+  }
+  try {
+    if (typeof URLSearchParams !== 'undefined' && typeof location !== 'undefined' && location.search) {
+      const requested = new URLSearchParams(location.search).get('chapter');
+      if (requested) openForChapter(requested);
+    }
+  } catch (_) {}
 })();

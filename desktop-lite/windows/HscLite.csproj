@@ -10,9 +10,9 @@
     <Prefer32Bit>false</Prefer32Bit>
     <AssemblyName>CHUGC-Study-Portal-Lite</AssemblyName>
     <Product>CHUGC Study Portal Lite</Product>
-    <Version>1.0.0-beta.2</Version>
+    <Version>1.0.0-beta.3</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.1</FileVersion>
+    <FileVersion>1.0.0.3</FileVersion>
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
     <ApplicationIcon>../../desktop/build-resources/icon.ico</ApplicationIcon>
@@ -20,7 +20,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
-    <None Include="../../LICENSE" Link="LICENSE-GPL-3.0.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../LICENSE" Link="COPYRIGHT.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../smoke-checks.json" Link="smoke-checks.json" CopyToOutputDirectory="PreserveNewest" />
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>

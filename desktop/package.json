@@ -1,10 +1,10 @@
 {
   "name": "chugc-study-portal",
-  "version": "1.0.0-beta.2",
-  "description": "CHUGC Study Portal — the chugc.cc.cd offline study companion for Windows and Linux",
+  "version": "1.0.0-beta.3",
+  "description": "CHUGC Study Portal — the web.chugc.workers.dev offline study companion for Windows and Linux",
   "author": "CHUGC Study Portal contributors",
-  "license": "GPL-3.0-or-later",
-  "homepage": "https://chugc.cc.cd/",
+  "license": "UNLICENSED",
+  "homepage": "https://web.chugc.workers.dev/",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",
@@ -26,6 +26,7 @@
     "files": [
       "main.cjs",
       "policy.cjs",
+      "updater.cjs",
       "package.json"
     ],
     "extraResources": [
@@ -39,7 +40,7 @@
       },
       {
         "from": "../LICENSE",
-        "to": "LICENSE-GPL-3.0.txt"
+        "to": "COPYRIGHT.txt"
       },
       {
         "from": "../tests/fixtures/feedback-smoke.js",

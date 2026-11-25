@@ -63,10 +63,11 @@
     return {total: details.length, correct, skipped, wrong: details.length - correct - skipped, percent: details.length ? Math.round(correct / details.length * 100) : 0, details};
   }
   const remainingSeconds = (session, now = Date.now()) => session.deadline === null ? null : Math.max(0, Math.ceil((session.deadline - now) / 1000));
+  const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   function referenceText(bank, q) {
     const source = bank.sources.find(s => s.id === q.reference.sourceId);
     const r = q.reference;
-    return (q.origin === 'original' ? 'বিষয়ভিত্তি: ' : 'উৎস: ') + source.label + ' · PDF পৃষ্ঠা ' + r.pdfPage.toLocaleString('bn-BD') + ' · সমন্বিত স্ক্যান পৃষ্ঠা ' + r.scanPage.toLocaleString('bn-BD') + ' · ' + r.locator;
+    return (q.origin === 'original' ? 'বিষয়ভিত্তি: ' : 'উৎস: ') + source.label + ' · PDF পৃষ্ঠা ' + bn(r.pdfPage) + ' · সমন্বিত স্ক্যান পৃষ্ঠা ' + bn(r.scanPage) + ' · ' + r.locator;
   }
   function sheetRows(bank) {
     const chapters = new Map(bank.chapters.map(c => [c.id, c.title]));

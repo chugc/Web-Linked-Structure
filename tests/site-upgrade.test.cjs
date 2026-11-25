@@ -58,9 +58,21 @@ test('home dashboard, tracker tools and routine focus timer preserve static fall
   const indexHtml = read('site/index.html');
   assert.equal((indexHtml.match(/id="study-dashboard"/g) || []).length, 1);
   assert.match(indexHtml, /id="dashboard-live"[^>]*hidden/);
-  for (const href of ['tracker.html', 'routine.html', 'bangla.html#bangla-mcq', 'ict.html#ict-mcq']) {
+  for (const href of ['tracker.html', 'routine.html', 'classes.html', 'college-routine.html']) {
     assert.ok(indexHtml.includes(`href="${href}"`), href);
   }
+  for (const removedMcq of ['bangla.html#bangla-mcq', 'ict.html#ict-mcq', 'class="dabi-teaser" href="ict-mcq-test.html"']) {
+    assert.equal(indexHtml.includes(removedMcq), false, `home page must not feature MCQ card: ${removedMcq}`);
+  }
+  const ictHtml = read('site/ict.html');
+  for (let i = 1; i <= 6; i++) {
+    assert.ok(ictHtml.includes(`id="ict-ch${i}"`), `ict.html chapter anchor ict-ch${i}`);
+    assert.ok(ictHtml.includes(`data-mcq-chapter="ict-ch${i}"`), `ict.html chapter MCQ tag ict-ch${i}`);
+  }
+  assert.ok(ictHtml.includes('href="ict-mcq-test.html"'), 'ict.html Chapter 2 links to ict-mcq-test.html');
+  assert.ok(read('site/ict-mcq-test.html').includes('href="ict.html#ict-ch2"'), 'ict-mcq-test.html tags ICT Chapter 2');
+  const banglaHtml = read('site/bangla.html');
+  assert.equal((banglaHtml.match(/data-mcq-chapter="/g) || []).length, 26, 'all 26 Bangla chapters have direct MCQ tags');
 
   const trackerHtml = read('site/tracker.html');
   assert.equal((trackerHtml.match(/id="tracker-tools"/g) || []).length, 1);

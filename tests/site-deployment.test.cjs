@@ -14,16 +14,16 @@ test('exactly one Pages publisher deploys the contents of site at the public roo
   const workflow = read('.github/workflows/pages.yml');
   assert.match(workflow, /path: \.\/site\n/);
   assert.doesNotMatch(workflow, /jekyll-build-pages|path:\s*['"]?\.['"]?\s*\n/);
-  for (const file of ['index.html','CNAME','robots.txt','sitemap.xml','offline-manifest.json','googleb7da7b15e33059e0.html','BingSiteAuth.xml']) assert.ok(fs.existsSync(path.join(root, 'site', file)), file);
+  for (const file of ['index.html','robots.txt','sitemap.xml','offline-manifest.json','googleb7da7b15e33059e0.html','BingSiteAuth.xml']) assert.ok(fs.existsSync(path.join(root, 'site', file)), file);
+  for (const file of ['CNAME','docs/CNAME','site/CNAME']) assert.equal(fs.existsSync(path.join(root, file)), false, `${file} removed for web.chugc.workers.dev`);
 });
 
-test('all public domain declarations, metadata and generators use chugc.cc.cd without /site/', () => {
-  assert.equal(SITE_ORIGIN, 'https://chugc.cc.cd');
-  for (const file of ['CNAME','docs/CNAME','site/CNAME']) assert.equal(read(file).trim(), new URL(SITE_ORIGIN).hostname, file);
+test('all public domain declarations, metadata and generators use web.chugc.workers.dev without /site/', () => {
+  assert.equal(SITE_ORIGIN, 'https://web.chugc.workers.dev');
   for (const name of fs.readdirSync(path.join(root, 'site')).filter(name => name.endsWith('.html') && !name.startsWith('google'))) {
     const html = read('site/' + name);
-    assert.doesNotMatch(html, /hsc2027\.de5\.net|https:\/\/chugc\.cc\.cd\/site\//, name);
-    assert.match(html, /<link rel="canonical" href="https:\/\/chugc\.cc\.cd\//, name);
+    assert.doesNotMatch(html, /hsc2027\.de5\.net|chugc\.cc\.cd|https:\/\/web\.chugc\.workers\.dev\/site\//, name);
+    assert.match(html, /<link rel="canonical" href="https:\/\/web\.chugc\.workers\.dev\//, name);
   }
   for (const name of ['breadcrumbs','generate-sitemap','indexnow']) assert.match(read(`scripts/${name}.cjs`), /require\('\.\/site-config\.cjs'\)/);
   assert.ok(read('site/robots.txt').includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`));

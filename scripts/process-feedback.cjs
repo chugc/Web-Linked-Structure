@@ -1,8 +1,8 @@
 'use strict';
 // Runs only on the default branch, with GitHub's short-lived job and OIDC tokens.
 const endpoint = 'https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback';
-const audience = 'https://chugc.cc.cd/study-feedback-processor';
-const repo = 'numb-netizen/Web-Linked-Structure';
+const audience = 'https://web.chugc.workers.dev/study-feedback-processor';
+const repo = 'chugc/Web-Linked-Structure';
 async function json(url, init = {}) {
   const res = await fetch(url, init);
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).hostname}`);

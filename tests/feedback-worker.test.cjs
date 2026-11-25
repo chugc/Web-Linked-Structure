@@ -3,14 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {isDeliveryContext, run} = require('../scripts/process-feedback.cjs');
-const owner = {GITHUB_REPOSITORY: 'numb-netizen/Web-Linked-Structure', GITHUB_REF: 'refs/heads/main',
-  GITHUB_WORKFLOW_REF: 'numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main', GITHUB_EVENT_NAME: 'schedule'};
+const owner = {GITHUB_REPOSITORY: 'chugc/Web-Linked-Structure', GITHUB_REF: 'refs/heads/main',
+  GITHUB_WORKFLOW_REF: 'chugc/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main', GITHUB_EVENT_NAME: 'schedule'};
 
 test('CHUGC processor ownership is exact and never accepts the Temp worker, branches, forks or other events', () => {
   assert.equal(isDeliveryContext(owner), true);
   assert.equal(isDeliveryContext({...owner, GITHUB_EVENT_NAME:'workflow_dispatch'}), true);
-  for (const patch of [{GITHUB_REPOSITORY:'numb-netizen/Temp'}, {GITHUB_REF:'refs/heads/test'},
-    {GITHUB_WORKFLOW_REF:'numb-netizen/Web-Linked-Structure/.github/workflows/some-other.yml@refs/heads/main'}, {GITHUB_EVENT_NAME:'push'},
+  for (const patch of [{GITHUB_REPOSITORY:'numb-netizen/Temp'}, {GITHUB_REPOSITORY:'numb-netizen/Web-Linked-Structure'}, {GITHUB_REF:'refs/heads/test'},
+    {GITHUB_WORKFLOW_REF:'chugc/Web-Linked-Structure/.github/workflows/some-other.yml@refs/heads/main'}, {GITHUB_EVENT_NAME:'push'},
     {GITHUB_EVENT_NAME:'pull_request'}, {GITHUB_REPOSITORY:'attacker/Web-Linked-Structure'}]) assert.equal(isDeliveryContext({...owner, ...patch}), false);
   assert.equal(isDeliveryContext({}), false);
 });
@@ -23,7 +23,7 @@ test('non-owner worker exits before token/queue/issue requests; authorized deliv
     Object.assign(process.env, owner, {GITHUB_REPOSITORY:'numb-netizen/Temp',
       GITHUB_WORKFLOW_REF:'numb-netizen/Temp/.github/workflows/feedback-issues.yml@refs/heads/main'});
     delete process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
-    assert.deepEqual(await run(), {skipped:true, owner:'numb-netizen/Web-Linked-Structure'});
+    assert.deepEqual(await run(), {skipped:true, owner:'chugc/Web-Linked-Structure'});
     assert.equal(calls, 0);
     Object.assign(process.env, owner, {ACTIONS_ID_TOKEN_REQUEST_URL:'https://oidc.example/token'});
     await assert.rejects(run(), /Network intentionally unavailable/);
@@ -40,10 +40,10 @@ test('only the separately scoped main delivery job has issue/OIDC permissions an
   assert.doesNotMatch(triggers, /push:|pull_request/);
   const diagnostic = source.slice(source.indexOf('  diagnostic:'), source.indexOf('  deliver:'));
   assert.doesNotMatch(diagnostic, /id-token: write|issues: write|GITHUB_TOKEN:/);
-  assert.match(source, /if: github.repository == 'numb-netizen\/Web-Linked-Structure' && github.ref == 'refs\/heads\/main'/);
+  assert.match(source, /if: github.repository == 'chugc\/Web-Linked-Structure' && github.ref == 'refs\/heads\/main'/);
   assert.doesNotMatch(source, /continue-on-error|\|\| true|actions\/github-script/);
   const processor = read('scripts/process-feedback.cjs');
   assert.match(processor, /functions\/v1\/study-feedback/);
-  assert.match(processor, /chugc\.cc\.cd\/study-feedback-processor/);
+  assert.match(processor, /web\.chugc\.workers\.dev\/study-feedback-processor/);
   assert.doesNotMatch(processor, /numb-netizen\/Temp|functions\/v1\/feedback['"/]/);
 });

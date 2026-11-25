@@ -2,8 +2,8 @@
 
 ## Public URL and deployment ownership
 
-- Public origin: **https://chugc.cc.cd**. `scripts/site-config.cjs` is the common public-origin setting for the sitemap, breadcrumbs and IndexNow generators. All public page canonicals, Open Graph/structured data, `robots.txt` and the deployed `site/CNAME` use that host.
-- Only **`.github/workflows/pages.yml`** owns GitHub Pages. It uploads the **contents of `site/`**, not the repository root. Therefore `site/index.html` is served at `/`, and `site/assets/...` at `/assets/...`.
+- Public origin: **https://web.chugc.workers.dev**. `scripts/site-config.cjs` is the common public-origin setting for the sitemap, breadcrumbs and IndexNow generators. All public page canonicals, Open Graph/structured data and `robots.txt` use that host; `CNAME`, `docs/CNAME` and `site/CNAME` are removed because the site is served directly on Cloudflare Workers (`web.chugc.workers.dev`).
+- **`.github/workflows/pages.yml`** only runs when GitHub Pages is explicitly enabled on the repository (`has_pages == true`). When enabled, it uploads the **contents of `site/`**, not the repository root.
 - The former `static.yml` uploaded `.` and the former Jekyll workflow built `./`. Both targeted the same Pages environment as `pages.yml`; whichever deployed last could put the real site under `/site/`. Those two competing workflows are removed, and were also disabled in GitHub while this branch was being prepared. Do not add a second Pages publisher.
 - `tests/site-deployment.test.cjs` guards against multiple publishers and inconsistent origins. A deployment recovery should rerun **Deploy HSC site to GitHub Pages**, not upload the entire repository.
 - `site/site/index.html` is a small, `noindex` compatibility redirect for the old **`/site/` entry** only. JavaScript preserves its query/fragment, and a meta refresh/root link also works without JavaScript. It is not a second copy of the website. Old deeper `/site/<page>.html` links are not aliased: remove the `/site` prefix.

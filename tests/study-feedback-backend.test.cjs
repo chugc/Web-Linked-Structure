@@ -13,9 +13,9 @@ const jwk = {...publicKey.export({format:'jwk'}), kid:'test', alg:'RS256'};
 const jwks = () => Response.json({keys:[jwk]});
 function claims() {
   const now = Math.floor(Date.now()/1000);
-  return {iss:'https://token.actions.githubusercontent.com', aud:'https://chugc.cc.cd/study-feedback-processor',
-    repository:'numb-netizen/Web-Linked-Structure', ref:'refs/heads/main',
-    workflow_ref:'numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main',
+  return {iss:'https://token.actions.githubusercontent.com', aud:'https://web.chugc.workers.dev/study-feedback-processor',
+    repository:'chugc/Web-Linked-Structure', ref:'refs/heads/main',
+    workflow_ref:'chugc/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main',
     event_name:'schedule', iat:now, nbf:now-1, exp:now+300};
 }
 function token(data = claims(), header = {alg:'RS256', kid:'test'}) {
@@ -76,9 +76,9 @@ test('separate service reports quota/unavailable honestly without leaking intern
 });
 
 test('CHUGC CORS accepts only public and current native origins, never the unrelated legacy Lite server', async () => {
-  const allowed = ['https://chugc.cc.cd', 'https://hsc2027.de5.net', 'https://numb-netizen.github.io', 'hscapp://site', 'http://127.0.0.1:19829'];
+  const allowed = ['https://web.chugc.workers.dev', 'https://chugc.cc.cd', 'https://hsc2027.de5.net', 'hscapp://site', 'http://127.0.0.1:19829'];
   for (const origin of [...allowed, 'http://127.0.0.1:19828', 'http://localhost:19829', 'null',
-    'https://chugc.cc.cd.evil.example', 'http://chugc.cc.cd', 'https://evil.example']) {
+    'https://web.chugc.workers.dev.evil.example', 'http://web.chugc.workers.dev', 'https://evil.example']) {
     const response = await handle(new Request(root+'submit', {method:'OPTIONS', headers:{origin}}), env);
     assert.equal(response.status, 204);
     assert.equal(response.headers.get('access-control-allow-origin'), allowed.includes(origin) ? origin : null, origin);
@@ -92,8 +92,9 @@ test('separate OIDC verifies signature and exact repo/main/workflow/event/audien
   assert.equal(await verifyActions(req(claims()), jwks), true);
   assert.equal(await verifyActions(req({...claims(), event_name:'workflow_dispatch'}), jwks), true);
   const now = Math.floor(Date.now()/1000);
-  for (const patch of [{iss:'evil'}, {aud:'https://hsc2027.de5.net/feedback-processor'}, {repository:'attacker/repo'},
+  for (const patch of [{iss:'evil'}, {aud:'https://hsc2027.de5.net/feedback-processor'}, {aud:'https://chugc.cc.cd/study-feedback-processor'}, {repository:'attacker/repo'},
     {repository:'numb-netizen/Temp', workflow_ref:'numb-netizen/Temp/.github/workflows/feedback-issues.yml@refs/heads/main'},
+    {repository:'numb-netizen/Web-Linked-Structure', workflow_ref:'numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main'},
     {ref:'refs/heads/feature'}, {workflow_ref:'other'}, {event_name:'push'}, {event_name:'pull_request'},
     {exp:now-1}, {exp:'9999999999'}, {iat:now+120}, {iat:now-901}, {nbf:now+120}, {nbf:'not-a-number'}]) {
     assert.equal(await verifyActions(req({...claims(), ...patch}), jwks), false, JSON.stringify(patch));

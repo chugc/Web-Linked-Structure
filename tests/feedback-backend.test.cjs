@@ -62,17 +62,17 @@ test('issue processor creates once, recovers after mark failure, and marks deliv
   const item = {id:'aabbccdd-1234-4567-8901-123456789abc', title:'Hello', body:'@someone <b>hello</b>', created_at:'2026-01-01T00:00:00Z'};
   const calls = [], created = [];
   let existing = false;
-  Object.assign(process.env, {GITHUB_REPOSITORY:'numb-netizen/Web-Linked-Structure', GITHUB_REF:'refs/heads/main',
-    GITHUB_WORKFLOW_REF:'numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main', GITHUB_EVENT_NAME:'schedule'});
+  Object.assign(process.env, {GITHUB_REPOSITORY:'chugc/Web-Linked-Structure', GITHUB_REF:'refs/heads/main',
+    GITHUB_WORKFLOW_REF:'chugc/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main', GITHUB_EVENT_NAME:'schedule'});
   process.env.ACTIONS_ID_TOKEN_REQUEST_URL = 'https://oidc.example/token';
   process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN = 'test-only'; process.env.GITHUB_TOKEN = 'test-only';
   global.fetch = async (url, options={}) => {
     url = String(url); calls.push({url,options});
     if (url.startsWith('https://oidc.example/')) {
-      assert.equal(new URL(url).searchParams.get('audience'), 'https://chugc.cc.cd/study-feedback-processor');
+      assert.equal(new URL(url).searchParams.get('audience'), 'https://web.chugc.workers.dev/study-feedback-processor');
       return Response.json({value:'test-oidc'});
     }
-    if (url.startsWith('https://api.github.com/')) assert.ok(url.startsWith('https://api.github.com/repos/numb-netizen/Web-Linked-Structure/'));
+    if (url.startsWith('https://api.github.com/')) assert.ok(url.startsWith('https://api.github.com/repos/chugc/Web-Linked-Structure/'));
     if (url.endsWith('/study-feedback/queue')) return Response.json([item]);
     if (url.includes('/issues?')) return Response.json(existing ? [{number:17,body:`<!-- site-feedback:${item.id} -->`}] : []);
     if (url.endsWith('/issues') && options.method === 'POST') { created.push(JSON.parse(options.body)); return Response.json({number:17}); }
