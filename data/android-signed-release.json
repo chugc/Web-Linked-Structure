@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "repository": "numb-netizen/Web-Linked-Structure",
+  "repository": "chugc/Web-Linked-Structure",
+  "producingRepository": "numb-netizen/Web-Linked-Structure",
   "version": "1.0.0-beta.2",
   "tag": "study-portal-v1.0.0-beta.2-android-signed",
-  "releaseId": 454599240,
+  "releaseId": 457845647,
   "sourceCommit": "6b62d78d10af2a75c6691d8272ef8e50619fc3e1",
   "workflowRun": "https://github.com/numb-netizen/Web-Linked-Structure/actions/runs/45046015701",
   "file": "CHUGC-Study-Portal-1.0.0-beta.2-android-release.apk",

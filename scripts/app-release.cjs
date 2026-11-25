@@ -15,18 +15,22 @@ const downloadUrl = file => `https://github.com/${config.repository}/releases/do
 const androidReleaseUrl = `https://github.com/${signedAndroid.repository}/releases/tag/${signedAndroid.tag}`;
 const androidDownloadUrl = (file = signedAndroid.file) => `https://github.com/${signedAndroid.repository}/releases/download/${signedAndroid.tag}/${file}`;
 
+const TRUSTED_SIGNING_REPOS = new Set([config.repository, 'numb-netizen/Web-Linked-Structure']);
+
 // This is a reviewed public publication record, NOT an input to private signing.
 // Native cryptographic/payload/install verification remains in android-signing.yml.
 function checkSignedAndroidMetadata(record = signedAndroid) {
   assert.equal(record.schemaVersion, 1);
   assert.equal(record.repository, config.repository);
+  const producingRepo = record.producingRepository || config.repository;
+  assert.ok(TRUSTED_SIGNING_REPOS.has(producingRepo), `untrusted producingRepository: ${producingRepo}`);
   // Published downloads may lag a future native build/version under development.
   assert.match(record.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
   assert.equal(record.tag, `study-portal-v${record.version}-android-signed`);
   assert.equal(record.file, `CHUGC-Study-Portal-${record.version}-android-release.apk`);
   assert.ok(Number.isSafeInteger(record.releaseId) && record.releaseId > 0);
   assert.match(record.sourceCommit, /^[a-f0-9]{40}$/);
-  assert.match(record.workflowRun, new RegExp('^https://github\\.com/' + config.repository.replaceAll('.', '\\.') + '/actions/runs/[1-9][0-9]*$'));
+  assert.match(record.workflowRun, new RegExp('^https://github\\.com/' + producingRepo.replaceAll('.', '\\.') + '/actions/runs/[1-9][0-9]*$'));
   assert.equal(record.android.applicationId, config.android.applicationId);
   for (const key of ['versionCode', 'minSdk']) assert.ok(Number.isSafeInteger(record.android[key]) && record.android[key] > 0, `published Android ${key}`);
   assert.equal(record.android.debuggable, false);

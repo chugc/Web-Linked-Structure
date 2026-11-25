@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {waitForPagesArtifact} = require('../scripts/wait-pages-artifact.cjs');
-const env = {GITHUB_REPOSITORY:'numb-netizen/Web-Linked-Structure', GITHUB_RUN_ID:'123', GITHUB_RUN_ATTEMPT:'2',
+const env = {GITHUB_REPOSITORY:'chugc/Web-Linked-Structure', GITHUB_RUN_ID:'123', GITHUB_RUN_ATTEMPT:'2',
   GITHUB_SHA:'a'.repeat(40), EXPECTED_ARTIFACT_ID:'456', PAGES_ARTIFACT_NAME:'github-pages-123-2', GH_TOKEN:'offline-test-token'};
 const artifact = {id:456, name:env.PAGES_ARTIFACT_NAME, expired:false, size_in_bytes:1000,
   workflow_run:{id:123, head_sha:env.GITHUB_SHA}};
@@ -12,7 +12,7 @@ const response = (artifacts, status=200, total_count=artifacts.length) => ({ok:s
 test('Pages waits for exact upload readiness, ignoring old-attempt names; every request is read-only and bounded', async () => {
   let calls=0, pauses=0;
   const result = await waitForPagesArtifact({env, pause:async ms=>{assert.equal(ms,2000);pauses++;}, fetcher:async(url, init)=>{
-    assert.ok(url.startsWith('https://api.github.com/repos/numb-netizen/Web-Linked-Structure/actions/runs/123/artifacts?'));
+    assert.ok(url.startsWith('https://api.github.com/repos/chugc/Web-Linked-Structure/actions/runs/123/artifacts?'));
     assert.ok(url.includes('name=github-pages-123-2'));
     assert.equal(init.method,'GET'); assert.equal(init.redirect,'error'); assert.ok(init.signal);
     assert.equal(init.headers.Authorization,'Bearer offline-test-token'); assert.equal(init.body,undefined);

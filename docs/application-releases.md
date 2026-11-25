@@ -1,6 +1,6 @@
 # CHUGC Study Portal: Android, Windows ও Linux
 
-প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে অপরিবর্তিত [`study-portal-v1.0.0-beta.2`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এ; Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.cc.cd/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
+প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে অপরিবর্তিত [`study-portal-v1.0.0-beta.2`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এ; Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.cc.cd/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
 
 ## প্যাকেজ ও পরিচয়
 
@@ -13,7 +13,7 @@
 
 Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hsc2027`-তেই আছে; installable application ID আলাদা। আগে ডাউনলোড করা Temp/HSC 2027 app overwrite হয় না। নতুন app, পুরোনো app, browser ও device-এর tracker আলাদা; automatic migration/sync নেই। পুরোনো তথ্য রাখতে পুরোনো app/data মুছবেন না। Tracker-এর বিদ্যমান `hsc2027:*` keys ও site-এর quiz/রুটিন অপরিবর্তিত।
 
-পূর্ণ Windows installer ও Linux AppImage-এ Chromium/Electron bundle করা হয়; আলাদা .NET বা WebView2 Runtime লাগে না। নতুন beta.2-তে এই রিপোর নিজস্ব feedback form আছে; পুরোনো beta.1 release ও তার bytes অপরিবর্তিত। পাশাপাশি `desktop-lite/`-এর **আলাদা ছোট system-library সংস্করণ** [`study-portal-lite-v1.0.0-beta.2`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2) Windows x64 ZIP / Linux .deb দেয়; তার prerequisites, testing ও publication আলাদা: [Lite নির্দেশনা](lite-applications.md)। ARM desktop native build দাবি করা হচ্ছে না।
+পূর্ণ Windows installer ও Linux AppImage-এ Chromium/Electron bundle করা হয়; আলাদা .NET বা WebView2 Runtime লাগে না। নতুন beta.2-তে এই রিপোর নিজস্ব feedback form আছে; পুরোনো beta.1 release ও তার bytes অপরিবর্তিত। পাশাপাশি `desktop-lite/`-এর **আলাদা ছোট system-library সংস্করণ** [`study-portal-lite-v1.0.0-beta.2`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2) Windows x64 ZIP / Linux .deb দেয়; তার prerequisites, testing ও publication আলাদা: [Lite নির্দেশনা](lite-applications.md)। ARM desktop native build দাবি করা হচ্ছে না।
 
 ## Beta signing ও নিরাপত্তা
 

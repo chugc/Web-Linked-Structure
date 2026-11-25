@@ -1,6 +1,6 @@
 # Android স্থায়ী release signing — বর্তমান release ও key reuse
 
-**বর্তমান অবস্থা: owner-এর স্থায়ী key provision সম্পূর্ণ; release-signed Android beta প্রকাশিত।** প্রধান download: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। APK non-debuggable; source `6b62d78d10af2a75c6691d8272ef8e50619fc3e1`, producing [run 45046015701](https://github.com/numb-netizen/Web-Linked-Structure/actions/runs/45046015701)-এর পাঁচটি gate সফল। [APK hash/public certificate/provenance](android-signed-release-notes.md), [public publication record](../data/android-signed-release.json)। Windows Full/Lite এখনো unsigned; পুরোনো Full/Lite beta.1/beta.2 assets/tags/hashes অপরিবর্তিত, archive Android-গুলো debug-signed/debuggable-ই আছে।
+**বর্তমান অবস্থা: owner-এর স্থায়ী key provision সম্পূর্ণ; release-signed Android beta প্রকাশিত।** প্রধান download: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। APK non-debuggable; source `6b62d78d10af2a75c6691d8272ef8e50619fc3e1`, producing [run 45046015701](https://github.com/numb-netizen/Web-Linked-Structure/actions/runs/45046015701)-এর পাঁচটি gate সফল। [APK hash/public certificate/provenance](android-signed-release-notes.md), [public publication record](../data/android-signed-release.json)। Windows Full/Lite এখনো unsigned; পুরোনো Full/Lite beta.1/beta.2 assets/tags/hashes অপরিবর্তিত, archive Android-গুলো debug-signed/debuggable-ই আছে।
 
 **ইতিমধ্যে provision করা Android key নতুন করে তৈরি/replace করবেন না।** নিচের create-key/provision অংশ প্রথম setup বা একই key দিয়ে recovery/resume-এর reference; আপনার জন্য এখন কাজ হলো আগের key ও password-এর encrypted backup রাখা এবং পরের release-এ **একই key reuse** করা। Integration-এর আগের 403 permission সীমাবদ্ধতা ছিল, key অনুপস্থিত থাকার প্রমাণ নয়; owner setup ও protected run সফল হয়েছে।
 
@@ -38,7 +38,7 @@ py scripts/android_signing.py create-key --directory "$HOME\chugc-android-signin
 
 ## ২. GitHub-এ main-only protected environment
 
-[Repository Settings → Environments](https://github.com/numb-netizen/Web-Linked-Structure/settings/environments)-এ:
+[Repository Settings → Environments](https://github.com/chugc/Web-Linked-Structure/settings/environments)-এ:
 
 1. `android-signing` নামের environment তৈরি করুন।
 2. **Deployment branches and tags → Selected branches and tags** বেছে কেবল **Branch: `main`** দিন। Wildcard, tag বা অন্য branch নয়। Workflow preflight ঠিক এই policy যাচাই করে; environment না থাকলে auto-create করে key নেওয়ার আগেই থেমে যায়।
@@ -73,7 +73,7 @@ Tool password গোপনে নেয়, private-key entry ও fingerprint য�
 
 ## ৪. Sign, test, তারপর পৃথক draft
 
-সব setup ও backup শেষ হলে [Actions → Verify and sign Android release](https://github.com/numb-netizen/Web-Linked-Structure/actions/workflows/android-signing.yml) → **Run workflow → main** নির্বাচন করুন।
+সব setup ও backup শেষ হলে [Actions → Verify and sign Android release](https://github.com/chugc/Web-Linked-Structure/actions/workflows/android-signing.yml) → **Run workflow → main** নির্বাচন করুন।
 
 - প্রথমে `prepare_signed_draft=false` রাখুন: কেবল যাচাইকৃত public signed artifacts তৈরি হবে।
 - Draft চাইলে স্পষ্টভাবে `prepare_signed_draft=true` দিন। বর্তমান beta.2 signed tag ইতিমধ্যে আছে; একই version দিয়ে আর draft/publish করার চেষ্টা নয়। Existing release/tag overwrite নয়—পরের release-এর জন্য আগে নতুন version/versionCode নির্ধারণ করতে হবে।

@@ -29,6 +29,7 @@ test('primary signed Android has its own reviewed public provenance and never re
 test('public Android metadata rejects debug relabelling, wrong provenance, migration claims and extra/private files', () => {
   const invalid = [
     r => { r.repository = 'someone/else'; },
+    r => { r.producingRepository = 'someone/else'; },
     r => { r.version = 'main'; },
     r => { r.tag = config.tag; },
     r => { r.file = config.android.file; },

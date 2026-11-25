@@ -56,7 +56,7 @@ Temp's old queue/worker and all beta.1 releases
 are unchanged. Older bundled forms may still use that old destination.
 
 Source, checksums and platform requirements:
-https://github.com/numb-netizen/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2
+https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2
 https://chugc.cc.cd/android-app.html#lite-download
 
 License: GPL-3.0 for the application source; third-party SDK/system

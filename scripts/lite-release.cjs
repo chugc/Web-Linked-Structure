@@ -19,7 +19,7 @@ function checkConfiguration() {
   assert.equal(config.productName, 'CHUGC Study Portal Lite');
   assert.match(config.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
   assert.equal(config.tag, `study-portal-lite-v${config.version}`);
-  assert.equal(config.repository, 'numb-netizen/Web-Linked-Structure');
+  assert.equal(config.repository, 'chugc/Web-Linked-Structure');
   assert.equal(config.maxPackageBytes, 12 * 1024 ** 2);
   assert.equal(config.windows.file, `CHUGC-Study-Portal-Lite-${config.version}-windows-x64.zip`);
   assert.equal(config.windows.assemblyName, 'CHUGC-Study-Portal-Lite');
@@ -146,7 +146,7 @@ function verifyReport(report, platform, persistence) {
 function provenance({sourceSha, runUrl, repository}) {
   assert.match(sourceSha || '', /^[a-f0-9]{40}$/);
   assert.equal(repository, config.repository);
-  assert.match(runUrl || '', /^https:\/\/github\.com\/numb-netizen\/Web-Linked-Structure\/actions\/runs\/[0-9]+$/);
+  assert.match(runUrl || '', /^https:\/\/github\.com\/chugc\/Web-Linked-Structure\/actions\/runs\/[0-9]+$/);
 }
 async function recordVerification(platform, file, first, second, output, context) {
   assert.ok(platforms.includes(platform)); provenance(context);

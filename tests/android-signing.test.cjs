@@ -8,7 +8,7 @@ const job = name => workflow.split(`\n  ${name}:\n`)[1].split(/\n  [a-z][a-z-]+:
 
 test('permanent Android key is restricted to manually dispatched own-main protected job', () => {
   const sign = job('sign');
-  for (const clause of ["github.repository == 'numb-netizen/Web-Linked-Structure'", "github.ref == 'refs/heads/main'", "github.event_name == 'workflow_dispatch'", 'environment: android-signing', 'needs: [check, release-test]']) assert.ok(sign.includes(clause), clause);
+  for (const clause of ["github.repository == 'chugc/Web-Linked-Structure'", "github.ref == 'refs/heads/main'", "github.event_name == 'workflow_dispatch'", 'environment: android-signing', 'needs: [check, release-test]']) assert.ok(sign.includes(clause), clause);
   assert.ok(job('check').includes('check-environment'), 'missing environment must fail before the secret job can auto-create one');
   assert.ok(workflow.includes('secrets.ANDROID_SIGNING_KEYSTORE_BASE64'));
   assert.ok(workflow.includes('secrets.ANDROID_SIGNING_PASSWORD'));

@@ -1,7 +1,7 @@
 'use strict';
 // Read-only, bounded artifact-index readiness gate. Never deploys or requests OIDC.
 const assert = require('node:assert/strict');
-const repository = 'numb-netizen/Web-Linked-Structure';
+const repository = 'chugc/Web-Linked-Structure';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function waitForPagesArtifact({env = process.env, fetcher = fetch, pause = delay, attempts = 12} = {}) {
   assert.equal(env.GITHUB_REPOSITORY, repository, 'Pages artifact must belong to this repository');

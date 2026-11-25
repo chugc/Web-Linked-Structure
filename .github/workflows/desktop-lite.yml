@@ -122,7 +122,7 @@ jobs:
           retention-days: 30
 
   draft:
-    if: github.repository == 'numb-netizen/Web-Linked-Structure' && github.event_name == 'workflow_dispatch' && inputs.prepare_release
+    if: github.repository == 'chugc/Web-Linked-Structure' && github.event_name == 'workflow_dispatch' && inputs.prepare_release
     needs: [validate, linux, windows]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
