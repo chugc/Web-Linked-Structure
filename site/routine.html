@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=1">
 </head>
 <body data-page="routine">
 <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
@@ -58,6 +59,11 @@
   <p id="galaxy-help">পুরোনো ডিভাইসে কম ইফেক্টে অ্যানিমেশন চালু রাখুন।</p>
 </div>
 <!-- GALAXY CONTROL:END -->
+<!-- QUICK FINDER:START -->
+<div class="quick-finder-bar" id="quick-finder-bar" role="group" aria-label="দ্রুত অনুসন্ধান" data-no-text-motion hidden>
+  <button class="quick-finder-trigger" type="button" id="quick-finder-open" aria-haspopup="dialog" aria-controls="quick-finder-dialog" aria-expanded="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg><span class="quick-finder-label">পেজ, বিষয় বা অধ্যায় দ্রুত খুঁজুন…</span><kbd class="quick-finder-shortcut" aria-hidden="true">Ctrl K</kbd></button>
+</div>
+<!-- QUICK FINDER:END -->
 <!-- PAGE CONNECTIONS:START -->
 <aside class="page-connections wrap" aria-label="এই পেজের সংযোগ">
   <h2 class="sr-only">এই পেজের সংযোগ</h2>
@@ -159,6 +165,52 @@
   <noscript><p class="planner-noscript">JavaScript বন্ধ আছে—তাই তিন বিভাগের রুটিনই নিচে/উপরে সম্পূর্ণ দেখা যাচ্ছে। বিভাগের লিংকে চাপলে সেই অংশে যাবে; ব্রাউজারের Print দিয়েও সব রুটিন পাওয়া যাবে।</p></noscript>
 </div></section>
 <!-- STUDY ROUTINES:END -->
+<!-- FOCUS TIMER:START -->
+<section class="focus-timer-section" id="focus-timer" aria-labelledby="focus-timer-title">
+  <div class="wrap">
+    <div class="focus-timer-card">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">পোমোডোরো ও মনোযোগ সেশন</p>
+          <h2 class="title" id="focus-timer-title">মনোযোগ ধরে রেখে <span class="grad">পড়ার টাইমার</span></h2>
+          <p class="lead">উপরের রুটিনের সেশন অনুযায়ী সময় বেছে নাও। ট্যাব বদলালেও ঘড়ির আসল সময় ধরে হিসাব ঠিক থাকবে।</p>
+        </div>
+      </div>
+      <p class="timer-fallback" id="focus-fallback">ইন্টারঅ্যাকটিভ টাইমার চালাতে JavaScript প্রয়োজন। JavaScript বন্ধ থাকলে উপরের রুটিনের সময়সূচি দেখে নিজের ঘড়িতে সেশন ধরে পড়ো।</p>
+      <div class="focus-timer-grid" id="focus-timer-controls" data-no-text-motion hidden>
+        <div class="focus-display">
+          <strong class="focus-clock" id="focus-clock" role="timer" aria-live="off">২৫:০০</strong>
+          <span class="focus-phase" id="focus-phase">২৫ মিনিটের ফোকাস সেশনের জন্য প্রস্তুত</span>
+          <progress class="focus-progress" id="focus-progress" value="0" max="1500" aria-label="চলমান সেশনের অগ্রগতি"></progress>
+          <p class="focus-completed" id="focus-completed">এই ভিজিটে সম্পন্ন সেশন: ০টি</p>
+        </div>
+        <div class="focus-controls-col">
+          <div class="focus-presets" role="group" aria-label="সেশনের সময় বেছে নাও">
+            <button class="filter-pill" type="button" data-focus-minutes="25" aria-pressed="true">২৫ মিনিট · পোমোডোরো</button>
+            <button class="filter-pill" type="button" data-focus-minutes="45" aria-pressed="false">৪৫ মিনিট · গভীর পড়া</button>
+            <button class="filter-pill" type="button" data-focus-minutes="35" aria-pressed="false">৩৫ মিনিট · অনুশীলন</button>
+            <button class="filter-pill" type="button" data-focus-minutes="5" aria-pressed="false">৫ মিনিট · ছোট বিরতি</button>
+          </div>
+          <div class="focus-subject-row">
+            <div class="focus-subject-field">
+              <label for="focus-subject">এই সেশনে কোন বিষয় পড়বে? (ঐচ্ছিক)</label>
+              <select id="focus-subject">
+                <option value="">সাধারণ মনোযোগ সেশন</option>
+              </select>
+            </div>
+            <a class="btn btn-g focus-subject-link" id="focus-subject-link" href="tracker.html" hidden>বিষয় পেজ খোলো ↗</a>
+          </div>
+          <div class="focus-action-btns">
+            <button class="btn btn-p" type="button" id="focus-start">সেশন শুরু করো</button>
+            <button class="btn btn-g" type="button" id="focus-reset">রিসেট করো</button>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" id="focus-live" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</section>
+<!-- FOCUS TIMER:END -->
 
 </main>
 <footer>
@@ -193,6 +245,8 @@
 <script src="assets/interface.js?v=2"></script>
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
+<script src="assets/study-index.js?v=1"></script>
+<script src="assets/upgrade.js?v=1"></script>
 <script src="assets/study-routines.js?v=1"></script>
 </body>
 </html>

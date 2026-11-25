@@ -23,7 +23,9 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=1">
 <link rel="stylesheet" href="assets/syllabus.css?v=1">
+<link rel="stylesheet" href="assets/bangla-mcq.css?v=1">
 </head>
 <body data-page="ict">
 <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
@@ -59,6 +61,11 @@
   <p id="galaxy-help">পুরোনো ডিভাইসে কম ইফেক্টে অ্যানিমেশন চালু রাখুন।</p>
 </div>
 <!-- GALAXY CONTROL:END -->
+<!-- QUICK FINDER:START -->
+<div class="quick-finder-bar" id="quick-finder-bar" role="group" aria-label="দ্রুত অনুসন্ধান" data-no-text-motion hidden>
+  <button class="quick-finder-trigger" type="button" id="quick-finder-open" aria-haspopup="dialog" aria-controls="quick-finder-dialog" aria-expanded="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg><span class="quick-finder-label">পেজ, বিষয় বা অধ্যায় দ্রুত খুঁজুন…</span><kbd class="quick-finder-shortcut" aria-hidden="true">Ctrl K</kbd></button>
+</div>
+<!-- QUICK FINDER:END -->
 <!-- PAGE CONNECTIONS:START -->
 <aside class="page-connections wrap" aria-label="এই পেজের সংযোগ">
   <h2 class="sr-only">এই পেজের সংযোগ</h2>
@@ -75,6 +82,69 @@
 <!-- PAGE CONNECTIONS:END -->
 <section style="padding-top:10px"><div class="wrap">
   <div class="tip" style="max-width:760px">এই তালিকা বাছাই করা প্রস্তুতির বিষয়; পূর্ণ পাঠ্যসূচি নয় এবং সব বিষয় এখনো যাচাই সম্পূর্ণ নয়। পাঠ্যবই ও কলেজ/বোর্ডের সর্বশেষ নির্দেশনার সঙ্গে মিলিয়ে পড়ো। <a href="https://nctb.gov.bd/pages/files/6922dbc6933eb65569e0c702" target="_blank" rel="noopener noreferrer">NCTB উচ্চমাধ্যমিক শিক্ষাক্রম ↗</a> · <a href="https://nctb.gov.bd/pages/static-pages/6922e145933eb65569e2b37b" target="_blank" rel="noopener noreferrer">২০২৫–২৬ পাঠ্যপুস্তক ↗</a> · <a href="https://sylhetboard.gov.bd/corner/hsc" target="_blank" rel="noopener noreferrer">বোর্ড নোটিশ ↗</a></div>
+  <!-- ICT MCQ:START -->
+  <section class="mcq-section" id="ict-mcq" aria-labelledby="ict-mcq-title">
+    <div class="mcq-resource-grid">
+      <div class="mcq-intro">
+        <p class="eyebrow">অনুশীলন · সব বিভাগের আবশ্যিক বিষয়</p>
+        <h2 id="ict-mcq-title">ICT প্রস্তুতি <span class="grad">যাচাই করো</span></h2>
+        <p>সংখ্যা পদ্ধতি, লজিক গেট, HTML, C প্রোগ্রামিং ও SQL-সহ ৬টি অধ্যায় থেকে পছন্দমতো MCQ টেস্ট দাও। শেষে প্রতিটি উত্তরের ধাপে ধাপে ব্যাখ্যা দেখো।</p>
+        <ul class="mcq-facts" aria-label="ICT প্রশ্নসেটের পরিধি"><li><strong>৪৮</strong> প্রশ্ন</li><li><strong>০৬</strong> অধ্যায়</li><li>ব্যাখ্যাসহ সমাধান</li></ul>
+        <div class="btns">
+          <button class="btn btn-p" type="button" id="ict-mcq-open" aria-controls="ict-mcq-app" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#checklist"></use></svg>ICT MCQ টেস্ট দাও</button>
+          <a class="btn btn-g" href="assets/ict-mcq-sheet.html">প্রশ্নের শিট পড়ো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a>
+        </div>
+      </div>
+      <div class="mcq-class-card" role="group" aria-labelledby="ict-class-title">
+        <span class="mcq-class-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#network"></use></svg></span>
+        <p class="eyebrow">ক্লাস ও স্টাডি রুটিন</p>
+        <h3 id="ict-class-title">ধারণা ও কোড ঝালিয়ে নাও</h3>
+        <p>বাইনারি রূপান্তর, HTML ট্যাগ বা C লুপ অনুশীলনের আগে ভিডিও ক্লাস ও স্টাডি রুটিন দেখে নিতে পারো।</p>
+        <a class="btn btn-g" href="classes.html#class-ict">ICT অনলাইন ক্লাস দেখো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a>
+        <small>সকল বিভাগের সাধারণ বিষয় · অফলাইনেও শিট পড়া যাবে</small>
+      </div>
+    </div>
+    <p class="mcq-source-note">৬টি অধ্যায়ের মৌলিক ধারণা ও গাণিতিক সমস্যা অনুশীলনের জন্য <strong>৪৮টি AI-রচিত প্রশ্ন</strong>। এটি বোর্ড-অনুমোদিত মডেল টেস্ট বা পূর্ণ প্রশ্নব্যাংক নয়। <a href="assets/ict-mcq-sheet.html#sources">ব্যবহারের নির্দেশনা ও সীমাবদ্ধতা পড়ো</a>। <button class="mcq-text-button" type="button" id="ict-mcq-csv" hidden>প্রশ্ন-উত্তরের CSV নামাও</button></p>
+    <p class="mcq-fallback" id="ict-mcq-fallback">ইন্টারঅ্যাকটিভ টেস্টের জন্য JavaScript ও স্থানীয় প্রশ্নসেট লোড হওয়া প্রয়োজন। টেস্ট না খুললে <a href="assets/ict-mcq-sheet.html">একই প্রশ্নের শিট উত্তরসহ পড়ো</a>।</p>
+    <div id="ict-mcq-app">
+      <div class="mcq-panel" id="ict-mcq-setup" hidden>
+        <div class="mcq-panel-heading"><div><p class="eyebrow">তোমার ICT টেস্ট সাজাও</p><h3 id="ict-mcq-setup-title" tabindex="-1">কোন অধ্যায় বা ধরন বেছে নেবে?</h3></div><span class="mcq-chip">কোনো লগইন লাগে না</span></div>
+        <form id="ict-mcq-config">
+          <div class="mcq-settings">
+            <div><label for="ict-mcq-chapter">অধ্যায়</label><select id="ict-mcq-chapter" name="chapter"><option value="all">সব অধ্যায় মিলিয়ে</option></select></div>
+            <div><label for="ict-mcq-category">প্রশ্নের ধরন</label><select id="ict-mcq-category" name="category"><option value="all">সব ধরনের প্রশ্ন</option><option value="concept">ধারণাগত প্রশ্ন</option><option value="problem">কোড, সংখ্যা ও প্রয়োগ</option></select></div>
+            <div><label for="ict-mcq-count">প্রশ্নসংখ্যা</label><select id="ict-mcq-count" name="count"><option value="5">৫টি</option><option value="10" selected>১০টি</option><option value="20">২০টি</option><option value="30">৩০টি</option></select></div>
+            <div><label for="ict-mcq-duration">সময়</label><select id="ict-mcq-duration" name="duration"><option value="0">সময় ছাড়া অনুশীলন</option><option value="5">৫ মিনিট</option><option value="10">১০ মিনিট</option><option value="20">২০ মিনিট</option><option value="30">৩০ মিনিট</option></select></div>
+          </div>
+          <p class="mcq-availability" id="ict-mcq-availability" role="status" aria-live="polite"></p>
+          <ul class="mcq-rules"><li>প্রতি সঠিক উত্তরে ১ নম্বর; ভুল বা বাদ দেওয়া উত্তরে ০। কোনো নেগেটিভ মার্কিং নেই।</li><li>প্রতিবার প্রশ্ন ও অপশন এলোমেলো হবে। জমা দেওয়ার আগে উত্তর বদলানো যাবে।</li><li>সময় দিলে শেষ হলে টেস্ট নিজে জমা হবে। ট্যাব বদলালেও সময় চলবে।</li></ul>
+          <div class="btns"><button class="btn btn-p" id="ict-mcq-start" type="submit">টেস্ট শুরু করো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></button><button class="mcq-text-button" id="ict-mcq-close" type="button">এখন নয়</button></div>
+        </form>
+        <p class="mcq-privacy">উত্তর ও নম্বর এই পেজেই হিসাব হয়; কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। রিফ্রেশ করলে চলমান টেস্ট মুছে যাবে।</p>
+      </div>
+      <div class="mcq-panel" id="ict-mcq-running" hidden>
+        <div class="mcq-test-top"><div><p class="eyebrow">চলমান ICT অনুশীলন</p><h3 id="ict-mcq-question-index" tabindex="-1"></h3></div><div class="mcq-timer"><span>বাকি সময়</span><strong id="ict-mcq-clock" role="timer" aria-live="off">সময় নির্ধারিত নয়</strong></div></div>
+        <div class="mcq-progress-row"><span id="ict-mcq-answered"></span><progress id="ict-mcq-progress" value="0" max="10" aria-label="উত্তর দেওয়া প্রশ্নের অগ্রগতি"></progress></div>
+        <p class="mcq-question-meta" id="ict-mcq-question-meta"></p>
+        <fieldset class="mcq-question"><legend id="ict-mcq-prompt"></legend><div class="mcq-options" id="ict-mcq-options"></div></fieldset>
+        <div class="mcq-question-actions"><button class="btn btn-g" type="button" id="ict-mcq-prev">← আগের প্রশ্ন</button><button class="mcq-text-button" type="button" id="ict-mcq-clear">এই উত্তর মুছো</button><button class="btn btn-g" type="button" id="ict-mcq-next">পরের প্রশ্ন →</button></div>
+        <div class="mcq-palette-wrap"><p>যে কোনো প্রশ্নে যাও <small>✓ = উত্তর দেওয়া</small></p><div class="mcq-palette" id="ict-mcq-palette" role="group" aria-label="প্রশ্নে সরাসরি যাও"></div></div>
+        <div class="mcq-finish-actions"><button class="btn btn-p" type="button" id="ict-mcq-submit">টেস্ট জমা দাও</button><button class="mcq-text-button" type="button" id="ict-mcq-exit">টেস্ট বাদ দিয়ে সেটআপে ফেরো</button></div>
+        <div class="mcq-confirm" id="ict-mcq-confirm" hidden><h4 id="ict-mcq-confirm-title" tabindex="-1"></h4><p id="ict-mcq-confirm-text"></p><div class="btns"><button class="btn btn-p" type="button" id="ict-mcq-confirm-yes">নিশ্চিত করো</button><button class="btn btn-g" type="button" id="ict-mcq-confirm-no">টেস্টে ফিরে যাও</button></div></div>
+      </div>
+      <div class="mcq-panel" id="ict-mcq-result" hidden>
+        <p class="eyebrow">তোমার ICT প্রস্তুতির ছবি</p><h3 id="ict-mcq-result-title" tabindex="-1">টেস্টের ফলাফল</h3>
+        <p id="ict-mcq-result-reason"></p>
+        <div class="mcq-result-summary"><div class="mcq-score"><strong id="ict-mcq-score"></strong><span id="ict-mcq-percent"></span></div><dl class="mcq-score-breakdown"><div><dt>সঠিক</dt><dd id="ict-mcq-correct"></dd></div><div><dt>ভুল</dt><dd id="ict-mcq-wrong"></dd></div><div><dt>বাদ</dt><dd id="ict-mcq-skipped"></dd></div></dl></div>
+        <p class="mcq-result-note">এটি অনুশীলনের ফল, বোর্ড পরীক্ষার গ্রেড নয়। ব্যাখ্যাগুলো পড়ে পাঠ্যবইয়ের সঙ্গে মিলিয়ে নাও।</p>
+        <div class="btns"><button class="btn btn-p" type="button" id="ict-mcq-retry">নতুন করে একই সেটিংসে দাও</button><button class="btn btn-g" type="button" id="ict-mcq-retry-wrong">ভুল ও বাদ দেওয়া প্রশ্ন আবার দাও</button><button class="mcq-text-button" type="button" id="ict-mcq-new">অন্য অধ্যায় বেছে নাও</button></div>
+        <h4 class="mcq-review-heading">উত্তর মিলিয়ে শিখো</h4><p class="mcq-source-note">প্রতিটি প্রশ্ন খুললে তোমার উত্তর, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা দেখা যাবে।</p>
+        <div id="ict-mcq-review"></div>
+      </div>
+      <p class="mcq-live visually-hidden" id="ict-mcq-live" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </section>
+  <!-- ICT MCQ:END -->
   <div class="reveal" style="max-width:760px">
     <h2 class="title" style="font-size:28px">অধ্যায়ভিত্তিক <span class="grad">প্রস্তুতি</span></h2>
     <p class="lead">প্রতিটি অধ্যায় শেষ হলে টিক চিহ্ন দাও — অগ্রগতি অটোমেটিক সেভ হয়ে থাকবে।</p>
@@ -125,5 +195,10 @@
 <script src="assets/interface.js?v=2"></script>
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
+<script src="assets/study-index.js?v=1"></script>
+<script src="assets/upgrade.js?v=1"></script>
+<script src="assets/mcq-core.js?v=1"></script>
+<script src="assets/ict-mcq-bank.js?v=1"></script>
+<script src="assets/ict-mcq.js?v=1"></script>
 </body>
 </html>

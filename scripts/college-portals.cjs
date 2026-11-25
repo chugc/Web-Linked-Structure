@@ -15,9 +15,9 @@ function renderCollegePortals() {
       <article class="college-portal college-portal--student">
         <div class="college-portal-top">${icon('graduation')}<span class="portal-status">বিকল্প পোর্টাল</span></div>
         <h3>eShiksa শিক্ষার্থী পোর্টাল</h3><p class="portal-domain" lang="en">chugc.eshiksaems.com</p>
-        <p>কলেজের দেওয়া ইউজারনেম ও পাসওয়ার্ড কেবল ওই পোর্টালেই ব্যবহার করো। এই স্টাডি সাইটে পাসওয়ার্ড নেওয়া বা সংরক্ষণ করা হয় না।</p>
+        <p>কলেজের দেওয়া ইউজারনেম ও পাসওয়ার্ড কেবল ওই পোর্টালেই ব্যবহার করো। প্রথমবার লগইনের সময় ব্রাউজারে পাসওয়ার্ড সংরক্ষণ (Save) করে নিলে পরের বার স্বয়ংক্রিয়ভাবে বসে যাবে। এই স্টাডি সাইটে পাসওয়ার্ড নেওয়া বা সংরক্ষণ করা হয় না।</p>
         <a class="btn btn-p" href="https://chugc.eshiksaems.com/" target="_blank" rel="noopener noreferrer">পোর্টাল খুলে লগইন করো ${icon('external')}</a>
-        <small>আলাদা ট্যাবে খুলবে · ইন্টারনেট লাগবে</small>
+        <small>আলাদা ট্যাবে খুলবে · ইন্টারনেট লাগবে · লগইন তথ্য কলেজ নোটিশ বা শিক্ষার্থী গ্রুপ থেকে জানা যাবে</small>
       </article>
     </div>
     <p class="portal-availability-note">মূল সাইটের “এখন বন্ধ” তথ্যটি ব্যবহারকারীর জানানো অবস্থা; এটি স্বয়ংক্রিয় বা সার্বক্ষণিক uptime পরীক্ষা নয়। পোর্টালের অ্যাকাউন্ট ও তথ্য ওই সেবার নিয়ন্ত্রণাধীন।</p>

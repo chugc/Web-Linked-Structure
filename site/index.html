@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=1">
 <link rel="preload" as="image" href="assets/college-campus.webp" fetchpriority="high">
 </head>
 <body data-page="index">
@@ -96,6 +97,55 @@
   <p id="galaxy-help">পুরোনো ডিভাইসে কম ইফেক্টে অ্যানিমেশন চালু রাখুন।</p>
 </div>
 <!-- GALAXY CONTROL:END -->
+<!-- QUICK FINDER:START -->
+<div class="quick-finder-bar" id="quick-finder-bar" role="group" aria-label="দ্রুত অনুসন্ধান" data-no-text-motion hidden>
+  <button class="quick-finder-trigger" type="button" id="quick-finder-open" aria-haspopup="dialog" aria-controls="quick-finder-dialog" aria-expanded="false" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg><span class="quick-finder-label">পেজ, বিষয় বা অধ্যায় দ্রুত খুঁজুন…</span><kbd class="quick-finder-shortcut" aria-hidden="true">Ctrl K</kbd></button>
+</div>
+<!-- QUICK FINDER:END -->
+<!-- STUDY DASHBOARD:START -->
+<section class="study-dashboard" id="study-dashboard" aria-labelledby="study-dashboard-title">
+  <div class="wrap">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">স্মার্ট স্টাডি হাব · HSC ২০২৭</div>
+        <h2 class="title" id="study-dashboard-title">তোমার প্রস্তুতি ও <span class="grad">কুইক টুলস</span></h2>
+        <p class="lead">নিজের বিভাগের অগ্রগতি এক নজরে দেখো এবং সরাসরি MCQ অনুশীলন, ফোকাস টাইমার বা ট্র্যাকারে চলে যাও।</p>
+      </div>
+      <a class="section-link" href="tracker.html">পূর্ণ ট্র্যাকার খোলো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a>
+    </div>
+    <div class="dashboard-shell" id="dashboard-live" data-active-dept="all" data-no-text-motion hidden>
+      <div class="dashboard-top">
+        <div class="dashboard-summary">
+          <div class="dashboard-pct-row"><strong class="dashboard-pct" id="dashboard-pct">০%</strong><span class="dashboard-count" id="dashboard-count">সব বিভাগের নির্বাচিত আইটেম: ০টি সম্পন্ন</span></div>
+          <div class="dashboard-bar"><i id="dashboard-bar"></i></div>
+        </div>
+        <div class="dashboard-dept-filter" role="group" aria-label="বিভাগ অনুযায়ী অগ্রগতি দেখো">
+          <button class="filter-pill" type="button" data-dash-dept="all" aria-pressed="true">সব বিভাগ</button>
+          <button class="filter-pill" type="button" data-dash-dept="science" aria-pressed="false">বিজ্ঞান</button>
+          <button class="filter-pill" type="button" data-dash-dept="arts" aria-pressed="false">মানবিক</button>
+          <button class="filter-pill" type="button" data-dash-dept="commerce" aria-pressed="false">ব্যবসায়</button>
+        </div>
+      </div>
+      <div class="dashboard-groups">
+        <a class="dashboard-group-card" id="dash-card-common" href="tracker.html#tracker-tools"><div class="dashboard-group-head"><strong>সাধারণ আবশ্যিক</strong><span id="dash-cnt-common">০/০ · ০%</span></div><small>বাংলা, English ও ICT</small><div class="dashboard-mini-bar"><i id="dash-bar-common"></i></div></a>
+        <a class="dashboard-group-card" id="dash-card-science" href="science.html"><div class="dashboard-group-head"><strong>বিজ্ঞান বিভাগ</strong><span id="dash-cnt-science">০/০ · ০%</span></div><small>পদার্থ, রসায়ন, গণিত ও জীব</small><div class="dashboard-mini-bar"><i id="dash-bar-science"></i></div></a>
+        <a class="dashboard-group-card" id="dash-card-arts" href="arts.html"><div class="dashboard-group-head"><strong>মানবিক বিভাগ</strong><span id="dash-cnt-arts">০/০ · ০%</span></div><small>সমাজবিজ্ঞান, পৌরনীতি, অর্থনীতি ও ইতিহাস</small><div class="dashboard-mini-bar"><i id="dash-bar-arts"></i></div></a>
+        <a class="dashboard-group-card" id="dash-card-commerce" href="commerce.html"><div class="dashboard-group-head"><strong>ব্যবসায় শিক্ষা</strong><span id="dash-cnt-commerce">০/০ · ০%</span></div><small>হিসাববিজ্ঞান, ব্যবসায়, ফিন্যান্স ও বিপণন</small><div class="dashboard-mini-bar"><i id="dash-bar-commerce"></i></div></a>
+      </div>
+      <div class="dashboard-next">
+        <p id="dashboard-next-text">তোমার বিভাগের যেকোনো বিষয় থেকে আজকের পড়া শুরু করো।</p>
+        <a class="btn btn-p" id="dashboard-next-link" href="ict.html">ICT প্রস্তুতি শুরু করো →</a>
+      </div>
+    </div>
+    <div class="study-tool-grid">
+      <a class="study-tool-card" href="ict.html#ict-mcq"><div class="study-tool-top"><span class="study-tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#network"></use></svg></span><span class="study-tool-badge">নতুন · ৪৮ প্রশ্ন</span></div><h3>ICT MCQ অনুশীলন</h3><p>সংখ্যা পদ্ধতি, লজিক গেট, HTML, C প্রোগ্রামিং ও SQL-এর অধ্যায়ভিত্তিক টেস্ট ও ব্যাখ্যা।</p><span class="study-tool-go">টেস্ট দাও <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></span></a>
+      <a class="study-tool-card" href="bangla.html#bangla-mcq"><div class="study-tool-top"><span class="study-tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#book"></use></svg></span><span class="study-tool-badge">১৩০ প্রশ্ন</span></div><h3>বাংলা ১ম পত্র MCQ</h3><p>গদ্য, কবিতা, উপন্যাস ও নাটকের অধ্যায় বেছে সময় ধরে বা সময় ছাড়া অনুশীলন করো।</p><span class="study-tool-go">অনুশীলন শুরু করো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></span></a>
+      <a class="study-tool-card" href="routine.html#focus-timer"><div class="study-tool-top"><span class="study-tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg></span><span class="study-tool-badge">নতুন · পোমোডোরো</span></div><h3>ফোকাস স্টাডি টাইমার</h3><p>২৫, ৩৫ বা ৪৫ মিনিটের মনোযোগী সেশন ও বিরতি ধরে প্রতিদিন নিয়মিত পড়া শেষ করো।</p><span class="study-tool-go">টাইমার খোলো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></span></a>
+      <a class="study-tool-card" href="tracker.html"><div class="study-tool-top"><span class="study-tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#checklist"></use></svg></span><span class="study-tool-badge">ফিল্টার ও ব্যাকআপ</span></div><h3>স্মার্ট অধ্যায় ট্র্যাকার</h3><p>নিজের বিভাগের বাকি অধ্যায় আলাদা করে দেখো এবং অগ্রগতির ব্যাকআপ ফাইল সংরক্ষণ রাখো।</p><span class="study-tool-go">অগ্রগতি দেখো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></span></a>
+    </div>
+  </div>
+</section>
+<!-- STUDY DASHBOARD:END -->
 <section id="departments" aria-labelledby="departments-title">
   <div class="wrap">
     <div class="section-heading"><div><div class="eyebrow">একাডেমিক বিভাগ</div><h2 class="title" id="departments-title">আপনার বিভাগ, <span class="grad">আপনার প্রস্তুতি</span></h2><p class="lead">বিভাগ থেকে বিষয় বেছে নিন। অধ্যায়ের তালিকা ও পড়ার উপকরণ পাবেন একই জায়গায়।</p></div><a class="section-link" href="#structure">সব বিষয় একসঙ্গে <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a></div>
@@ -168,9 +218,9 @@
       <article class="college-portal college-portal--student">
         <div class="college-portal-top"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#graduation"></use></svg><span class="portal-status">বিকল্প পোর্টাল</span></div>
         <h3>eShiksa শিক্ষার্থী পোর্টাল</h3><p class="portal-domain" lang="en">chugc.eshiksaems.com</p>
-        <p>কলেজের দেওয়া ইউজারনেম ও পাসওয়ার্ড কেবল ওই পোর্টালেই ব্যবহার করো। এই স্টাডি সাইটে পাসওয়ার্ড নেওয়া বা সংরক্ষণ করা হয় না।</p>
+        <p>কলেজের দেওয়া ইউজারনেম ও পাসওয়ার্ড কেবল ওই পোর্টালেই ব্যবহার করো। প্রথমবার লগইনের সময় ব্রাউজারে পাসওয়ার্ড সংরক্ষণ (Save) করে নিলে পরের বার স্বয়ংক্রিয়ভাবে বসে যাবে। এই স্টাডি সাইটে পাসওয়ার্ড নেওয়া বা সংরক্ষণ করা হয় না।</p>
         <a class="btn btn-p" href="https://chugc.eshiksaems.com/" target="_blank" rel="noopener noreferrer">পোর্টাল খুলে লগইন করো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg></a>
-        <small>আলাদা ট্যাবে খুলবে · ইন্টারনেট লাগবে</small>
+        <small>আলাদা ট্যাবে খুলবে · ইন্টারনেট লাগবে · লগইন তথ্য কলেজ নোটিশ বা শিক্ষার্থী গ্রুপ থেকে জানা যাবে</small>
       </article>
     </div>
     <p class="portal-availability-note">মূল সাইটের “এখন বন্ধ” তথ্যটি ব্যবহারকারীর জানানো অবস্থা; এটি স্বয়ংক্রিয় বা সার্বক্ষণিক uptime পরীক্ষা নয়। পোর্টালের অ্যাকাউন্ট ও তথ্য ওই সেবার নিয়ন্ত্রণাধীন।</p>
@@ -308,5 +358,7 @@
 <script src="assets/interface.js?v=2"></script>
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
+<script src="assets/study-index.js?v=1"></script>
+<script src="assets/upgrade.js?v=1"></script>
 </body>
 </html>

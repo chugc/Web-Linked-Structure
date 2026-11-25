@@ -107,9 +107,17 @@ function renderGalaxyControl() {
 </div>
 <!-- GALAXY CONTROL:END -->`;
 }
+function renderQuickFinder() {
+  return `<!-- QUICK FINDER:START -->
+<div class="quick-finder-bar" id="quick-finder-bar" role="group" aria-label="দ্রুত অনুসন্ধান" data-no-text-motion hidden>
+  <button class="quick-finder-trigger" type="button" id="quick-finder-open" aria-haspopup="dialog" aria-controls="quick-finder-dialog" aria-expanded="false" hidden>${icon('search')}<span class="quick-finder-label">পেজ, বিষয় বা অধ্যায় দ্রুত খুঁজুন…</span><kbd class="quick-finder-shortcut" aria-hidden="true">Ctrl K</kbd></button>
+</div>
+<!-- QUICK FINDER:END -->`;
+}
 function withShell(id, html) {
   let next = html.replace(/<nav>[\s\S]*?<\/nav>/, renderHeader(id)).replace(/<footer>[\s\S]*?<\/footer>/, renderFooter());
   next = next.replace(/\n?<!-- GALAXY CONTROL:START -->[\s\S]*?<!-- GALAXY CONTROL:END -->\n?/g, '\n');
+  next = next.replace(/\n?<!-- QUICK FINDER:START -->[\s\S]*?<!-- QUICK FINDER:END -->\n?/g, '\n');
   next = next.replace(/<body(?:\s+data-page="[^"]+")?>/, `<body data-page="${id}">`);
   next = next.replace(/\n?<a class="skip-link"[^>]*>[^<]*<\/a>/g, '');
   next = next.replace(/\n?<!-- GALAXY SKY:START -->[\s\S]*?<!-- GALAXY SKY:END -->/g, '');
@@ -136,10 +144,16 @@ function withShell(id, html) {
   next = next.replace(/(<link rel="stylesheet" href="assets\/galaxy\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/numerals.css?v=1">');
   next = next.replace(/\n?<link rel="stylesheet" href="assets\/editorial\.css[^"<>]*">/g, '');
   next = next.replace(/(<link rel="stylesheet" href="assets\/numerals\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/editorial.css?v=1">');
+  next = next.replace(/\n?<link rel="stylesheet" href="assets\/upgrade\.css[^"<>]*">/g, '');
+  next = next.replace(/(<link rel="stylesheet" href="assets\/editorial\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/upgrade.css?v=1">');
   next = next.replace(/\n?<script src="assets\/galaxy\.js[^"<>]*"><\/script>/g, '');
   next = next.replace(/(<script src="assets\/interface\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/galaxy.js?v=3"></script>');
   next = next.replace(/\n?<script src="assets\/text-motion\.js[^"<>]*"><\/script>/g, '');
   next = next.replace(/(<script src="assets\/galaxy\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/text-motion.js?v=2"></script>');
+  next = next.replace(/\n?<script src="assets\/study-index\.js[^"<>]*"><\/script>/g, '');
+  next = next.replace(/(<script src="assets\/text-motion\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/study-index.js?v=1"></script>');
+  next = next.replace(/\n?<script src="assets\/upgrade\.js[^"<>]*"><\/script>/g, '');
+  next = next.replace(/(<script src="assets\/study-index\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/upgrade.js?v=1"></script>');
   // Keyboard users must be able to pan wide source images and information tables.
   next = next.replace(/<div class="(table-wrap|booklet-scroll(?: wide)?)"([^>]*)>/g, (all, className, attrs) => attrs.includes('tabindex=') ? all : `<div class="${className}"${attrs} tabindex="0" role="region" aria-label="${className === 'table-wrap' ? 'তথ্য টেবিল' : 'মূল ছবিটি'}; ডানে-বাঁয়ে সরান">`);
   next = next.replace(/<div class="ic">([^<]+)<\/div>/g, (all, value) => EMOJI[value] ? `<div class="ic">${icon(value)}</div>` : all);
@@ -149,11 +163,11 @@ function withShell(id, html) {
     next = next.replace(new RegExp(`(<div class="tip[^"]*"[^>]*>)${emoji}\\s*`, 'g'), `$1${icon(name,'inline-icon')} `);
   }
   // Keep motion settings in normal page flow, centred beneath the introduction, never in the menu.
-  if (/<header\b/.test(next)) next = next.replace(/(<header\b[^>]*>[\s\S]*?<\/header>)\s*/, `$1\n${renderGalaxyControl()}\n`);
-  else next = next.replace(/(<div class="crumbs">[\s\S]*?<\/div>)\s*/, `$1\n${renderGalaxyControl()}\n`);
+  if (/<header\b/.test(next)) next = next.replace(/(<header\b[^>]*>[\s\S]*?<\/header>)\s*/, `$1\n${renderGalaxyControl()}\n${renderQuickFinder()}\n`);
+  else next = next.replace(/(<div class="crumbs">[\s\S]*?<\/div>)\s*/, `$1\n${renderGalaxyControl()}\n${renderQuickFinder()}\n`);
   return next;
 }
-module.exports = {ICONS, EMOJI, icon, iconSprite, brand, renderHeader, renderFooter, renderGalaxyBackdrop, renderGalaxyControl, withShell};
+module.exports = {ICONS, EMOJI, icon, iconSprite, brand, renderHeader, renderFooter, renderGalaxyBackdrop, renderGalaxyControl, renderQuickFinder, withShell};
 
 // The shared header/footer are applied by site-navigation.cjs; this CLI owns the icon asset.
 if (require.main === module) {
