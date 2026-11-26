@@ -1,19 +1,19 @@
 # CHUGC Study Portal: Android, Windows ও Linux
 
-প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে অপরিবর্তিত [`study-portal-v1.0.0-beta.2`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এ; Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.cc.cd/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
+প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে [`study-portal-v1.0.0-beta.3`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.3)-এ (আগের `study-portal-v1.0.0-beta.2` অপরিবর্তিত); Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://web.chugc.workers.dev/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
 
 ## প্যাকেজ ও পরিচয়
 
 | Platform | Package | Application identity |
 | --- | --- | --- |
 | Android 6.0+ (প্রধান, signed) | `CHUGC-Study-Portal-1.0.0-beta.2-android-release.apk` | `bd.edu.chugc.studyportal` |
-| পুরোনো Android archive (debug) | `CHUGC-Study-Portal-1.0.0-beta.2-android-debug.apk` | একই ID, **ভিন্ন signing key** |
-| Windows 10/11 x64 | `CHUGC-Study-Portal-1.0.0-beta.2-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
-| Linux x86_64 | `CHUGC-Study-Portal-1.0.0-beta.2-linux-x86_64.AppImage` | executable `chugc-study-portal` |
+| পুরোনো Android archive (debug) | `CHUGC-Study-Portal-1.0.0-beta.3-android-debug.apk` | একই ID, **ভিন্ন signing key** |
+| Windows 10/11 x64 | `CHUGC-Study-Portal-1.0.0-beta.3-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
+| Linux x86_64 | `CHUGC-Study-Portal-1.0.0-beta.3-linux-x86_64.AppImage` | executable `chugc-study-portal` |
 
 Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hsc2027`-তেই আছে; installable application ID আলাদা। আগে ডাউনলোড করা Temp/HSC 2027 app overwrite হয় না। নতুন app, পুরোনো app, browser ও device-এর tracker আলাদা; automatic migration/sync নেই। পুরোনো তথ্য রাখতে পুরোনো app/data মুছবেন না। Tracker-এর বিদ্যমান `hsc2027:*` keys ও site-এর quiz/রুটিন অপরিবর্তিত।
 
-পূর্ণ Windows installer ও Linux AppImage-এ Chromium/Electron bundle করা হয়; আলাদা .NET বা WebView2 Runtime লাগে না। নতুন beta.2-তে এই রিপোর নিজস্ব feedback form আছে; পুরোনো beta.1 release ও তার bytes অপরিবর্তিত। পাশাপাশি `desktop-lite/`-এর **আলাদা ছোট system-library সংস্করণ** [`study-portal-lite-v1.0.0-beta.2`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2) Windows x64 ZIP / Linux .deb দেয়; তার prerequisites, testing ও publication আলাদা: [Lite নির্দেশনা](lite-applications.md)। ARM desktop native build দাবি করা হচ্ছে না।
+পূর্ণ Windows installer ও Linux AppImage-এ Chromium/Electron bundle করা হয়; আলাদা .NET বা WebView2 Runtime লাগে না। নতুন beta.3-তে এই রিপোর নিজস্ব feedback form ও SHA-256 site sync আছে; পুরোনো beta.1/beta.2 release ও তার bytes অপরিবর্তিত। পাশাপাশি `desktop-lite/`-এর **আলাদা ছোট system-library সংস্করণ** [`study-portal-lite-v1.0.0-beta.3`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.3) Windows x64 ZIP / Linux .deb দেয়; তার prerequisites, testing ও publication আলাদা: [Lite নির্দেশনা](lite-applications.md)। ARM desktop native build দাবি করা হচ্ছে না।
 
 ## Beta signing ও নিরাপত্তা
 
@@ -53,6 +53,6 @@ Release binary, unpacked app, node_modules বা keystore Git-এ রাখা 
 
 ## Offline scope
 
-বাংলা font, পড়ার পেজ, local tracker, তিনটি study routine ও MCQ offline snapshot-এর অংশ। Desktop-এ নতুন snapshot পেতে নতুন app build প্রয়োজন। Android শুধু `https://chugc.cc.cd/` থেকে সম্পূর্ণ SHA-256-যাচাইকৃত update প্রস্তুত করে এবং user consent-এর পর সক্রিয় করে; interrupted update পুরোনো সম্পূর্ণ copy রাখে। কোনো binary auto-install/update নেই।
+বাংলা font, পড়ার পেজ, local tracker, তিনটি study routine ও MCQ offline snapshot-এর অংশ। Android, Windows ও Linux—সব অ্যাপেই `https://web.chugc.workers.dev/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের সম্পূর্ণ SHA-256-যাচাইকৃত update প্রস্তুত ও সক্রিয় করা যায়; interrupted update পুরোনো সম্পূর্ণ copy রাখে। কোনো binary auto-install/update নেই।
 
 একই Android installation-এর storage compatibility-এর জন্য internal intercepted origin `https://hsc2027.de5.net` রাখা হয়েছে; এই host-এ page fetch করে app চলে না। Online update base নতুন domain-ই। External links, feedback, YouTube, WhatsApp ও college portal-এর জন্য internet প্রয়োজন। Portal credentials কেবল portal-এই ব্যবহার করতে হবে।

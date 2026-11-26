@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chugc.cc.cd/sitemap.xml
+Sitemap: https://web.chugc.workers.dev/sitemap.xml

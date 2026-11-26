@@ -149,7 +149,7 @@ const {config, downloadUrl, signedAndroid, androidDownloadUrl, androidReleaseUrl
       const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:360,height:720}});
       await page.goto('http://127.0.0.1:8765/feedback.html');
       assert.equal(await page.locator('.feedback-form button').isDisabled(), true);
-      assert.equal(await page.locator('noscript a[href="https://github.com/numb-netizen/Web-Linked-Structure/issues/new"]').count(), 1);
+      assert.equal(await page.locator('noscript a[href="https://github.com/chugc/Web-Linked-Structure/issues/new"]').count(), 1);
       await page.close();
     }
     // Search crawlers and users without scripting must see the content, not opacity-zero sections.

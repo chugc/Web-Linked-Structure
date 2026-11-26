@@ -49,5 +49,10 @@
 .class-tag>.icon{width:16px;height:16px}
 .class-tag:hover{background:var(--bg2)}
 @media(max-width:600px){.chap-row{flex-direction:column;align-items:stretch;gap:0;padding-bottom:11px}.chap-row>.class-tag{align-self:flex-start;margin-left:35px}}
+.chap-tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:100%}
+.chap-row .class-tag[data-mcq-chapter],.chap-tags .class-tag{white-space:normal;max-width:100%;text-align:left}
+.tag-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;text-decoration:none;white-space:normal;max-width:100%}
+.tag-link:hover{text-decoration:underline}
+@media(max-width:600px){.chap-row>.chap-tags{align-self:flex-start;margin-left:35px;max-width:calc(100% - 35px)}.chap-row>.class-tag[data-mcq-chapter]{max-width:calc(100% - 35px)}}
 @media(prefers-reduced-motion:reduce){.hero-title>span{transform:none!important;opacity:1!important}}
 @media print{.skip-link{display:none!important}main h1,main h2,main h3,main h4,main p,main li,main .btn,main .hero-title>span,main .stat b,main .stat span,main .dabi-teaser-copy>strong,main .dabi-teaser-copy>small,main .go{transform:none!important;opacity:1!important;animation:none!important;transition:none!important}.college-portal{box-shadow:none;break-inside:avoid}}

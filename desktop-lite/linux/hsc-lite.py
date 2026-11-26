@@ -9,6 +9,7 @@ import tempfile
 import threading
 from policy import ORIGIN, classify
 from server import AssetServer
+from updater import SiteUpdater
 
 try:
     import gi
@@ -19,7 +20,7 @@ except (ImportError, ValueError) as ex:
     sys.exit('Install the system dependencies with apt: python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1.\n' + str(ex))
 
 PRODUCT = 'CHUGC Study Portal Lite'
-VERSION = '1.0.0-beta.2'
+VERSION = '1.0.0-beta.3'
 ROOT = pathlib.Path(__file__).resolve().parent / 'site'
 
 
@@ -206,11 +207,22 @@ def main():
     temporary = tempfile.TemporaryDirectory(prefix='chugc-lite-test-') if args.smoke and not args.smoke_profile else None
     profile = args.smoke_profile or (temporary.name if temporary else os.path.join(GLib.get_user_data_dir(), 'chugc-study-portal-lite'))
     pathlib.Path(profile).mkdir(parents=True, exist_ok=True)
+    updater = None if args.smoke else SiteUpdater(ROOT, profile)
+    initial_root = ROOT if updater is None else updater.active_root
     try:
-        server = AssetServer(ROOT)
+        server = AssetServer(initial_root)
     except OSError as ex:
         sys.exit('Cannot start the local server on 127.0.0.1:19829 (another Lite instance may be open): ' + str(ex))
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    if updater is not None:
+        def sync_in_background():
+            try:
+                updated, new_root = updater.sync()
+                if updated:
+                    GLib.idle_add(setattr, server, 'site_root', new_root)
+            except Exception:
+                pass
+        threading.Thread(target=sync_in_background, daemon=True).start()
     try:
         win = Window(args, profile)
         win.show_all()

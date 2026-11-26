@@ -97,7 +97,7 @@ function fixture() {
   fs.cpSync(path.join(root, 'site'), path.join(windows, 'site'), {recursive: true, filter: source => !source.endsWith('.mp4')});
   for (const file of ['smoke-checks.json', 'START-HERE.txt']) fs.copyFileSync(path.join(root, 'desktop-lite', file), path.join(windows, file));
   fs.copyFileSync(path.join(root, 'tests/fixtures/feedback-smoke.js'), path.join(windows, 'feedback-smoke.js'));
-  fs.copyFileSync(path.join(root, 'LICENSE'), path.join(windows, 'LICENSE-GPL-3.0.txt'));
+  fs.copyFileSync(path.join(root, 'LICENSE'), path.join(windows, 'COPYRIGHT.txt'));
   for (const file of ['Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll', 'WebView2Loader.dll']) fs.writeFileSync(path.join(windows, file), 'TEST FIXTURE');
   fs.writeFileSync(path.join(windows, 'WEBVIEW2-SDK-LICENSE.txt'), 'TEST FIXTURE ONLY '.repeat(30));
   const pe = Buffer.alloc(1024); pe.write('MZ'); pe.writeUInt32LE(128, 0x3c); pe.write('PE\0\0', 128); pe.writeUInt16LE(0x8664, 132);

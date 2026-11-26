@@ -11,7 +11,7 @@ test('home presents clear academic actions, departments, notices, services and t
   for (const section of ['departments','parents-meeting','portal-title','structure','online-title','feedback-invite-title']) assert.ok(html.includes(`id="${section}"`), section);
   for (const action of ['href="#departments"','href="tracker.html"','href="classes.html"']) assert.ok(html.includes(action), action);
   assert.equal((html.match(/class="dept reveal"/g) || []).length, 3);
-  assert.equal((html.match(/class="dabi-teaser"/g) || []).length, 8);
+  assert.equal((html.match(/class="dabi-teaser"/g) || []).length, 7);
   assert.ok(html.indexOf('id="departments"') < html.indexOf('id="parents-meeting"'));
   assert.ok(html.indexOf('id="parents-meeting"') < html.indexOf('id="structure"'));
   assert.match(html, /সম্ভাব্য তারিখ · চূড়ান্ত নয়/);

@@ -148,7 +148,7 @@ async function checkChapterVideo(page, javaScriptEnabled) {
       const input = page.getByRole('searchbox');
       const visibleIds = () => page.locator('.network-directory a[data-page]:visible').evaluateAll(links => links.map(link => link.dataset.page));
       assert.equal((await visibleIds()).length, directoryIds.length);
-      assert.ok((await page.locator('#directory-status').textContent()).startsWith(directoryIds.length.toLocaleString('bn-BD') + 'টি'));
+      assert.ok((await page.locator('#directory-status').textContent()).startsWith(String(directoryIds.length).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) + 'টি'));
       for (const query of ['পদার্থবিজ্ঞান','PHYSICS','  physics  ']) {
         await input.fill(query);
         assert.deepEqual(await visibleIds(), ['physics'], query);
@@ -227,7 +227,7 @@ async function checkChapterVideo(page, javaScriptEnabled) {
       assert.equal(await page.locator('.network-chip[data-page="android-app"]').isVisible(), false);
     }
     await page.goto(BASE + 'index.html#structure');
-    assert.ok((await page.locator('#directory-status').textContent()).startsWith((directoryIds.length - 1).toLocaleString('bn-BD') + 'টি'));
+    assert.ok((await page.locator('#directory-status').textContent()).startsWith(String(directoryIds.length - 1).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]) + 'টি'));
     await page.getByRole('searchbox').fill('android');
     assert.equal(await page.locator('#directory-empty').isVisible(), true);
     await context.close();

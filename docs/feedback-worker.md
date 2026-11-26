@@ -2,11 +2,11 @@
 
 ## Current CHUGC path
 
-The website and **Full + Lite 1.0.0-beta.2** bundled forms send to
+The website and **Full + Lite 1.0.0-beta.2 / 1.0.0-beta.3** bundled forms send to
 `https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit`.
 No GitHub login or browser credential is required. An accepted response means
 **queued, not yet published**. The form warns that its title/body will become a
-**public Issue in `numb-netizen/Web-Linked-Structure`**, forbids personal data and
+**public Issue in `chugc/Web-Linked-Structure`**, forbids personal data and
 keeps security reports on the same owner's already-enabled **Temp private
 vulnerability-report route** (GitHub login required). This repo's own private
 reporting is currently disabled; the integration's enable request returned HTTP
@@ -16,13 +16,13 @@ reporting under Settings → Security and then update the private links separate
 
 This is an additive service in the existing Dabi project, not a new project:
 
-| | CHUGC website / beta.2 apps | Legacy Temp / old bundled beta.1 forms |
+| | CHUGC website / beta.2+ apps | Legacy Temp / old bundled beta.1 forms |
 | --- | --- | --- |
 | Edge Function | `study-feedback` | `feedback` (unchanged) |
 | Private table / RPC | `study_feedback_queue` / `enqueue_study_feedback` | `feedback_queue` / `enqueue_feedback` (unchanged) |
-| Issue destination | `numb-netizen/Web-Linked-Structure` | `numb-netizen/Temp` (unchanged) |
-| OIDC audience | `https://chugc.cc.cd/study-feedback-processor` | `https://hsc2027.de5.net/feedback-processor` (unchanged) |
-| Authorized workflow | `numb-netizen/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main` | `numb-netizen/Temp/.github/workflows/feedback-issues.yml@refs/heads/main` (unchanged) |
+| Issue destination | `chugc/Web-Linked-Structure` | `numb-netizen/Temp` (unchanged) |
+| OIDC audience | `https://web.chugc.workers.dev/study-feedback-processor` | `https://hsc2027.de5.net/feedback-processor` (unchanged) |
+| Authorized workflow | `chugc/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main` | `numb-netizen/Temp/.github/workflows/feedback-issues.yml@refs/heads/main` (unchanged) |
 
 Both services require GitHub's **verified RS256 signature**, exact issuer,
 repository, main ref, workflow, `schedule`/`workflow_dispatch` event and valid
@@ -41,8 +41,8 @@ not edited by this change. Old records remain with their original owner.
 - A **separate serialized advisory lock** enforces five accepted CHUGC submissions
   per hour, globally across this site's browsers/apps. Temp keeps its own existing
   quota. This is limited abuse resistance, not a complete anti-spam system.
-- Exact CORS origins: `https://chugc.cc.cd`, stable Android offline origin
-  `https://hsc2027.de5.net`, `https://numb-netizen.github.io`, `hscapp://site`, and
+- Exact CORS origins: `https://web.chugc.workers.dev`, Windows Lite virtual-host origin `https://chugc.cc.cd`, stable Android offline origin
+  `https://hsc2027.de5.net`, `hscapp://site`, and
   current Linux Lite `http://127.0.0.1:19829`. No wildcard or arbitrary preview host.
   CORS is a browser policy, not authentication for the anonymous submit API.
 - Submissions remain in the queue after publication. The project owner must

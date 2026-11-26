@@ -8,7 +8,7 @@
   var isOurApp = !!(document.documentElement && document.documentElement.classList && document.documentElement.classList.contains('hsc-android-app'));
 
   function bn(n) {
-    return Number(n).toLocaleString('bn-BD');
+    return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
   }
   function padBn(n) {
     var s = bn(n);

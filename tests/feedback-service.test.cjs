@@ -25,7 +25,7 @@ test('public deployment probe checks real CORS/anonymous denial without any subm
 
 test('deployment probe fails visibly on a missing/incorrect CORS service and never accepts a public queue', async () => {
   await assert.rejects(checkService(async () => new Response('', {status:503})), /preflight/);
-  await assert.rejects(checkService(async () => new Response(null, {status:204})), /chugc\.cc\.cd/);
+  await assert.rejects(checkService(async () => new Response(null, {status:204})), /web\.chugc\.workers\.dev/);
   const preflight = async (_url, options) => options.method === 'GET' ? Response.json([], {status:200}) : new Response(null, {status:204,
     headers:origins.includes(options.headers.Origin) ? {'access-control-allow-origin':options.headers.Origin,
       'access-control-allow-methods':'POST', 'access-control-allow-headers':'content-type'} : {}});

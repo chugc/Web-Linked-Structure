@@ -6,7 +6,7 @@ const core = require('../site/assets/mcq-core.js');
 const ROOT = path.resolve(__dirname, '..');
 const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/ict-mcq.json'), 'utf8'));
 const escape = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
-const bn = n => Number(n).toLocaleString('bn-BD');
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const categoryLabel = category => category === 'problem' ? 'কোড, সংখ্যা ও প্রয়োগ' : 'ধারণাগত প্রশ্ন';
 
 function validateIctBank(data) {

@@ -79,7 +79,7 @@ function renderFooter() {
         <p>ইউজারনেম: <span dir="ltr">@Mahadin321</span></p>
       </div>
     </div>
-    <div class="copy"><span>© <span id="year"></span> HSC 2027 · চুনারুঘাট সরকারি কলেজ</span><span>নিজের গতিতে শিখুন, একসঙ্গে এগিয়ে চলুন।</span></div>
+    <div class="copy"><span>© <span id="year">২০২৬</span> HSC 2027 · চুনারুঘাট সরকারি কলেজ</span><span>নিজের গতিতে শিখুন, একসঙ্গে এগিয়ে চলুন।</span></div>
     <div class="temporary-credit footer-credits" id="temporary-credit" role="group" aria-label="Site credits" lang="en">
       <p class="credit-person"><span class="credit-role">Requested by</span><strong class="credit-name">Mahadin</strong><span class="credit-detail">Concept &amp; information</span></p>
       <p class="credit-person credit-person--owner"><span class="credit-role">Built &amp; managed by</span><strong class="credit-name">Morshed</strong><span class="credit-detail">Site owner</span></p>

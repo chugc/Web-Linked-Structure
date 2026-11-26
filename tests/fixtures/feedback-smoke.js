@@ -20,7 +20,7 @@
     function retained() { check(form.elements.body.value.indexOf('শুধু বিচ্ছিন্ন') === 0, 'failed submit erased text'); }
     try {
       check(form && status && button && !button.disabled, 'bundled feedback form is not ready');
-      check(document.querySelector('.feedback-next a').href === 'https://github.com/numb-netizen/Web-Linked-Structure/issues', 'wrong public issue destination');
+      check(document.querySelector('.feedback-next a').href === 'https://github.com/chugc/Web-Linked-Structure/issues', 'wrong public issue destination');
       check(document.querySelector('.feedback-security a').href === 'https://github.com/numb-netizen/Temp/security/advisories/new', 'wrong private security destination');
       // All harnesses deny this one real outbound request BEFORE it can leave.
       fill(); send(); await settled(); retained();

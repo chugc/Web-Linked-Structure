@@ -8,7 +8,7 @@ const core = require('../site/assets/mcq-core.js');
 const BASE = 'http://127.0.0.1:8765/';
 const DIR = path.resolve(__dirname,'../.cache/bangla-mcq-preview');
 fs.mkdirSync(DIR,{recursive:true});
-const bn = n => n.toLocaleString('bn-BD');
+const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 async function audit(page, label) {
   await page.evaluate(()=>document.fonts.ready);
   await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});

@@ -43,8 +43,8 @@ test('security policy routes sensitive reports privately and ordinary reports pu
 
 test('ordinary feedback is this repo only, while the enabled private-security fallback stays explicit', () => {
   const html = read('feedback.html'), js = read('assets/feedback.js');
-  for (const suffix of ['issues', 'issues/new']) assert.ok(html.includes('https://github.com/numb-netizen/Web-Linked-Structure/' + suffix));
-  assert.doesNotMatch(html, /numb-netizen\/Temp\/issues/);
+  for (const suffix of ['issues', 'issues/new']) assert.ok(html.includes('https://github.com/chugc/Web-Linked-Structure/' + suffix));
+  assert.doesNotMatch(html, /numb-netizen\/(?:Temp|Web-Linked-Structure)\/issues/);
   assert.ok(html.includes('https://github.com/numb-netizen/Temp/security/advisories/new'));
   assert.ok(html.includes('সক্রিয় Temp'));
   assert.ok(js.includes('/functions/v1/study-feedback/submit'));

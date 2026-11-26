@@ -1,8 +1,8 @@
 // CHUGC-only feedback. The legacy `feedback` function/queue remain untouched.
 // Public submit; private queue/mark require this repository's signed main workflow.
-const ALLOWED_ORIGINS = new Set(['https://chugc.cc.cd', 'https://hsc2027.de5.net', 'https://numb-netizen.github.io', 'hscapp://site', 'http://127.0.0.1:19829']);
-const AUDIENCE = 'https://chugc.cc.cd/study-feedback-processor';
-const REPOSITORY = 'numb-netizen/Web-Linked-Structure';
+const ALLOWED_ORIGINS = new Set(['https://web.chugc.workers.dev', 'https://chugc.cc.cd', 'https://hsc2027.de5.net', 'hscapp://site', 'http://127.0.0.1:19829']);
+const AUDIENCE = 'https://web.chugc.workers.dev/study-feedback-processor';
+const REPOSITORY = 'chugc/Web-Linked-Structure';
 const WORKFLOW = REPOSITORY + '/.github/workflows/feedback-issues.yml@refs/heads/main';
 const encoder = new TextEncoder(), decoder = new TextDecoder();
 function cors(req) {

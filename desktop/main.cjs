@@ -5,6 +5,7 @@ const os = require('node:os');
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
 const {isInternal, isExternal, resolveSitePath} = require('./policy.cjs');
+const {UPDATE_ORIGIN, createSiteUpdater} = require('./updater.cjs');
 
 const HOME = 'hscapp://site/index.html';
 if (process.platform === 'win32') app.setAppUserModelId('bd.edu.chugc.studyportal.desktop');
@@ -16,8 +17,18 @@ if (smoke) {
   app.setPath('userData', smokeDir);
 }
 const siteRoot = app.isPackaged ? path.join(process.resourcesPath, 'site') : path.join(__dirname, '..', 'site');
+let updater = null;
+function currentSiteRoot() {
+  return !smoke && updater ? updater.getActiveRoot() : siteRoot;
+}
 function openExternal(url) {
   if (isExternal(url)) shell.openExternal(url).catch(() => {});
+}
+function triggerBackgroundSync(win, reloadOnUpdate = false) {
+  if (smoke || !updater) return;
+  updater.sync().then(result => {
+    if (result && result.updated && reloadOnUpdate && win && !win.isDestroyed()) win.webContents.reload();
+  }).catch(() => {});
 }
 function createWindow() {
   const win = new BrowserWindow({
@@ -39,7 +50,8 @@ function createWindow() {
       {label:'হোম', click:()=>win.loadURL(HOME)},
       {label:'পেছনে', accelerator:'Alt+Left', click:()=>{if(win.webContents.navigationHistory.canGoBack()) win.webContents.navigationHistory.goBack();}},
       {label:'সামনে', accelerator:'Alt+Right', click:()=>{if(win.webContents.navigationHistory.canGoForward()) win.webContents.navigationHistory.goForward();}},
-      {label:'অনলাইন সাইট খুলুন', click:()=>openExternal('https://chugc.cc.cd/')},
+      {label:'নতুন তথ্য যাচাই ও আপডেট', click:()=>triggerBackgroundSync(win, true)},
+      {label:'অনলাইন সাইট খুলুন', click:()=>openExternal(UPDATE_ORIGIN)},
       {type:'separator'}, {role:'quit', label:'বন্ধ করুন'}
     ]},
     {label:'দেখুন', submenu:[{role:'reload', label:'রিলোড'}, {role:'resetZoom'}, {role:'zoomIn'}, {role:'zoomOut'}, {role:'togglefullscreen'}]}
@@ -98,8 +110,9 @@ async function runSmoke(win) {
   console.log('Desktop offline navigation, tracker, three study plans, MCQ and offline/mocked feedback smoke tests passed (zero production submissions)');
 }
 app.whenReady().then(async () => {
+  if (!smoke) updater = createSiteUpdater({bundledRoot: siteRoot, userDataDir: app.getPath('userData'), fetcher: net.fetch.bind(net)});
   protocol.handle('hscapp', request => {
-    const file = resolveSitePath(siteRoot, request.url);
+    const file = resolveSitePath(currentSiteRoot(), request.url);
     if (!file) return new Response('Not found', {status:404});
     return net.fetch(pathToFileURL(file).toString());
   });
@@ -109,6 +122,9 @@ app.whenReady().then(async () => {
   if (smoke) {
     try { await runSmoke(win); app.exit(0); }
     catch (error) { reportFailure(error); app.exit(1); }
-  } else await win.loadURL(HOME);
+  } else {
+    await win.loadURL(HOME);
+    setTimeout(() => triggerBackgroundSync(win, false), 3000);
+  }
 }).catch(error => { reportFailure(error); app.exit(1); });
 app.on('window-all-closed', () => app.quit());
