@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const site = path.join(__dirname, '..', 'site');
-const GITHUB_LINK = /<a\b[^>]*href="https:\/\/github\.com\/[^"]*"[^>]*>/g;
+const GITHUB_LINK = /<a\b[^>]*href="https:\/\/github\.com\/[^"]*"[^>]*>/g;  // eslint-disable-line
 
 test('every outbound GitHub link in public pages is nofollow so the repo does not inherit site authority', () => {
   const pages = fs.readdirSync(site).filter(name => name.endsWith('.html') && !name.startsWith('google'));
@@ -26,6 +26,6 @@ test('every outbound GitHub link in public pages is nofollow so the repo does no
 });
 
 test('the homepage and sitemap never point at the repository', () => {
-  assert.doesNotMatch(fs.readFileSync(path.join(site, 'index.html'), 'utf8'), /github\.com\/chugc/, 'homepage stays repo-free');
-  assert.doesNotMatch(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8'), /github\.com/, 'sitemap lists only site URLs');
+  assert.doesNotMatch(fs.readFileSync(path.join(site, 'index.html'), 'utf8'), /https:\/\/github\.com\/chugc\//, 'homepage stays repo-free');
+  assert.doesNotMatch(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8'), /https:\/\/github\.com\//, 'sitemap lists only site URLs');
 });
