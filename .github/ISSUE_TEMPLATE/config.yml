@@ -1,0 +1,12 @@
+---
+blank_issues_enabled: true
+contact_links:
+  - name: গোপন নিরাপত্তা রিপোর্ট / Private security report
+    url: https://github.com/numb-netizen/Temp/security/advisories/new
+    about: নিরাপত্তার দুর্বলতা পাবলিক Issue-তে নয়, এই private পথে জানাও (GitHub login লাগে)।
+  - name: সাইটের মতামত ফর্ম / Feedback form
+    url: https://web.chugc.workers.dev/feedback.html
+    about: অ্যাপ বা সাইট নিয়ে মতামত ও সমস্যা ফর্ম দিয়ে পাঠাও (Issue হিসেবে প্রকাশিত হয়, ইন্টারনেট লাগে)।
+  - name: অ্যাপ ডাউনলোড ও নির্দেশনা / App downloads
+    url: https://web.chugc.workers.dev/android-app.html
+    about: Android, Windows ও Linux অ্যাপের সর্বশেষ beta, checksum ও verification লিংক।

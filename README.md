@@ -127,16 +127,26 @@ Browser পরীক্ষাগুলো: CI-তে Android presentation, web-l
 - 🕐 বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষার আলাদা দৈনিক/সাপ্তাহিক স্টাডি রুটিন
 - 💬 শিক্ষার্থী গ্রুপ — নিজের দেওয়া উত্তরের ভিত্তিতে গ্রুপের তথ্য দেখা যায়; পরিচয় যাচাই করা হয় না।
 
-## GitHub Pages ও কাস্টম ডোমেইন সেটআপ
+## সাইট প্রকাশ (Cloudflare Workers) ও GitHub Pages
 
-এই রিপোর **একমাত্র Pages publisher** `.github/workflows/pages.yml` শুধু `site/`-এর কনটেন্ট সাইটের root হিসেবে প্রকাশ করে। আগে পুরো রিপো প্রকাশ করা `static.yml` ও repo-root Jekyll workflow একই deployment overwrite করায় `/site/` লাগত; ওই দুই workflow বাদ দেওয়া হয়েছে।
+প্রকাশ্য সাইট এখন **Cloudflare Workers**-এ চলে: **https://web.chugc.workers.dev/** — root-এ `site/` ফোল্ডারের কনটেন্ট, শেষে `/site/` নয়। `wrangler.toml`-এ `[assets] directory = "./site"` ঠিক করে দিয়েছে; `CNAME`, `docs/CNAME`, `site/CNAME` আর নেই।
 
-1. রিপো → **Settings → Pages → Build and deployment** → Source **GitHub Actions** রাখুন।
-2. **Actions → Deploy HSC site to GitHub Pages → Run workflow** থেকে `main`-এ চালান। `main`-এ পরবর্তী push-এও একই workflow চলবে; নতুন কোড আগে main-এ পৌঁছাতে হবে।
-3. **Custom domain:** `chugc.cc.cd`; DNS-এ host-টি `numb-netizen.github.io`-এর দিকে নির্দেশ করবে—URL বা `/Web-Linked-Structure/site/` নয়। DNS provider-এর zone অনুযায়ী record/host নির্ধারণ করুন।
-4. DNS ও certificate check পাস হলে **Enforce HTTPS** চালু রাখুন। সঠিক ঠিকানা **https://web.chugc.workers.dev/**, শেষে `/site/` নয়। `site/CNAME` একা DNS বা Pages settings বদলায় না।
+### Cloudflare Workers Builds (স্বয়ংক্রিয় deploy)
 
-কাস্টম ডোমেইন ছাড়া project URL `https://numb-netizen.github.io/Web-Linked-Structure/`। পুরোনো `/site/` entry-তে শুধু মূল সাইটে যাওয়ার noindex redirect আছে; সম্পূর্ণ সাইটের আরেক কপি নয়। Public origin, native storage compatibility ও deployment regression-এর বিস্তারিত: [docs/site-updates.md](docs/site-updates.md)।
+`main`-এ push হলে যাতে সাইট নিজে থেকে হালনাগাদ হয়, Cloudflare Dashboard-এ একবার Git integration চালু রাখুন:
+
+1. Cloudflare Dashboard → **Workers & Pages** → worker `web` → **Settings → Build → Connect to Git**।
+2. Repository **`chugc/Web-Linked-Structure`**, production branch **`main`** নির্বাচন করুন।
+3. Build command ফাঁকা রাখুন, **Deploy command** `npx wrangler deploy` রাখুন (রিপোতে `wrangler.toml`-ই কনফিগারেশন)।
+4. সংযোগ করার পর প্রতিটি `main` push-এ নতুন build চলবে। আগে থেকেই deploy করা ফাইল চাইলে Actions → **Deploy HSC site to GitHub Pages** → `Run workflow`-এর বদলে Cloudflare Dashboard থেকে deploy করুন।
+
+CI-তে কোনো `wrangler deploy` ধাপ নেই, তাই `.github/workflows/` দিয়েই Workers deploy হয় না — এটা ইচ্ছাকৃত: host credential GitHub Actions-এ রাখা হয়নি।
+
+### GitHub Pages (ঐচ্ছিক, এখন বন্ধ)
+
+`.github/workflows/pages.yml` শুধু `site/`-কে সাইটের root হিসেবে প্রকাশ করে। এই রিপোতে Pages **চালু নেই** (`has_pages=false`), তাই workflow-এর `pages_status` job সফল হয়ে `deploy` job পরিষ্কারভাবে skip করে; কোনো build ব্যর্থ হয় না। Pages আবার চালু করলে Settings → **Pages → Build and deployment → Source: GitHub Actions** রাখুন, তারপর ওই workflow `main`-এ চালান। পুরোনো `/site/`-এ শুধু মূল সাইটে যাওয়ার `noindex` redirect আছে, সম্পূর্ণ সাইটের আরেক কপি নয়।
+
+Public origin, পুরোনো ডোমেইন থেকে storage compatibility ও deployment-এর ইতিহাস: [docs/site-updates.md](docs/site-updates.md)।
 
 ## সার্চ ইঞ্জিন sitemap
 

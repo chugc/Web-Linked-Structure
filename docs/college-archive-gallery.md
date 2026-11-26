@@ -2,7 +2,7 @@
 
 ## Scope and source dates
 
-Target: the existing **`numb-netizen/Web-Linked-Structure` / https://chugc.cc.cd/** website. The user explicitly selected this target, not the separate `chugc/Web-Linked-Structure` repository, and requested **verified-only teacher social links**.
+Target: the existing **`chugc/Web-Linked-Structure` / https://web.chugc.workers.dev/** website. An earlier revision of this document named the previous `numb-netizen/Web-Linked-Structure` / `chugc.cc.cd` deployment; that origin is now only the **Windows Lite WebView2 virtual-host mapping** (bundled offline snapshot, not a live fetch), so this note always refers to the current public origin, and requested **verified-only teacher social links**.
 
 This is a small, attributed historical supplement inside existing pages, not an import of the WordPress website, staff database, form service or a claim that old notices are current.
 
