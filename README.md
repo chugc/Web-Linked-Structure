@@ -154,6 +154,16 @@ Public origin, পুরোনো ডোমেইন থেকে storage compat
 
 `node scripts/generate-sitemap.cjs` চালালে sitemap নতুন করে তৈরি হয়; Pages deployment-এও এটি স্বয়ংক্রিয়ভাবে চলে। `node scripts/generate-sitemap.cjs --check` দিয়ে জমা দেওয়া তালিকা যাচাই করা যায়। সাইটের জন্য ফাইল থাকা মানেই কোনো Search Console বা Bing অ্যাকাউন্টে মালিকানা যাচাই বা sitemap জমা হয়েছে এমন নয়।
 
+### IndexNow (Bing, Yandex, Seznam, Naver, Yep)
+
+আগে IndexNow ping করাটা `.github/workflows/pages.yml`-এর ভিতরে ছিল, কিন্তু Pages বন্ধ (`has_pages=false`) থাকায় ওই job কখনো চলে না — তাই কোনো ping যেত না। এখন আলাদা `.github/workflows/indexnow.yml` `main`-এ `site/**` বদলালেই চলে:
+
+- শুধু **বদলানো পেজের** URL পাঠায় (`--before <আগের sha> --after <নতুন sha>`), শুধু asset cache-busting (`?v=`) বদলালে কিছু পাঠায় না; `workflow_dispatch`-এ `indexnow_all=true` দিলে সitemap-এর সব URL যায়।
+- পাঠানোর আগে অপেক্ষা করে যতক্ষণ `https://web.chugc.workers.dev/sitemap.xml` ও `<key>.txt` নতুন Workers build থেকে live না হয় (সর্বোচ্চ ~৫ মিনিট), যাতে search engine পুরোনো তালিকা না পায়।
+- নতুন key ফাইল যোগ/বদল করলে `tests/indexnow.test.cjs` fail করবে; key public, ইচ্ছাকৃতভাবে। `node scripts/indexnow.cjs --all --dry-run` দিয়ে payload না পাঠিয়ে দেখা যায়।
+
+**এখনো বাকি (আপনার অ্যাকাউন্টে):** Search Console/Bing-এ property verify করে sitemap জমা দেওয়া — নিচের ধাপগুলো।
+
 ### Google ও Bing-এ নিবন্ধন
 
 1. [Google Search Console](https://search.google.com/search-console/) খুলে নিজের Google অ্যাকাউন্টে **Add property → URL prefix**-এ `https://web.chugc.workers.dev/` দিন। HTML-file পদ্ধতিতে আপনার অ্যাকাউন্টের জন্য দেওয়া ফাইল লাগবে। রিপোতে থাকা `googleb7da7b15e33059e0.html` কেবল যে অ্যাকাউন্টের জন্য ইস্যু হয়েছে সেটির যাচাইয়ে কাজে লাগবে; অন্য অ্যাকাউন্টের জন্য আলাদা ফাইল লাগতে পারে। নির্দেশনা: [Google ownership verification](https://support.google.com/webmasters/answer/9008080)।
