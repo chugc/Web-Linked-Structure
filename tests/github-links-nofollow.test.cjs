@@ -26,6 +26,6 @@ test('every outbound GitHub link in public pages is nofollow so the repo does no
 });
 
 test('the homepage and sitemap never point at the repository', () => {
-  assert.doesNotMatch(fs.readFileSync(path.join(site, 'index.html'), 'utf8'), /https:\/\/github\.com\/chugc\//, 'homepage stays repo-free');
-  assert.doesNotMatch(fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8'), /https:\/\/github\.com\//, 'sitemap lists only site URLs');
+  assert.ok(!fs.readFileSync(path.join(site, 'index.html'), 'utf8').includes('github.com/chugc/'), 'homepage stays repo-free');
+  assert.ok(!fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8').includes('github.com/'), 'sitemap lists only site URLs');
 });
