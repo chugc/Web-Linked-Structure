@@ -1,5 +1,12 @@
 name = "web"
 compatibility_date = "2025-01-01"
 
+# Cloudflare Workers Builds runs `npx wrangler preview` as the deploy command for
+# this Worker, and that command refuses to run unless a `previews` block exists.
+# The block may be empty: assets, compatibility settings, migrations and
+# placement all stay at the top level and are shared by the preview.
+# https://developers.cloudflare.com/workers/previews/configuration/#wrangler-configuration-file
+[previews]
+
 [assets]
 directory = "./site"

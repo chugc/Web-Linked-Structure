@@ -2,7 +2,7 @@
 
 ## Current CHUGC path
 
-The website and **Full + Lite 1.0.0-beta.2 / 1.0.0-beta.3** bundled forms send to
+The website and **Full + Lite 1.0.0-beta.2 / 1.0.0-beta.3 / 1.0.0-beta.4** bundled forms send to
 `https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit`.
 No GitHub login or browser credential is required. An accepted response means
 **queued, not yet published**. The form warns that its title/body will become a
