@@ -168,6 +168,15 @@ Public origin, পুরোনো ডোমেইন থেকে storage compat
 
 ### Google ও Bing-এ নিবন্ধন
 
+### GitHub repo সার্চ ফলাফল থেকে আলাদা রাখা
+
+সাইটকে Google/Bing-এ রাখা যায়, আর একইসাথে GitHub repo-র পাতা সার্চ ফলাফল থেকে দূরে রাখা যায়। এখন যা করা আছে:
+
+- সাইটের **প্রতিটি** `github.com/chugc/...` link (`site/android-app.html`, `site/feedback.html` — মোট ২৫টি) `rel="nofollow noopener"` বহন করে। `nofollow` মানে search engine ওই link দিয়ে repo-কে ranking/authority পাঠায় না, কিন্তু **ক্লিক ও APK download আগের মতোই কাজ করে** (rel শুধু crawler-এর জন্য, navigation ব্লক করে না)।
+- হোমপেজে repo-র কোনো link নেই; sitemap-এও GitHub URL নেই। তাই repo-তে যাওয়ার একমাত্র পথ ওই দুটো পেজের nofollow লিংক।
+- ✅ **নতুন commit-এর author/committer ঠিকানা** `chugc <360343432+chugc@users.noreply.github.com>` — GitHub-এর noreply, তাই আসল Gmail আর নতুন commit-এ প্রকাশ পাবে না। ⚠️ `.git/config` snapshot-এ থাকে না, তাই প্রতিটি commit-এ `git -c user.email=… -c user.name=…` দিয়ে identity ঠিক রাখুন; আর **পুরোনো ১৮টি commit-এ আসল Gmail এখনো history-তে আছে** — সেগুলো শুধু history rewrite (force-push) দিয়েই সরানো যায়, যা সব tag/release unbind করবে।
+- 🔎 **ইতিমধ্যে index হওয়া পাতা** (repo, release, PR) নিজে থেকে মুছে যায় না। Google Search Console → **Removals → New request → URL prefix** এবং Brave-এ `site:github.com/chugc` দিয়ে পরীক্ষা করে দেখুন। Removal সাধারণত ~৬ মাসের জন্য কাজ করে; repo-তে বাইরের কোনো লিংক না থাকলে স্থায়ীভাবে সরে যাওয়ার সম্ভাবনা বেশি।
+
 1. [Google Search Console](https://search.google.com/search-console/) খুলে নিজের Google অ্যাকাউন্টে **Add property → URL prefix**-এ `https://web.chugc.workers.dev/` দিন। HTML-file পদ্ধতিতে আপনার অ্যাকাউন্টের জন্য দেওয়া ফাইল লাগবে। রিপোতে থাকা `googleb7da7b15e33059e0.html` কেবল যে অ্যাকাউন্টের জন্য ইস্যু হয়েছে সেটির যাচাইয়ে কাজে লাগবে; অন্য অ্যাকাউন্টের জন্য আলাদা ফাইল লাগতে পারে। নির্দেশনা: [Google ownership verification](https://support.google.com/webmasters/answer/9008080)।
 2. মালিকানা যাচাই হলে **Sitemaps**-এ `https://web.chugc.workers.dev/sitemap.xml` জমা দিন। **URL inspection** দিয়ে হোমপেজ পরীক্ষা ও প্রয়োজনে indexing request করা যায়। জমা দেওয়া সফল ও index হওয়া আলাদা বিষয়।
 3. [Bing Webmaster Tools](https://www.bing.com/webmasters/) থেকে সাইট যোগ ও যাচাই করুন, অথবা আগে যাচাই করা Search Console property [import করুন](https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/)। এরপর Sitemaps-এ একই URL জমা দিন। আগের `BingSiteAuth.xml` ফাইলও নির্দিষ্ট যাচাইয়ের জন্য; অ্যাকাউন্টে যাচাই সম্পন্ন হয়েছে কি না নিজে দেখুন।

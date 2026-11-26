@@ -39,7 +39,7 @@ test('speech playback is explicit, with a real fallback and no invented captions
   assert.doesNotMatch(html, /\bautoplay\b|<iframe|<track|clarity\.ms/);
   assert.match(html, /যাচাই করা সাবটাইটেল বা পূর্ণ প্রতিলিপি নেই/);
   assert.match(html, /সম্পূর্ণ টেক্সট বিকল্প নেই/);
-  assert.match(html, /href="https:\/\/github.com\/numb-netizen\/Temp\/raw\/f7e5613d3d1a267eac896ff07ae2a9cc80423e1d\/site\/assets\/hadis-special-speech.mp4" target="_blank" rel="noopener noreferrer"/);
+  assert.match(html, /href="https:\/\/github.com\/numb-netizen\/Temp\/raw\/f7e5613d3d1a267eac896ff07ae2a9cc80423e1d\/site\/assets\/hadis-special-speech.mp4" target="_blank" rel="nofollow noopener noreferrer"/);
   assert.doesNotMatch(read('site/assets/hadi-speech.js'), /\.play\(|\.load\(|fetch\(|localStorage|innerHTML/);
   assert.match(read('site/index.html'), /href="hadi-speech\.html"/);
   assert.ok(graph['hadi-speech'].has('student-group')&&graph['student-group'].has('hadi-speech'));
