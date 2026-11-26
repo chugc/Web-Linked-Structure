@@ -1,0 +1,20 @@
+# Default owners: every change needs a maintainer review.
+* @numb-netizen
+
+# Public site content and the shared shell/design layer.
+/site/                    @numb-netizen
+/site/offline-manifest.json @numb-netizen
+
+# Release contracts, native packaging and signing stay with the maintainer.
+/data/                    @numb-netizen
+/desktop/                 @numb-netizen
+/desktop-lite/            @numb-netizen
+/android/                 @numb-netizen
+
+# CI, signing workflows and security policy are the most sensitive paths.
+/.github/                 @numb-netizen
+/SECURITY.md              @numb-netizen
+/scripts/                 @numb-netizen
+
+# Feedback service: schema, edge function source and delivery worker.
+/supabase/                @numb-netizen
