@@ -44,8 +44,8 @@ Bundled পেজ, বাংলা fonts, ১৩০ MCQ, তিন routine ও l
 সাধারণ সমস্যা [feedback form](https://web.chugc.workers.dev/feedback.html)-এ পাঠানো যায়, GitHub account লাগে না; লেখা **এই রিপোর public Issue হবে**। ব্যক্তিগত তথ্য/security vulnerability নয়। পুরো সাইট/apps মিলিয়ে ঘণ্টায় পাঁচটি; queue-তে গ্রহণ মানেই Issue তখনই প্রকাশ নয়। Private security report: [একই owner-এর সক্রিয় security-only route](https://github.com/numb-netizen/Temp/security/advisories/new), এই project/version উল্লেখ করুন।
 
 - [সব platform-এর download page](https://web.chugc.workers.dev/android-app.html)
-- [Windows/Linux Full beta.3](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.3)
-- [Windows/Linux Lite beta.3](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.3)
+- [Windows/Linux Full beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)
+- [Windows/Linux Lite beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.4)
 - [Windows ও Linux signing নির্দেশনা](https://github.com/chugc/Web-Linked-Structure/blob/main/docs/desktop-signing.md)
 
 এই Android signature Windows/Linux-কে sign করে না। Windows Full/Lite এখনো unsigned; Linux package-এ এই কাজের মাধ্যমে নতুন signature যোগ হয়নি। Lite-এর shared-library requirements ও download বনাম total-install-size/RAM caveat অপরিবর্তিত। নতুন **পৃথক** `study-portal-v1.0.0-beta.2-android-signed` prerelease; পুরোনো Full/Lite beta.1/beta.2 tags, assets, hashes বা release notes overwrite করা হয়নি।

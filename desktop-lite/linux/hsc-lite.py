@@ -20,7 +20,7 @@ except (ImportError, ValueError) as ex:
     sys.exit('Install the system dependencies with apt: python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1.\n' + str(ex))
 
 PRODUCT = 'CHUGC Study Portal Lite'
-VERSION = '1.0.0-beta.3'
+VERSION = '1.0.0-beta.4'
 ROOT = pathlib.Path(__file__).resolve().parent / 'site'
 
 
