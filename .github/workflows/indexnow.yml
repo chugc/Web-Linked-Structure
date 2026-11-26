@@ -1,0 +1,79 @@
+name: Ping search engines for changed pages
+
+# The public site is served by Cloudflare Workers, not GitHub Pages, so the
+# IndexNow step that lives inside pages.yml never runs (that workflow's deploy
+# job is skipped when has_pages is false). This workflow is the live OriginNow/
+# IndexNow publisher: it asks Bing (and Yandex, Seznam, Naver, Yep) to recrawl
+# only the public pages whose HTML actually changed in a push to main.
+#
+# It never deploys anything and never blocks a release. The key file is public
+# by design: engines verify ownership by fetching https://<host>/<key>.txt.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'scripts/indexnow.cjs'
+      - '.github/workflows/indexnow.yml'
+  workflow_dispatch:
+    inputs:
+      indexnow_all:
+        description: 'Submit every page in the sitemap, not only the pages changed in the last push'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: github.repository == 'chugc/Web-Linked-Structure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # Full history: the changed-page list between two commits comes from git.
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Endpoint, key file and change mapping are tested before any network call
+        run: node --test tests/indexnow.test.cjs
+      - name: Wait until the Workers build serves the new sitemap and key
+        # A push to main triggers a Cloudflare Workers build too; the sitemap page
+        # list must be live before engines are asked to recrawl it. Continue
+        # anyway after the timeout: a stale-payload warning beats a silent skip.
+        continue-on-error: true
+        env:
+          SITE_ORIGIN: https://web.chugc.workers.dev
+        run: |
+          set -euo pipefail
+          key_file="$(ls site | grep -E '^[a-f0-9]{32}\.txt$' | head -1)"
+          for attempt in $(seq 1 20); do
+            sitemap="$(curl -fsS --max-time 20 "$SITE_ORIGIN/sitemap.xml" || true)"
+            key="$(curl -fsS --max-time 20 "$SITE_ORIGIN/$key_file" || true)"
+            if printf '%s' "$sitemap" | grep -q '<loc>'; then
+              printf '%s' "$key" | grep -qx "${key_file%.txt}" && { echo "live origin is serving the new sitemap and key"; exit 0; }
+            fi
+            echo "attempt $attempt/20: $SITE_ORIGIN not serving the new payload yet"
+            sleep 15
+          done
+          echo "::warning::origin still stale after ~5 minutes; submitting anyway"
+      - name: Submit changed pages to IndexNow
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ inputs.indexnow_all }}
+        run: |
+          set -euo pipefail
+          # A URL list matching the live sitemap matters more than a perfect diff.
+          if [ "$ALL" = "true" ] || [ -z "$BEFORE" ] || printf '%s' "$BEFORE" | grep -qx '0\{40\}'; then
+            node scripts/indexnow.cjs --all
+          else
+            node scripts/indexnow.cjs --before "$BEFORE" --after "$GITHUB_SHA"
+          fi
