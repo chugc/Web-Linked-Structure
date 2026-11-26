@@ -1,10 +1,10 @@
 name: Ping search engines for changed pages
 
-# The public site is served by Cloudflare Workers, not GitHub Pages, so the
-# IndexNow step that lives inside pages.yml never runs (that workflow's deploy
-# job is skipped when has_pages is false). This workflow is the live OriginNow/
-# IndexNow publisher: it asks Bing (and Yandex, Seznam, Naver, Yep) to recrawl
-# only the public pages whose HTML actually changed in a push to main.
+# The public site is served by Cloudflare Workers, not GitHub Pages: the old
+# pages.yml (and the IndexNow step buried inside it) has been removed entirely.
+# This workflow is the only IndexNow publisher: it asks Bing (and Yandex,
+# Seznam, Naver, Yep) to recrawl only the public pages whose HTML actually
+# changed in a push to main.
 #
 # It never deploys anything and never blocks a release. The key file is public
 # by design: engines verify ownership by fetching https://<host>/<key>.txt.

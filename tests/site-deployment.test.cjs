@@ -7,13 +7,15 @@ const {renderCollegePortals} = require('../scripts/college-portals.cjs');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('exactly one Pages publisher deploys the contents of site at the public root', () => {
+test('no GitHub Pages publisher exists and the whole site folder stays the single Worker asset root', () => {
+  // The public site is Cloudflare Workers-only (web.chugc.workers.dev). GitHub Pages was
+  // retired deliberately: a second, half-working publisher is worse than no publisher.
   const workflows = fs.readdirSync(path.join(root, '.github/workflows')).filter(name => /\.ya?ml$/.test(name));
-  const publishers = workflows.filter(name => /uses:\s*actions\/deploy-pages@/.test(read('.github/workflows/' + name)));
-  assert.deepEqual(publishers, ['pages.yml']);
-  const workflow = read('.github/workflows/pages.yml');
-  assert.match(workflow, /path: \.\/site\n/);
-  assert.doesNotMatch(workflow, /jekyll-build-pages|path:\s*['"]?\.['"]?\s*\n/);
+  for (const forbidden of [/uses:\s*actions\/deploy-pages@/, /uses:\s*actions\/configure-pages@/, /uses:\s*actions\/upload-pages-artifact@/, /\bpages:\s*write\b/])
+    for (const name of workflows) assert.doesNotMatch(read('.github/workflows/' + name), forbidden, name);
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/pages.yml')), false, 'pages.yml removed');
+  assert.equal(fs.existsSync(path.join(root, 'scripts/wait-pages-artifact.cjs')), false, 'Pages artifact gate removed');
+  assert.match(read('wrangler.toml'), /directory = "\.\/site"/, 'wrangler serves the site folder at the public root');
   for (const file of ['index.html','robots.txt','sitemap.xml','offline-manifest.json','googleb7da7b15e33059e0.html','BingSiteAuth.xml']) assert.ok(fs.existsSync(path.join(root, 'site', file)), file);
   for (const file of ['CNAME','docs/CNAME','site/CNAME']) assert.equal(fs.existsSync(path.join(root, file)), false, `${file} removed for web.chugc.workers.dev`);
 });

@@ -127,7 +127,7 @@ Browser পরীক্ষাগুলো: CI-তে Android presentation, web-l
 - 🕐 বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষার আলাদা দৈনিক/সাপ্তাহিক স্টাডি রুটিন
 - 💬 শিক্ষার্থী গ্রুপ — নিজের দেওয়া উত্তরের ভিত্তিতে গ্রুপের তথ্য দেখা যায়; পরিচয় যাচাই করা হয় না।
 
-## সাইট প্রকাশ (Cloudflare Workers) ও GitHub Pages
+## সাইট প্রকাশ (শুধু Cloudflare Workers)
 
 প্রকাশ্য সাইট এখন **Cloudflare Workers**-এ চলে: **https://web.chugc.workers.dev/** — root-এ `site/` ফোল্ডারের কনটেন্ট, শেষে `/site/` নয়। `wrangler.toml`-এ `[assets] directory = "./site"` ঠিক করে দিয়েছে; `CNAME`, `docs/CNAME`, `site/CNAME` আর নেই।
 
@@ -138,13 +138,15 @@ Browser পরীক্ষাগুলো: CI-তে Android presentation, web-l
 1. Cloudflare Dashboard → **Workers & Pages** → worker `web` → **Settings → Build → Connect to Git**।
 2. Repository **`chugc/Web-Linked-Structure`**, production branch **`main`** নির্বাচন করুন।
 3. Build command ফাঁকা রাখুন, **Deploy command** `npx wrangler deploy` রাখুন (রিপোতে `wrangler.toml`-ই কনফিগারেশন)।
-4. সংযোগ করার পর প্রতিটি `main` push-এ নতুন build চলবে। আগে থেকেই deploy করা ফাইল চাইলে Actions → **Deploy HSC site to GitHub Pages** → `Run workflow`-এর বদলে Cloudflare Dashboard থেকে deploy করুন।
+4. সংযোগ করার পর প্রতিটি `main` push-এ নতুন build চলবে। এখনই deploy করতে চাইলে Cloudflare Dashboard থেকেই deploy করুন — GitHub Actions-এ কোনো deploy button নেই।
 
 CI-তে কোনো `wrangler deploy` ধাপ নেই, তাই `.github/workflows/` দিয়েই Workers deploy হয় না — এটা ইচ্ছাকৃত: host credential GitHub Actions-এ রাখা হয়নি।
 
-### GitHub Pages (ঐচ্ছিক, এখন বন্ধ)
+### GitHub Pages সম্পূর্ণ সরানো হয়েছে
 
-`.github/workflows/pages.yml` শুধু `site/`-কে সাইটের root হিসেবে প্রকাশ করে। এই রিপোতে Pages **চালু নেই** (`has_pages=false`), তাই workflow-এর `pages_status` job সফল হয়ে `deploy` job পরিষ্কারভাবে skip করে; কোনো build ব্যর্থ হয় না। Pages আবার চালু করলে Settings → **Pages → Build and deployment → Source: GitHub Actions** রাখুন, তারপর ওই workflow `main`-এ চালান। পুরোনো `/site/`-এ শুধু মূল সাইটে যাওয়ার `noindex` redirect আছে, সম্পূর্ণ সাইটের আরেক কপি নয়।
+আগের `.github/workflows/pages.yml`, তার artifact-readiness script `scripts/wait-pages-artifact.cjs` এবং সংশ্লিষ্ট test সরানো হয়েছে; এই রিপোতে **Pages publisher আর নেই**, আর GitHub-এ Pages সাইটও চালু নেই। কারণ: সাইট Workers-এ চলে, তাই Pages workflow-এর `deploy` job কখনো সফল হতো না — শুধু লাল deployment history জমাত। `tests/site-deployment.test.cjs` এখন উল্টোটা পাহারা দেয়: কোনো workflow-এ `deploy-pages`/`configure-pages`/`upload-pages-artifact`/`pages: write` ফিরে এলে test fail করবে।
+
+`site/sitemap.xml` ও `site/offline-manifest.json` আগে Pages deploy-এর সময় তৈরি হতো; এখন সেগুলো repo-তে commit করা snapshot, আর `tests/sitemap.test.cjs` ও `tests/offline-manifest.test.cjs` সেটার freshness ধরে রাখে (আসল byte hash-সহ)। লোকালি `node scripts/generate-sitemap.cjs` ও `node scripts/offline-manifest.cjs` চালিয়ে হালনাগাদ করবেন। পুরোনো `/site/` entry-তে শুধু মূল সাইটে যাওয়ার `noindex` redirect আছে।
 
 Public origin, পুরোনো ডোমেইন থেকে storage compatibility ও deployment-এর ইতিহাস: [docs/site-updates.md](docs/site-updates.md)।
 
@@ -152,11 +154,11 @@ Public origin, পুরোনো ডোমেইন থেকে storage compat
 
 সাইটের `sitemap.xml`-এ প্রকাশ্য ও প্রাসঙ্গিক পেজগুলোর মূল HTTPS ডোমেইনের URL আছে; `robots.txt` সার্চ ইঞ্জিনকে সেটির অবস্থান জানায়। প্রতিটি পাবলিক পেজে আলাদা বিবরণ ও sitemap-এর সঙ্গে মেলে এমন canonical URL আছে। হোমপেজে WebSite structured data এবং শেয়ারের জন্য Open Graph তথ্যও আছে। সরানো আবেদন ও ভুল তালিকা এবং পুরোনো ভূগোল compatibility পেজে `noindex` আছে; পুরোনো URL ও ডেটা/অগ্রগতি না মুছে সেগুলো sitemap থেকে বাদ রাখা হয়েছে।
 
-`node scripts/generate-sitemap.cjs` চালালে sitemap নতুন করে তৈরি হয়; Pages deployment-এও এটি স্বয়ংক্রিয়ভাবে চলে। `node scripts/generate-sitemap.cjs --check` দিয়ে জমা দেওয়া তালিকা যাচাই করা যায়। সাইটের জন্য ফাইল থাকা মানেই কোনো Search Console বা Bing অ্যাকাউন্টে মালিকানা যাচাই বা sitemap জমা হয়েছে এমন নয়।
+`node scripts/generate-sitemap.cjs` চালালে sitemap নতুন করে তৈরি হয়; `node scripts/generate-sitemap.cjs --check` দিয়ে জমা দেওয়া তালিকা যাচাই করা যায় (`tests/sitemap.test.cjs` CI-তে এটাই করে)। সাইটের জন্য ফাইল থাকা মানেই কোনো Search Console বা Bing অ্যাকাউন্টে মালিকানা যাচাই বা sitemap জমা হয়েছে এমন নয়।
 
 ### IndexNow (Bing, Yandex, Seznam, Naver, Yep)
 
-আগে IndexNow ping করাটা `.github/workflows/pages.yml`-এর ভিতরে ছিল, কিন্তু Pages বন্ধ (`has_pages=false`) থাকায় ওই job কখনো চলে না — তাই কোনো ping যেত না। এখন আলাদা `.github/workflows/indexnow.yml` `main`-এ `site/**` বদলালেই চলে:
+আগে IndexNow ping করাটা `.github/workflows/pages.yml`-এর ভিতরে ছিল, কিন্তু ওই Pages deploy job কখনো চলত না — তাই কোনো ping যেত না। Pages publisher-টা পুরোপুরি সরানোর পর এখন **একমাত্র** `.github/workflows/indexnow.yml` `main`-এ `site/**` বদলালেই চলে:
 
 - শুধু **বদলানো পেজের** URL পাঠায় (`--before <আগের sha> --after <নতুন sha>`), শুধু asset cache-busting (`?v=`) বদলালে কিছু পাঠায় না; `workflow_dispatch`-এ `indexnow_all=true` দিলে সitemap-এর সব URL যায়।
 - পাঠানোর আগে অপেক্ষা করে যতক্ষণ `https://web.chugc.workers.dev/sitemap.xml` ও `<key>.txt` নতুন Workers build থেকে live না হয় (সর্বোচ্চ ~৫ মিনিট), যাতে search engine পুরোনো তালিকা না পায়।
