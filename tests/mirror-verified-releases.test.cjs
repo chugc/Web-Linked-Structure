@@ -23,13 +23,18 @@ test('pinned release mirror preserves the exact release-signed Android APK and t
   assert.equal(PINNED_RELEASES.length, 5);
   assert.equal(PINNED_RELEASES.at(-1).tag, 'study-portal-v1.0.0-beta.2-android-signed');
 
-  const signedSpec = PINNED_RELEASES.find(r => r.tag === signed.tag);
-  assert.ok(signedSpec);
-  assert.equal(signedSpec.targetCommit, signed.sourceCommit);
-  for (const asset of signed.assets) {
-    assert.deepEqual(signedSpec.assets[asset.file], {size: asset.bytes, sha256: asset.sha256}, asset.file);
-  }
-  assert.equal(signedSpec.assets['ANDROID-SIGNING-CERT.der'].sha256, signed.android.certificateSha256);
+  // The mirror is a one-time backfill of the five releases that were published in
+  // numb-netizen/Web-Linked-Structure. Later signed Android betas (e.g. beta.4) are
+  // produced natively in this repository, so they are deliberately absent here and
+  // data/android-signed-release.json must not be required to appear in the mirror.
+  const mirroredSignedTag = 'study-portal-v1.0.0-beta.2-android-signed';
+  const signedSpec = PINNED_RELEASES.find(r => r.tag === mirroredSignedTag);
+  assert.ok(signedSpec, 'the historical mirrored signed APK stays pinned');
+  assert.equal(signedSpec.targetCommit, '6b62d78d10af2a75c6691d8272ef8e50619fc3e1');
+  assert.equal(signedSpec.assets['ANDROID-SIGNING-CERT.der'].sha256, signed.android.certificateSha256,
+    'the pinned certificate is the same persistent key that signs the current beta');
+  assert.ok(!PINNED_RELEASES.some(r => r.tag === signed.tag) || signed.tag === mirroredSignedTag,
+    'a natively produced signed release is never listed as a mirror source');
 
   for (const spec of PINNED_RELEASES) {
     assert.match(spec.targetCommit, /^[a-f0-9]{40}$/, spec.tag);

@@ -14,7 +14,8 @@ test('primary signed Android has its own reviewed public provenance and never re
   assert.match(config.android.file, /-android-debug\.apk$/);
   assert.match(signedAndroid.file, /-android-release\.apk$/);
   assert.equal(signedAndroid.android.applicationId, 'bd.edu.chugc.studyportal');
-  assert.equal(signedAndroid.android.versionCode, 2);
+  // The signed record must track the signed APK's own version, not a stale number.
+  assert.equal(signedAndroid.android.versionCode, Number(signedAndroid.version.split('.').pop().replace('beta.', '')));
   assert.equal(signedAndroid.android.minSdk, 23);
   const signer = read('scripts/android_signing.py');
   assert.ok(signer.includes('data/app-release.json'));

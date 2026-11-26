@@ -40,5 +40,5 @@ Full-এর পাশাপাশি সাইট sync ও feedback-সহ **Lit
 - এই immutable prerelease: {{RELEASE_URL}}
 - Download page: https://web.chugc.workers.dev/android-app.html#lite-download
 - Full desktop apps / পুরোনো debug Android (পৃথক {{VERSION}}): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v{{VERSION}}
-- প্রধান signed Android (পৃথক, Lite signing নয়): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed
+- প্রধান signed Android (পৃথক, Lite signing নয়): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed
 - আগের Lite beta.1 / beta.2 (অপরিবর্তিত): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2

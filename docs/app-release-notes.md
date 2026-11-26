@@ -1,6 +1,6 @@
 # CHUGC Study Portal {{VERSION}}
 
-> এই template পুরোনো Full/debug three-platform publisher-এর জন্য; প্রধান Android download এখন [পৃথক release-signed beta.2](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। এই archive-এর APK signed release হিসেবে relabel করা হয়নি; নতুন Android signing-এর notes আলাদা।
+> এই template পুরোনো Full/debug three-platform publisher-এর জন্য; প্রধান Android download এখন [পৃথক release-signed beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed)। এই archive-এর APK signed release হিসেবে relabel করা হয়নি; নতুন Android signing-এর notes আলাদা।
 
 এই সাইটের নিজস্ব Android, Windows ও Linux অ্যাপের নতুন **পরীক্ষামূলক {{VERSION}}**। আগের beta.1 ও beta.2 release/assets অপরিবর্তিত আছে। কলেজের আনুষ্ঠানিক অ্যাপ, Play Store প্রকাশনা বা Microsoft Store সংস্করণ নয়।
 

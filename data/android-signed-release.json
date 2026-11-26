@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "repository": "chugc/Web-Linked-Structure",
-  "producingRepository": "numb-netizen/Web-Linked-Structure",
-  "version": "1.0.0-beta.2",
-  "tag": "study-portal-v1.0.0-beta.2-android-signed",
-  "releaseId": 457845647,
-  "sourceCommit": "6b62d78d10af2a75c6691d8272ef8e50619fc3e1",
-  "workflowRun": "https://github.com/numb-netizen/Web-Linked-Structure/actions/runs/45046015701",
-  "file": "CHUGC-Study-Portal-1.0.0-beta.2-android-release.apk",
+  "producingRepository": "chugc/Web-Linked-Structure",
+  "version": "1.0.0-beta.4",
+  "tag": "study-portal-v1.0.0-beta.4-android-signed",
+  "releaseId": 459169938,
+  "sourceCommit": "ae3ecdbf492141acec47df8ae5e5a0084aae1e0e",
+  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/45788109714",
+  "file": "CHUGC-Study-Portal-1.0.0-beta.4-android-release.apk",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
-    "versionCode": 2,
+    "versionCode": 4,
     "minSdk": 23,
     "debuggable": false,
     "debugSigned": false,
@@ -26,22 +26,22 @@
     {
       "file": "ANDROID-VERIFICATION.txt",
       "bytes": 2349,
-      "sha256": "2c078096b88633680bdc7663f57b667875147062d33e6354c80af26ea1979233"
+      "sha256": "3cbb31ca8e13e41683388b53850137418f0167f5941c3e85eb72368ac827ec15"
     },
     {
       "file": "BUILD-INFO.json",
-      "bytes": 1197,
-      "sha256": "867f0e88e25f68011c67114edacbfbeb8335c1801a226fc76947de32261b57d2"
+      "bytes": 1183,
+      "sha256": "0d9212029bf91d5706c11c648194bca6aa182682aafefb0459e9df3da06b731e"
     },
     {
-      "file": "CHUGC-Study-Portal-1.0.0-beta.2-android-release.apk",
-      "bytes": 4150762,
-      "sha256": "3423325779d6d0ae713f5495f3c0d8a9bc70039c6fd3171b38df2f10e5a094ec"
+      "file": "CHUGC-Study-Portal-1.0.0-beta.4-android-release.apk",
+      "bytes": 13306639,
+      "sha256": "55963fa108c339be9499ba3fb14b6d001e8e6f34fc00fe5ee55e6a1c41f08c04"
     },
     {
       "file": "SHA256SUMS.txt",
       "bytes": 382,
-      "sha256": "a9ef9bf7ebd4b1398a9d2fd00c88bd6a3942d7ee0de7f1bf0fbaa8dfeb635f48"
+      "sha256": "c9c9c64f94e62ed3e25c459fca826d2d28b2fcc1b0a93770b57442bcd75238ff"
     }
   ]
 }

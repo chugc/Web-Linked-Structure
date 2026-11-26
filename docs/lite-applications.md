@@ -1,6 +1,6 @@
 # CHUGC Study Portal Lite — ছোট system-library সংস্করণ
 
-**প্রধান Android-এর পৃথক signed release**: [`study-portal-v1.0.0-beta.2-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed)। এটি Lite বা Windows/Linux-কে sign করে না। [Windows Full/Lite ও Linux signing নির্দেশনা](desktop-signing.md); Lite-এর trusted signing এখনো integrate করা হয়নি।
+**প্রধান Android-এর পৃথক signed release**: [`study-portal-v1.0.0-beta.4-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed)। এটি Lite বা Windows/Linux-কে sign করে না। [Windows Full/Lite ও Linux signing নির্দেশনা](desktop-signing.md); Lite-এর trusted signing এখনো integrate করা হয়নি।
 
 **পূর্ণ desktop apps/পুরোনো debug Android-এর পৃথক release**: [`study-portal-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)। আলাদা Lite release [`study-portal-lite-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.4), download page https://web.chugc.workers.dev/android-app.html#lite-download । দুই প্যাকেজের exact measured size ও SHA-256 release-এর `BUILD-INFO.json`/`SHA256SUMS.txt`-এ থাকে; একটি archive-ও 12 MiB-এর বেশি হলে publisher ব্যর্থ হয়। এই budget dependency install size নয়।
 
