@@ -16,7 +16,7 @@ test('one IndexNow key file is published at the site root and contains exactly i
   assert.match(key, /^[a-f0-9]{32}$/);
   assert.equal(read(`${key}.txt`), key, 'no trailing newline or extra text');
   assert.ok(!read('sitemap.xml').includes(key), 'key file is not a page to index');
-  assert.match(fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8'), /path: \.\/site\n/, 'whole site folder is deployed');
+  assert.match(fs.readFileSync(path.join(root, 'wrangler.toml'), 'utf8'), /directory = "\.\/site"/, 'whole site folder is served at the origin root');
 });
 
 test('IndexNow request follows the protocol: host, key, matching keyLocation, absolute site URLs', () => {
@@ -52,16 +52,14 @@ test('a cache-busting ?v= bump alone does not count as a content change', () => 
   assert.notEqual(withoutAssetVersions(a), withoutAssetVersions(b.replace('নোটিশ', 'নতুন নোটিশ')));
 });
 
-test('Pages deploy pings IndexNow after the deployment, never blocking it, with full git history', () => {
-  const yml = fs.readFileSync(path.join(root, '.github/workflows/pages.yml'), 'utf8');
+test('IndexNow submission lives in its own workflow because no Pages publisher exists', () => {
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/pages.yml')), false, 'retired Pages publisher stays deleted');
+  const yml = fs.readFileSync(path.join(root, '.github/workflows/indexnow.yml'), 'utf8');
   assert.match(yml, /fetch-depth: 0/);
-  assert.match(yml, /node scripts\/generate-sitemap\.cjs --lastmod/);
-  const deploy = yml.indexOf('uses: actions/deploy-pages@v4'), ping = yml.indexOf('name: Notify Bing via IndexNow');
-  assert.ok(deploy > 0 && ping > deploy, 'submission happens only once the new pages are live');
-  assert.match(yml.slice(ping), /continue-on-error: true/);
-  assert.match(yml.slice(ping), /--before "\$BEFORE" --after "\$GITHUB_SHA"/);
-  assert.match(yml.slice(ping), /node scripts\/indexnow\.cjs --all/);
+  assert.match(yml, /--before "\$BEFORE" --after "\$GITHUB_SHA"/);
+  assert.match(yml, /node scripts\/indexnow\.cjs --all/);
   assert.match(yml, /indexnow_all:/);
+  assert.match(yml, /continue-on-error: true/);
 });
 
 test('deploy-time sitemap carries real git dates while the committed sitemap stays date-free', () => {

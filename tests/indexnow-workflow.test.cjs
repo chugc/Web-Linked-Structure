@@ -5,11 +5,11 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-test('a separate workflow pings IndexNow because the Pages deploy job never runs', () => {
+test('a standalone workflow is the only IndexNow publisher after the Pages retirement', () => {
   const yml = read('.github/workflows/indexnow.yml');
-  // The real site is on Cloudflare Workers; pages.yml's deploy job is skipped,
-  // so its embedded IndexNow step can never fire.
-  assert.doesNotMatch(read('.github/workflows/pages.yml'), /uses: actions\/deploy-pages@v4[\s\S]*?if: needs\.pages_status\.outputs\.enabled == 'false'/);
+  // The site is served by Cloudflare Workers and the Pages publisher was removed
+  // entirely, so this workflow is the only thing that ever talks to IndexNow.
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/pages.yml')), false, 'retired Pages workflow stays deleted');
   assert.match(yml, /^on:\n/m);
   assert.match(yml, /branches: \[main\]/);
   assert.match(yml, /- 'site\/\*\*'/);
