@@ -104,6 +104,36 @@ jobs:
         with:
           name: android-tested-unsigned-candidate
           path: unsigned-candidate
+      - name: Report which signing inputs are missing, without printing any value
+        env:
+          ANDROID_SIGNING_KEYSTORE_BASE64: ${{ secrets.ANDROID_SIGNING_KEYSTORE_BASE64 }}
+          ANDROID_SIGNING_PASSWORD: ${{ secrets.ANDROID_SIGNING_PASSWORD }}
+          ANDROID_SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          # Only lengths/presence are printed: never the secret or certificate value.
+          missing=0
+          check() {
+            name="$1" value="$2"
+            if [ -z "$value" ]; then
+              echo "::error::android-signing environment is missing $name"
+              missing=1
+            else
+              echo "$name is set (${#value} characters)"
+            fi
+          }
+          check ANDROID_SIGNING_KEYSTORE_BASE64 "$ANDROID_SIGNING_KEYSTORE_BASE64"
+          check ANDROID_SIGNING_PASSWORD "$ANDROID_SIGNING_PASSWORD"
+          check ANDROID_SIGNING_CERT_SHA256 "$ANDROID_SIGNING_CERT_SHA256"
+          [ "$missing" -eq 0 ] || {
+            echo '::error::Run `python3 scripts/android_signing.py provision --keystore <backed-up .p12>` from a machine holding the release key; docs/android-signing.md has the steps.'
+            exit 1
+          }
+          # Artifact sanity: the exact bytes tested by release-test must be here.
+          for f in unsigned-candidate/app-release-unsigned.apk unsigned-candidate/RELEASE-TEST-RESULTS.json; do
+            [ -s "$f" ] || { echo "::error::missing or empty $f"; exit 1; }
+          done
+          echo "candidate APK $(wc -c < unsigned-candidate/app-release-unsigned.apk) bytes; test report present"
       - name: Sign exact tested release, pin certificate and erase temporary key
         id: sign
         env:
@@ -112,7 +142,13 @@ jobs:
           ANDROID_SIGNING_CERT_SHA256: ${{ vars.ANDROID_SIGNING_CERT_SHA256 }}
         run: |
           set -euo pipefail
-          python3 scripts/android_signing.py sign --input unsigned-candidate/app-release-unsigned.apk --test-report unsigned-candidate/RELEASE-TEST-RESULTS.json --output release/android-signed
+          # Keep a traceback and the script's own message: they name the failing
+          # check (context, fingerprint, password, SDK tool) but never print
+          # key bytes, the password or raw tool output.
+          if ! python3 scripts/android_signing.py sign --input unsigned-candidate/app-release-unsigned.apk --test-report unsigned-candidate/RELEASE-TEST-RESULTS.json --output release/android-signed; then
+            echo '::error::android_signing.py refused to sign; the SigningError line above names the failed precondition.'
+            exit 1
+          fi
           printf 'certificate_sha256=%s\n' "$ANDROID_SIGNING_CERT_SHA256" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

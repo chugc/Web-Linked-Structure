@@ -61,3 +61,22 @@ test('instructions distinguish the verified signed publication from historical d
   assert.ok(read('site/android-app.html').includes('release-signed ও non-debuggable APK'));
   for (const extension of ['*.jks', '*.keystore', '*.p12', '*.pfx', '*.key']) assert.ok(read('.gitignore').includes(extension));
 });
+
+test('the signing job names missing environment inputs without ever printing a value', () => {
+  const sign = job('sign');
+  // A diagnostic step must come before the real sign step, otherwise a missing
+  // secret produces an opaque exit code 1 and no way to tell what is unset.
+  const diag = sign.indexOf('Report which signing inputs are missing');
+  const real = sign.indexOf('Sign exact tested release');
+  assert.ok(diag > 0 && real > diag, 'presence check runs before signing');
+  const block = sign.slice(diag, real);
+  for (const name of ['ANDROID_SIGNING_KEYSTORE_BASE64', 'ANDROID_SIGNING_PASSWORD', 'ANDROID_SIGNING_CERT_SHA256'])
+    assert.ok(block.includes(name), name);
+  // Only lengths are echoed; never the value itself.
+  assert.match(block, /\$\{#value\}/);
+  assert.doesNotMatch(block, /echo "\$(ANDROID_SIGNING_|value)/);
+  assert.match(block, /provision --keystore/);
+  // The real step keeps the SigningError line visible instead of swallowing it.
+  assert.match(sign.slice(real), /if ! python3 scripts\/android_signing\.py sign/);
+  assert.match(sign.slice(real), /::error::android_signing\.py refused to sign/);
+});
