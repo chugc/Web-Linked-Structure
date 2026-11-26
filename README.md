@@ -190,7 +190,7 @@ cd site && python3 -m http.server 8000
 
 ## CHUGC Study Portal — Android, Windows ও Linux
 
-এই সাইটের **নিজস্ব** অ্যাপের ডাউনলোড: https://web.chugc.workers.dev/android-app.html । **প্রধান Android download** এখন [release-signed beta.2](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2-android-signed): non-debuggable APK, public signer certificate, SHA-256 checksum ও source/build provenance-সহ। Windows x64 installer ও Linux x64 AppImage আগের [Full beta.2 release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এই আছে; পুরোনো debug Android ও Full/Lite beta.1/beta.2 tags/assets/hashes অপরিবর্তিত। পুরোনো Temp app-এর লিংক নয়। বিস্তারিত: [Application releases](docs/application-releases.md), [signed Android release notes](docs/android-signed-release-notes.md)।
+এই সাইটের **নিজস্ব** অ্যাপের ডাউনলোড: https://web.chugc.workers.dev/android-app.html । **প্রধান Android download** এখন [release-signed beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed): non-debuggable APK, public signer certificate, SHA-256 checksum ও source/build provenance-সহ। Windows x64 installer ও Linux x64 AppImage আগের [Full beta.2 release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এই আছে; পুরোনো debug Android ও Full/Lite beta.1/beta.2 tags/assets/hashes অপরিবর্তিত। পুরোনো Temp app-এর লিংক নয়। বিস্তারিত: [Application releases](docs/application-releases.md), [signed Android release notes](docs/android-signed-release-notes.md)।
 
 ### Android অ্যাপ
 

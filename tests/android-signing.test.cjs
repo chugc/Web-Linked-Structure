@@ -49,9 +49,11 @@ test('real non-debuggable release instrumentation is offline-enforced before sig
 });
 
 test('instructions distinguish the verified signed publication from historical debug packages and protect the existing key/data', () => {
-  const docs = read('docs/android-signing.md');
+  // Bengali text may be stored precomposed or decomposed (য় vs য + ়), so compare
+  // normalized text instead of pinning one exact byte sequence.
+  const docs = read('docs/android-signing.md').normalize('NFC');
   const published = require('../data/android-signed-release.json');
-  for (const required of ['স্থায়ী key provision সম্পূর্ণ', 'release-signed Android beta প্রকাশিত', 'create-key', 'provision', 'main', '16', 'backup', '403', 'Windows', 'Linux', 'Play Protect', 'আনইনস্টল', 'private key', 'দুটি environment secret', 'নতুন করে তৈরি/replace করবেন না', published.tag, published.sourceCommit, published.workflowRun, published.android.certificateSha256]) assert.ok(docs.includes(required), required);
+  for (const required of ['স্থায়ী key provision সম্পূর্ণ', 'release-signed Android beta প্রকাশিত', 'create-key', 'provision', 'main', '16', 'backup', '403', 'Windows', 'Linux', 'Play Protect', 'আনইনস্টল', 'private key', 'দুটি environment secret', 'নতুন করে তৈরি/replace করবেন না', published.tag, published.sourceCommit, published.workflowRun, published.android.certificateSha256]) assert.ok(docs.includes(required.normalize('NFC')), required);
   assert.doesNotMatch(docs, /এখনো signed release প্রকাশিত হয়নি|key এখনো provision করা হয়নি/);
   const readme = read('README.md');
   assert.ok(readme.includes('docs/android-signing.md'));
