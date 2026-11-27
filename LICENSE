@@ -1,6 +1,59 @@
 Copyright (c) 2026 Chunarughat Government College HSC 2027 Study Portal contributors (Morshed & Mahadin).
 All rights reserved.
 
-No permission is granted to copy, redistribute, or relicense the proprietary site and application materials without explicit written authorization from the copyright holders, except as permitted by applicable law.
+PROPRIETARY — ALL RIGHTS RESERVED. NO REUSE, NO REBRANDING, NO OPERATION.
 
-Third-party fonts, SDKs, and system runtime components distributed or referenced alongside this project retain their respective open-source or vendor licenses (including SIL Open Font License 1.1 in site/assets/fonts/OFL*.txt and Microsoft Edge WebView2 SDK license in WEBVIEW2-SDK-LICENSE.txt).
+This repository and everything in it — the site, every HTML page, the stylesheets
+and scripts, the study routines, the MCQ banks and their answers, the question
+sheets, the college information, the tracker, the native Android/Windows/Linux
+application code, the build and release automation, the documentation, and the
+project's name, logo and visual identity (together, "the Materials") — are the
+exclusive property of the copyright holders.
+
+No permission is granted, and none may be inferred, to:
+
+  1. copy, download, mirror, archive, fork or otherwise reproduce the Materials
+     in whole or in part;
+  2. redistribute, republish, upload, sub-license or sell the Materials, or any
+     part of them, in any form or through any channel;
+  3. modify, adapt, translate, port, decompile or create derivative works from
+     the Materials;
+  4. publish, release, distribute or deploy the Materials — or any modification,
+     fork, excerpt or derivative of them — under your own name, brand, account,
+     domain, package name, application identity or repository;
+  5. operate the Materials, or any copy or derivative of them, as a website,
+     application, service, product or public resource, whether for profit or
+     without charge;
+  6. present the Materials, or any part of them, as your own work, or remove,
+     obscure, alter or replace any copyright notice, attribution, credit line,
+     author name, repository origin or provenance marker;
+  7. use the project's name, logo or identity in a way that suggests
+     endorsement, authorship, affiliation or official status that you do not
+     have, or that confuses users about who created and maintains this project.
+
+Operating a public copy is not excused by the fact that the code is visible.
+Public visibility of this repository is not an open-source grant, not a licence
+and not a waiver of any of these terms.
+
+Exceptions, and only these:
+
+  - The copyright holders themselves, acting in their own names and accounts.
+  - Personal, non-public, offline study by an individual student who does not
+    redistribute or publish anything derived from the Materials.
+  - Uses that applicable law makes non-waivable (for example fair dealing or
+    fair use as that law defines it, and rights that a licence cannot exclude).
+
+Third-party components keep their own terms and are not covered by the
+restrictions above: bundled Bengali fonts under the SIL Open Font License 1.1
+(see site/assets/fonts/OFL*.txt), the Microsoft Edge WebView2 SDK (see
+WEBVIEW2-SDK-LICENSE.txt), and other SDKs or system runtime components
+distributed or referenced alongside this project.
+
+A fork on GitHub, or a copy obtained from any source, does not carry a licence
+to any of the uses listed above. The copyright holders intend to enforce these
+terms, including by taking down unauthorised public copies, deployments and
+apps.
+
+If you want to use any part of the Materials, ask the copyright holders for
+explicit written authorisation first. Without that authorisation, the answer is
+no.
