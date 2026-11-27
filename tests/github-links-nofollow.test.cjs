@@ -2,6 +2,7 @@
 // authority into the GitHub repository. Every outbound GitHub link therefore
 // carries rel="nofollow", which keeps navigation and APK downloads working
 // (rel is a crawler hint, not a navigation blocker).
+// Re-check with: site:github.com/chugc  — the site itself must stay indexable.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
