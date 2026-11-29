@@ -81,6 +81,66 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  linux:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install shared system WebKit dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1 xvfb dbus-x11
+      - name: Test navigation and static-server restrictions
+        run: python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
+      - name: Package, verify and install the actual Debian archive
+        run: |
+          desktop-lite/linux/build-deb.sh
+          file=$(node -p 'require("./data/lite-release.json").linux.file')
+          node scripts/lite-release.cjs --verify-linux "desktop-lite/dist/$file"
+          sudo apt-get install -y "./desktop-lite/dist/$file"
+      - name: Permit the browser sandbox on the disposable Ubuntu runner
+        run: |
+          # Ubuntu 24.04 AppArmor otherwise prevents bubblewrap's user namespace.
+          # This CI-only host setting is NOT an app flag or user installation step.
+          if [ -f /proc/sys/kernel/apparmor_restrict_unprivileged_userns ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+      - name: Test installed package offline and again after a process restart
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          GDK_BACKEND: x11
+        run: |
+          set -euo pipefail
+          profile="$RUNNER_TEMP/lite-profile"
+          for phase in first restart; do
+            extra=()
+            if [ "$phase" = restart ]; then extra+=(--verify-persistence); fi
+            log="$RUNNER_TEMP/lite-$phase.log"
+            if ! timeout 140s dbus-run-session -- xvfb-run -a /usr/bin/chugc-study-portal-lite --smoke \
+                --smoke-profile "$profile" --smoke-report "$RUNNER_TEMP/lite-$phase.json" "${extra[@]}" > "$log" 2>&1; then
+              cat "$log"
+              python3 -c 'import sys; s=open(sys.argv[1]).read(); print("::error title=Linux Lite native smoke::"+s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))' "$log"
+              exit 1
+            fi
+            cat "$log"
+          done
+          file=$(node -p 'require("./data/lite-release.json").linux.file')
+          node scripts/lite-release.cjs --record linux "desktop-lite/dist/$file" "$RUNNER_TEMP/lite-first.json" \
+            "$RUNNER_TEMP/lite-restart.json" desktop-lite/dist/LINUX-VERIFICATION.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lite-linux-package
+          path: |
+            desktop-lite/dist/*.deb
+            desktop-lite/dist/LINUX-VERIFICATION.json
+          if-no-files-found: error
+          retention-days: 30
+
+
   windows:
     needs: validate
     runs-on: windows-2022

@@ -62,6 +62,54 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  android:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: release
+        run: node scripts/app-release.cjs --github-output >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install Android SDK components
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"'
+      - name: Unit test and build the explicitly debug-signed beta
+        working-directory: android
+        run: |
+          if ! ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleDebugAndroidTest > "$RUNNER_TEMP/app-build.log" 2>&1; then
+            python3 -c 'import os; s="".join(open(os.path.join(os.environ["RUNNER_TEMP"],"app-build.log")).readlines()[-100:]); print("::error title=Android package::"+s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))'
+            exit 1
+          fi
+          tail -n 20 "$RUNNER_TEMP/app-build.log"
+      - name: Verify APK identity, version and public signing certificate
+        env:
+          APK_FILE: ${{ steps.release.outputs.android_file }}
+          APP_ID: ${{ steps.release.outputs.android_id }}
+          APP_CODE: ${{ steps.release.outputs.android_code }}
+          APP_VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir release
+          cp android/app/build/outputs/apk/debug/app-debug.apk "release/$APK_FILE"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "release/$APK_FILE" > release/ANDROID-VERIFICATION.txt
+          grep -F "package: name='$APP_ID' versionCode='$APP_CODE' versionName='$APP_VERSION'" release/ANDROID-VERIFICATION.txt
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "release/$APK_FILE" >> release/ANDROID-VERIFICATION.txt
+          grep -F 'CN=Android Debug' release/ANDROID-VERIFICATION.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chugc-release-android
+          path: release/*
+          if-no-files-found: error
+          retention-days: 30
+
+
   desktop:
     needs: validate
     strategy:
