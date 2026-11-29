@@ -1,17 +1,17 @@
-# CHUGC Study Portal 1.0.0-beta.4 — Android release-signed beta
+# CHUGC Study Portal 1.0.0-beta.5 — Android release-signed beta
 
 Android-এর প্রধান download এখন **স্থায়ী maintainer key দিয়ে release-signed, non-debuggable APK**। এটি এখনো sideloaded beta—কলেজের আনুষ্ঠানিক app, Play Store publication/certification বা security audit নয়। Signing-এর পরও Play Protect/unknown-source/installation warning আসতে পারে; security বন্ধ করবেন না।
 
 ## ডাউনলোড ও যাচাই
 
-- [Android release APK](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.4-android-signed/CHUGC-Study-Portal-1.0.0-beta.4-android-release.apk) — **13,306,639 bytes**, Android 6.0+ / Android System WebView।
-- [SHA256SUMS.txt](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.4-android-signed/SHA256SUMS.txt), [ANDROID-VERIFICATION.txt](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.4-android-signed/ANDROID-VERIFICATION.txt), [public certificate](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.4-android-signed/ANDROID-SIGNING-CERT.der), [BUILD-INFO.json](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.4-android-signed/BUILD-INFO.json)। Private key/password বা instrumentation APK প্রকাশ করা হয়নি।
-- Application ID: `bd.edu.chugc.studyportal`; version `1.0.0-beta.4`, versionCode `4`।
+- [Android release APK](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.5-android-signed/CHUGC-Study-Portal-1.0.0-beta.5-android-release.apk) — **13,306,639 bytes**, Android 6.0+ / Android System WebView।
+- [SHA256SUMS.txt](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.5-android-signed/SHA256SUMS.txt), [ANDROID-VERIFICATION.txt](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.5-android-signed/ANDROID-VERIFICATION.txt), [public certificate](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.5-android-signed/ANDROID-SIGNING-CERT.der), [BUILD-INFO.json](https://github.com/chugc/Web-Linked-Structure/releases/download/study-portal-v1.0.0-beta.5-android-signed/BUILD-INFO.json)। Private key/password বা instrumentation APK প্রকাশ করা হয়নি।
+- Application ID: `bd.edu.chugc.studyportal`; version `1.0.0-beta.5` (beta.4-এর versionCode `4`-এর পরের `5`), minSdk 23।
 
 APK SHA-256:
 
 ```text
-55963fa108c339be9499ba3fb14b6d001e8e6f34fc00fe5ee55e6a1c41f08c04
+05da6e85531239bd88857936970a344efda06a1203e64d2fb9e91c64f4a38a3c
 ```
 
 Public signing-certificate SHA-256 (file checksum নয়):
@@ -20,12 +20,12 @@ Public signing-certificate SHA-256 (file checksum নয়):
 b272f92a219ddaa5e9e3b9fc25a5a3d8544080e4bb381e0c7bbe858d301a8fc8
 ```
 
-APK hash সঠিক file bytes চেনে; certificate fingerprint signer চেনে। এই fingerprint **beta.2 signed release-এর সঙ্গে হুবহু একই**—অর্থাৎ একই backed-up key ব্যবহৃত হয়েছে, নতুন key তৈরি হয়নি। পরিচিত owner-controlled publication-এর fingerprint-এর সঙ্গে মিলিয়ে নিন—শুধু একই download-এর key/manifest পাওয়া নিজে থেকে owner identity-এর প্রমাণ নয়। Android SDK tools থাকলে `apksigner verify --verbose --print-certs <downloaded.apk>` দিয়ে signer যাচাই করা যায়। পরের signed release-এ একই স্থায়ী key রাখতে হবে।
+APK hash সঠিক file bytes চেনে; certificate fingerprint signer চেনে। এই fingerprint **beta.2 ও beta.4 signed release-ের সঙ্গে হুবহু একই**—অর্থাৎ একই backed-up key ব্যবহৃত হয়েছে, নতুন key তৈরি হয়নি। পরিচিত owner-controlled publication-এর fingerprint-এর সঙ্গে মিলিয়ে নিন—শুধু একই download-এর key/manifest পাওয়া নিজে থেকে owner identity-এর প্রমাণ নয়। Android SDK tools থাকলে `apksigner verify --verbose --print-certs <downloaded.apk>` দিয়ে signer যাচাই করা যায়। পরের signed release-এ একই স্থায়ী key রাখতে হবে।
 
 ## উৎস ও পরীক্ষার প্রমাণ
 
-- Exact source: [`ae3ecdbf492141acec47df8ae5e5a0084aae1e0e`](https://github.com/chugc/Web-Linked-Structure/commit/ae3ecdbf492141acec47df8ae5e5a0084aae1e0e)।
-- Producing workflow: [45788109714](https://github.com/chugc/Web-Linked-Structure/actions/runs/45788109714); `check`, `release-test`, `sign`, `install`, `draft` সব পাস। এটি আগের artifact থেকে metadata মেশানো নয়; ওই source/key দিয়ে পূর্ণ gated run-এর ফল।
+- Exact source: [`19169b80ea138b78d18e6e0ef0367eb2dc1fc96f`](https://github.com/chugc/Web-Linked-Structure/commit/19169b80ea138b78d18e6e0ef0367eb2dc1fc96f)।
+- Producing workflow: [46279373629](https://github.com/chugc/Web-Linked-Structure/actions/runs/46279373629); `check`, `release-test`, `sign`, `install`, `draft` সব পাস। এটি আগের artifact থেকে metadata মেশানো নয়; ওই source/key দিয়ে পূর্ণ gated run-এর ফল।
 - Unsigned non-debuggable release payload-এ disposable test key দিয়ে offline emulator instrumentation: বাংলা fonts/pages, tracker, তিন বিভাগের routine, ১৩০-question quiz ও mock/offline feedback। Production feedback test submission নয়।
 - Protected manual-main job: tested payload অপরিবর্তিত, expected persistent certificate pin, v1+v2 signatures, zip alignment, package/version এবং non-debuggable/non-testOnly manifest যাচাই। Tested unsigned APK-এর SHA-256 `08f5cccfe692d24715c490dd9ad3e02295c1822c6e4793408f90d40e560087d7`, signing-এর পর payload hash `f9e3d279d94fa3c883aebfaf185d7b769e30d112152f0a27f85536c999d175c4`।
 - Key-less job: **প্রকৃত signed APK** আবার verify করে offline install/launch এবং `run-as` debugging নিষিদ্ধ থাকা পরীক্ষা করেছে। এটি পূর্বের পূর্ণ payload instrumentation-এর বদলি নয়।
@@ -44,8 +44,8 @@ Bundled পেজ, বাংলা fonts, ১৩০ MCQ, তিন routine ও l
 সাধারণ সমস্যা [feedback form](https://chugc.bond/feedback.html)-এ পাঠানো যায়, GitHub account লাগে না; লেখা **এই রিপোর public Issue হবে**। ব্যক্তিগত তথ্য/security vulnerability নয়। পুরো সাইট/apps মিলিয়ে ঘণ্টায় পাঁচটি; queue-তে গ্রহণ মানেই Issue তখনই প্রকাশ নয়। Private security report: [একই owner-এর সক্রিয় security-only route](https://github.com/numb-netizen/Temp/security/advisories/new), এই project/version উল্লেখ করুন।
 
 - [সব platform-এর download page](https://chugc.bond/android-app.html)
-- [Windows/Linux Full beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)
-- [Windows/Linux Lite beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.4)
+- [Windows/Linux Full beta.5](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.5)
+- [Windows/Linux Lite beta.5](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.5)
 - [Windows ও Linux signing নির্দেশনা](https://github.com/chugc/Web-Linked-Structure/blob/main/docs/desktop-signing.md)
 
-এই Android signature Windows/Linux-কে sign করে না। Windows Full/Lite এখনো unsigned; Linux package-এ এই কাজের মাধ্যমে নতুন signature যোগ হয়নি। Lite-এর shared-library requirements ও download বনাম total-install-size/RAM caveat অপরিবর্তিত। নতুন **পৃথক** `study-portal-v1.0.0-beta.4-android-signed` prerelease; পুরোনো Full/Lite beta.1/beta.2/beta.3 tags, assets, hashes বা release notes overwrite করা হয়নি।
+এই Android signature Windows/Linux-কে sign করে না। Windows Full/Lite এখনো unsigned; Linux package-এ এই কাজের মাধ্যমে নতুন signature যোগ হয়নি। Lite-এর shared-library requirements ও download বনাম total-install-size/RAM caveat অপরিবর্তিত। নতুন **পৃথক** `study-portal-v1.0.0-beta.5-android-signed` prerelease; পুরোনো Full/Lite beta.1/beta.2/beta.3 tags, assets, hashes বা release notes overwrite করা হয়নি।
