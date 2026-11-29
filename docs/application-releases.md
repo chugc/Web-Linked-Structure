@@ -1,15 +1,15 @@
 # CHUGC Study Portal: Android, Windows ও Linux
 
-প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.4-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে [`study-portal-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)-এ (আগের `study-portal-v1.0.0-beta.2` অপরিবর্তিত); Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.bond/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
+প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.5-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.5-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে [`study-portal-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)-এ (আগের `study-portal-v1.0.0-beta.2` অপরিবর্তিত); Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.bond/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
 
 ## প্যাকেজ ও পরিচয়
 
 | Platform | Package | Application identity |
 | --- | --- | --- |
-| Android 6.0+ (প্রধান, signed) | `CHUGC-Study-Portal-1.0.0-beta.4-android-release.apk` | `bd.edu.chugc.studyportal` |
-| পুরোনো Android archive (debug) | `CHUGC-Study-Portal-1.0.0-beta.4-android-debug.apk` | একই ID, **ভিন্ন signing key** |
-| Windows 10/11 x64 | `CHUGC-Study-Portal-1.0.0-beta.4-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
-| Linux x86_64 | `CHUGC-Study-Portal-1.0.0-beta.4-linux-x86_64.AppImage` | executable `chugc-study-portal` |
+| Android 6.0+ (প্রধান, signed) | `CHUGC-Study-Portal-1.0.0-beta.5-android-release.apk` | `bd.edu.chugc.studyportal` |
+| পুরোনো Android archive (debug) | `CHUGC-Study-Portal-1.0.0-beta.5-android-debug.apk` | একই ID, **ভিন্ন signing key** |
+| Windows 10/11 x64 | `CHUGC-Study-Portal-1.0.0-beta.5-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
+| Linux x86_64 | `CHUGC-Study-Portal-1.0.0-beta.5-linux-x86_64.AppImage` | executable `chugc-study-portal` |
 
 Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hsc2027`-তেই আছে; installable application ID আলাদা। আগে ডাউনলোড করা Temp/HSC 2027 app overwrite হয় না। নতুন app, পুরোনো app, browser ও device-এর tracker আলাদা; automatic migration/sync নেই। পুরোনো তথ্য রাখতে পুরোনো app/data মুছবেন না। Tracker-এর বিদ্যমান `hsc2027:*` keys ও site-এর quiz/রুটিন অপরিবর্তিত।
 
@@ -45,7 +45,7 @@ Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hs
 ### ঐতিহাসিক Full/debug publisher-এর publication rules
 
 1. Draft-এর exact source SHA ও successful native/website/emulator runs যাচাই করুন। তিনটি filename, `SHA256SUMS.txt`, `BUILD-INFO.json`, `ANDROID-VERIFICATION.txt` এবং warnings review করুন।
-2. Explicit version tag দিয়ে draft publish করুন, যেমন `gh release edit study-portal-v1.0.0-beta.4 --draft=false --prerelease`। কোনো key/password এই command-এ লাগে না।
+2. Explicit version tag দিয়ে draft publish করুন, যেমন `gh release edit study-portal-v1.0.0-beta.5 --draft=false --prerelease`। কোনো key/password এই command-এ লাগে না।
 3. Release API-তে তিন binary asset-এর nonzero size/digest ও public URL আছে নিশ্চিত করুন; তারপর green-check PR merge করে site links deploy করুন। `/releases/latest` ব্যবহার করা হয় না, কারণ prerelease সেখানে নাও আসতে পারে।
 4. Pages deployment ও live download page যাচাই করুন। Site update করা আর নতুন native binary publish করা আলাদা কাজ।
 

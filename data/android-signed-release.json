@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "repository": "chugc/Web-Linked-Structure",
   "producingRepository": "chugc/Web-Linked-Structure",
-  "version": "1.0.0-beta.4",
-  "tag": "study-portal-v1.0.0-beta.4-android-signed",
-  "releaseId": 459169938,
-  "sourceCommit": "ae3ecdbf492141acec47df8ae5e5a0084aae1e0e",
-  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/45788109714",
-  "file": "CHUGC-Study-Portal-1.0.0-beta.4-android-release.apk",
+  "version": "1.0.0-beta.5",
+  "tag": "study-portal-v1.0.0-beta.5-android-signed",
+  "releaseId": 462459876,
+  "sourceCommit": "19169b80ea138b78d18e6e0ef0367eb2dc1fc96f",
+  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/46279373629",
+  "file": "CHUGC-Study-Portal-1.0.0-beta.5-android-release.apk",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
-    "versionCode": 4,
+    "versionCode": 5,
     "minSdk": 23,
     "debuggable": false,
     "debugSigned": false,
@@ -19,6 +19,11 @@
   "automaticProgressMigration": false,
   "assets": [
     {
+      "file": "CHUGC-Study-Portal-1.0.0-beta.5-android-release.apk",
+      "bytes": 13306639,
+      "sha256": "05da6e85531239bd88857936970a344efda06a1203e64d2fb9e91c64f4a38a3c"
+    },
+    {
       "file": "ANDROID-SIGNING-CERT.der",
       "bytes": 1251,
       "sha256": "b272f92a219ddaa5e9e3b9fc25a5a3d8544080e4bb381e0c7bbe858d301a8fc8"
@@ -26,22 +31,17 @@
     {
       "file": "ANDROID-VERIFICATION.txt",
       "bytes": 2349,
-      "sha256": "3cbb31ca8e13e41683388b53850137418f0167f5941c3e85eb72368ac827ec15"
+      "sha256": "2323512b58486acb8b48cd24cbdc4877dda9f34a1b32238a9016bc6e0f63b8dc"
     },
     {
       "file": "BUILD-INFO.json",
       "bytes": 1183,
-      "sha256": "0d9212029bf91d5706c11c648194bca6aa182682aafefb0459e9df3da06b731e"
-    },
-    {
-      "file": "CHUGC-Study-Portal-1.0.0-beta.4-android-release.apk",
-      "bytes": 13306639,
-      "sha256": "55963fa108c339be9499ba3fb14b6d001e8e6f34fc00fe5ee55e6a1c41f08c04"
+      "sha256": "33112868f0a15bdae2c119dfb2d41544edc3af81201f5434098fa00fbea41831"
     },
     {
       "file": "SHA256SUMS.txt",
       "bytes": 382,
-      "sha256": "c9c9c64f94e62ed3e25c459fca826d2d28b2fcc1b0a93770b57442bcd75238ff"
+      "sha256": "c20456962dbad22bf46a8116c7c0e31199add76fe8332a8f8b7dc49d358db1a9"
     }
   ]
 }
