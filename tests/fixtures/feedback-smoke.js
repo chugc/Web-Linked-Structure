@@ -39,10 +39,13 @@
         return new Response(JSON.stringify(mode === 202 ? {accepted:true} : {accepted:false, error: mode === 429 ? 'rate_limit' : 'test_only'}), {status: mode === 202 || mode === 429 ? 200 : mode, headers:{'content-type':'application/json'}});
       };
       fill(); send(); await settled();
-      check(status.textContent.indexOf('পাঠানো হয়েছে') >= 0 && form.elements.body.value === '', 'accepted response not handled');
+      check(status.textContent.indexOf('ধন্যবাদ') >= 0 && form.elements.body.value === '', 'accepted response not handled');
+      // The success sentence is "…পাঠানো হয়েছে।" while every failure message is
+      // "…পাঠানো হয়েছে কি না নিশ্চিত…", so match the thank-you tail only.
+      function reportedSuccess() { return status.textContent.indexOf('ধন্যবাদ') >= 0; }
       for (var value of [429, 400, 503, 'offline', 'invalid']) {
         mode = value; fill(); send(); await settled(); retained();
-        check(status.textContent.indexOf('পাঠানো হয়েছে') < 0, 'failure falsely reported success');
+        check(!reportedSuccess(), 'failure falsely reported success');
         if (mode === 429) check(status.textContent.indexOf('এক ঘণ্টা পরে') >= 0, 'quota message missing');
       }
       mode = 'pending'; fill(); var before = calls; send(); send();
