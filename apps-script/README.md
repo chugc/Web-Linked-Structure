@@ -36,7 +36,7 @@
 | ইমেইল (email) | ✕ | সঠিক হলে `replyTo` — সরাসরি উত্তর দেওয়া যায় |
 | website | ✕ | **লুকানো ফাঁদ** — মানুষ দেখে না, বট ভরে ফেলে |
 
-প্রতিটি মেইলে **সাইট URL** (`web.chugc.workers.dev`), **রিপো URL**
+প্রতিটি মেইলে **সাইট URL** (`chugc.bond`), **রিপো URL**
 (`github.com/chugc/Web-Linked-Structure`), পেজের path ও বাংলাদেশ সময় থাকে।
 
 **খরচ:** Google-এর ফ্রি কোটা (Gmail ~১০০ মেইল/দিন), **GitHub Actions ০ মিনিট**।

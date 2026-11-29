@@ -51,7 +51,7 @@ jobs:
         # anyway after the timeout: a stale-payload warning beats a silent skip.
         continue-on-error: true
         env:
-          SITE_ORIGIN: https://web.chugc.workers.dev
+          SITE_ORIGIN: https://chugc.bond
         run: |
           set -euo pipefail
           key_file="$(ls site | grep -E '^[a-f0-9]{32}\.txt$' | head -1)"

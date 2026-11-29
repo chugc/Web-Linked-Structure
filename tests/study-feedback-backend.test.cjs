@@ -13,7 +13,7 @@ const jwk = {...publicKey.export({format:'jwk'}), kid:'test', alg:'RS256'};
 const jwks = () => Response.json({keys:[jwk]});
 function claims() {
   const now = Math.floor(Date.now()/1000);
-  return {iss:'https://token.actions.githubusercontent.com', aud:'https://web.chugc.workers.dev/study-feedback-processor',
+  return {iss:'https://token.actions.githubusercontent.com', aud:'https://chugc.bond/study-feedback-processor',
     repository:'chugc/Web-Linked-Structure', ref:'refs/heads/main',
     workflow_ref:'chugc/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main',
     event_name:'schedule', iat:now, nbf:now-1, exp:now+300};
@@ -76,9 +76,9 @@ test('separate service reports quota/unavailable honestly without leaking intern
 });
 
 test('CHUGC CORS accepts only public and current native origins, never the unrelated legacy Lite server', async () => {
-  const allowed = ['https://web.chugc.workers.dev', 'https://chugc.cc.cd', 'https://hsc2027.de5.net', 'hscapp://site', 'http://127.0.0.1:19829'];
+  const allowed = ['https://chugc.bond', 'https://chugc.cc.cd', 'https://hsc2027.de5.net', 'hscapp://site', 'http://127.0.0.1:19829'];
   for (const origin of [...allowed, 'http://127.0.0.1:19828', 'http://localhost:19829', 'null',
-    'https://web.chugc.workers.dev.evil.example', 'http://web.chugc.workers.dev', 'https://evil.example']) {
+    'https://chugc.bond.evil.example', 'http://chugc.bond', 'https://evil.example']) {
     const response = await handle(new Request(root+'submit', {method:'OPTIONS', headers:{origin}}), env);
     assert.equal(response.status, 204);
     assert.equal(response.headers.get('access-control-allow-origin'), allowed.includes(origin) ? origin : null, origin);

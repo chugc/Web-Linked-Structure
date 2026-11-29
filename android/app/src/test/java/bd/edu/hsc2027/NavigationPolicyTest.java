@@ -10,7 +10,7 @@ public class NavigationPolicyTest {
     }
     @Test public void newPublicRootDoesNotChangeExistingOfflineStorage() {
         assertEquals("https://hsc2027.de5.net/", NavigationPolicy.HOME);
-        assertEquals("https://web.chugc.workers.dev/", NavigationPolicy.UPDATE_HOME);
+        assertEquals("https://chugc.bond/", NavigationPolicy.UPDATE_HOME);
         assertEquals(NavigationPolicy.Destination.EXTERNAL, NavigationPolicy.destination(NavigationPolicy.UPDATE_HOME));
         assertEquals(NavigationPolicy.Destination.EXTERNAL, NavigationPolicy.destination("https://chugc.eshiksaems.com/"));
     }

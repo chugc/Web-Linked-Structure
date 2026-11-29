@@ -72,7 +72,7 @@ class AssetServerTests(unittest.TestCase):
 
 class SiteUpdaterTests(unittest.TestCase):
     def test_verified_sync_reuses_unchanged_files_and_rejects_tampering(self):
-        self.assertEqual(UPDATE_ORIGIN, 'https://web.chugc.workers.dev/')
+        self.assertEqual(UPDATE_ORIGIN, 'https://chugc.bond/')
         for ok in ['index.html', 'assets/style.css', 'assets/fonts/OFL.txt']:
             self.assertTrue(is_safe_relative_path(ok))
         for bad in ['', '/index.html', '../secret', 'assets/../x', '.git/config', 'assets\\app.js', 'assets/']:

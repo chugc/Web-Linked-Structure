@@ -14,7 +14,7 @@ body:
     attributes:
       label: কোথায় সমস্যা?
       options:
-        - ওয়েবসাইট পেজ (web.chugc.workers.dev)
+        - ওয়েবসাইট পেজ (chugc.bond)
         - বাংলা / ICT MCQ
         - অধ্যায় ট্র্যাকার বা ফোকাস টাইমার
         - Android অ্যাপ

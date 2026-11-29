@@ -125,7 +125,27 @@ final class LocalSiteStore {
     }
 
     private static InputStream openRemote(String path) throws IOException {
-        HttpURLConnection conn = (HttpURLConnection) new URL(UPDATE_HOME + path).openConnection();
+        IOException last = null;
+        for (String origin : origins()) {
+            try {
+                return openRemoteFrom(origin, path);
+            } catch (IOException e) {
+                last = e; // Try the next origin we publish ourselves.
+            }
+        }
+        throw last != null ? last : new IOException("Update unavailable");
+    }
+
+    private static String[] origins() {
+        String[] fallbacks = NavigationPolicy.UPDATE_HOME_FALLBACKS;
+        String[] all = new String[fallbacks.length + 1];
+        all[0] = UPDATE_HOME;
+        System.arraycopy(fallbacks, 0, all, 1, fallbacks.length);
+        return all;
+    }
+
+    private static InputStream openRemoteFrom(String origin, String path) throws IOException {
+        HttpURLConnection conn = (HttpURLConnection) new URL(origin + path).openConnection();
         conn.setInstanceFollowRedirects(false); // Never move update downloads to another origin.
         conn.setConnectTimeout(8000); conn.setReadTimeout(12000);
         conn.setRequestProperty("Cache-Control", "no-cache");

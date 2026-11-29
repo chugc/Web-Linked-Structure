@@ -37,7 +37,7 @@ test('desktop packages a site snapshot and hardens the renderer', () => {
 });
 
 test('desktop online site updater verifies SHA-256 manifests, reuses unchanged files, and rejects tampering', async () => {
-  assert.equal(UPDATE_ORIGIN, 'https://web.chugc.workers.dev/');
+  assert.equal(UPDATE_ORIGIN, 'https://chugc.bond/');
   for (const ok of ['index.html', 'assets/app.js', 'assets/fonts/OFL.txt']) assert.equal(isSafeRelativePath(ok), true);
   for (const bad of ['', '/index.html', '../secret', 'assets/../x', '.env', 'assets\\app.js', 'assets/']) assert.equal(isSafeRelativePath(bad), false);
 

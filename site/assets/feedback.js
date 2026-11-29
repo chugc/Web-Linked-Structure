@@ -13,7 +13,7 @@
   // Deployed Apps Script web app (Deploy → Web app, Execute as: Me, Access: Anyone).
   var endpoint = 'https://script.google.com/macros/s/AKfycbw3tHCOgdv2brR87JVGsVRZuXZJgn1IpvnbTUnnEBWFLz_t72gqwdGFbe3HLa-LOe22/exec';
   // Every message says where it came from, so a shared mailbox stays readable.
-  var siteName = 'HSC 2027 স্টাডি পোর্টাল · https://web.chugc.workers.dev';
+  var siteName = 'HSC 2027 স্টাডি পোর্টাল · https://chugc.bond';
   var repoUrl = 'https://github.com/chugc/Web-Linked-Structure';
   form.addEventListener('submit', async function (event) {
     event.preventDefault();

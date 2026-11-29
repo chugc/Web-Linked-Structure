@@ -108,7 +108,7 @@ const {config, downloadUrl, signedAndroid, androidDownloadUrl, androidReleaseUrl
         page.waitForRequest(req => /\/macros\/s\/[^/]+\/exec$/.test(new URL(req.url()).pathname) && req.method() === 'POST'),
         page.locator('.feedback-form button').click()
       ]);
-      assert.deepEqual(request.postDataJSON(), {title:'ট্র্যাকারের সমস্যা', body:'পেজটি খোলে না & আমি সাহায্য চাই।', name:'', email:'', site:'HSC 2027 স্টাডি পোর্টাল · https://web.chugc.workers.dev', repo:'https://github.com/chugc/Web-Linked-Structure', page:'/feedback.html', website:''});
+      assert.deepEqual(request.postDataJSON(), {title:'ট্র্যাকারের সমস্যা', body:'পেজটি খোলে না & আমি সাহায্য চাই।', name:'', email:'', site:'HSC 2027 স্টাডি পোর্টাল · https://chugc.bond', repo:'https://github.com/chugc/Web-Linked-Structure', page:'/feedback.html', website:''});
       await page.getByRole('status').getByText('তোমার মতামত পাঠানো হয়েছে।', {exact:false}).waitFor();
       assert.equal(await page.locator('#feedback-body').inputValue(), '');
       await page.locator('.theme-toggle').click();

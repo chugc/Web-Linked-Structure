@@ -32,7 +32,7 @@ Do not run the app as root or turn off its browser sandbox.
 OFFLINE AND DATA + VERIFIED SITE SYNC (BETA.3)
 Bundled pages, Bengali fonts, three study plans, 130-question MCQ and chapter
 tracker work offline. Videos, external portals, WhatsApp and feedback need internet.
-When online, beta.3 checks https://web.chugc.workers.dev/offline-manifest.json and
+When online, beta.3 checks https://chugc.bond/offline-manifest.json and
 stages updated site pages only after verifying every file's size and SHA-256 hash;
 binary executables never auto-update.
 Progress is local to this Lite installation's separate profile. It does NOT migrate
@@ -46,7 +46,7 @@ The smaller download does not guarantee lower RAM use or a smaller total install
 when system dependencies are missing.
 
 FEEDBACK
-Use the in-app feedback page or https://web.chugc.workers.dev/feedback.html .
+Use the in-app feedback page or https://chugc.bond/feedback.html .
 Internet and JavaScript are required; no GitHub login is needed to submit. Your
 title/body will be PUBLIC Issues in chugc/Web-Linked-Structure. Do not include
 personal data, passwords or security vulnerabilities. The whole CHUGC site/apps
@@ -57,7 +57,7 @@ Security reports: https://github.com/numb-netizen/Temp/security/advisories/new
 
 Source, checksums and platform requirements:
 https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.4
-https://web.chugc.workers.dev/android-app.html#lite-download
+https://chugc.bond/android-app.html#lite-download
 
 Copyright (c) 2026 Chunarughat Government College HSC 2027 Study Portal contributors.
 All rights reserved for proprietary project materials; third-party SDK/font/system

@@ -21,7 +21,7 @@ This is an additive service in the existing Dabi project, not a new project:
 | Edge Function | `study-feedback` | `feedback` (unchanged) |
 | Private table / RPC | `study_feedback_queue` / `enqueue_study_feedback` | `feedback_queue` / `enqueue_feedback` (unchanged) |
 | Issue destination | `chugc/Web-Linked-Structure` | `numb-netizen/Temp` (unchanged) |
-| OIDC audience | `https://web.chugc.workers.dev/study-feedback-processor` | `https://hsc2027.de5.net/feedback-processor` (unchanged) |
+| OIDC audience | `https://chugc.bond/study-feedback-processor` | `https://hsc2027.de5.net/feedback-processor` (unchanged) |
 | Authorized workflow | `chugc/Web-Linked-Structure/.github/workflows/feedback-issues.yml@refs/heads/main` | `numb-netizen/Temp/.github/workflows/feedback-issues.yml@refs/heads/main` (unchanged) |
 
 Both services require GitHub's **verified RS256 signature**, exact issuer,
@@ -41,7 +41,7 @@ not edited by this change. Old records remain with their original owner.
 - A **separate serialized advisory lock** enforces five accepted CHUGC submissions
   per hour, globally across this site's browsers/apps. Temp keeps its own existing
   quota. This is limited abuse resistance, not a complete anti-spam system.
-- Exact CORS origins: `https://web.chugc.workers.dev`, Windows Lite virtual-host origin `https://chugc.cc.cd`, stable Android offline origin
+- Exact CORS origins: `https://chugc.bond`, Windows Lite virtual-host origin `https://chugc.cc.cd`, stable Android offline origin
   `https://hsc2027.de5.net`, `hscapp://site`, and
   current Linux Lite `http://127.0.0.1:19829`. No wildcard or arbitrary preview host.
   CORS is a browser policy, not authentication for the anonymous submit API.

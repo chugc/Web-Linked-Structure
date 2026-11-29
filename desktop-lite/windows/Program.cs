@@ -23,8 +23,18 @@ namespace ChugcLite
         // WebView2 maps this host to the local site directory, preserving existing localStorage.
         public const string Host = "chugc.cc.cd";
         public const string Origin = "https://chugc.cc.cd/";
-        public const string UpdateOrigin = "https://web.chugc.workers.dev/";
+        // chugc.bond is canonical; the previous host stays acceptable so an older
+        // build still syncs after the old address starts redirecting.
+        public const string UpdateOrigin = "https://chugc.bond/";
+        public static readonly string[] UpdateFallbackOrigins = { "https://web.chugc.workers.dev/" };
         public const string Feedback = "https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit";
+
+        // The site synchroniser may only read from an origin we publish ourselves.
+        public static bool IsAcceptedOrigin(string text) =>
+            Uri.TryCreate(text, UriKind.Absolute, out var uri)
+            && uri.Scheme == "https"
+            && new[] { UpdateOrigin }.Concat(UpdateFallbackOrigins).Any(o =>
+                   string.Equals(uri.GetLeftPart(UriPartial.Authority) + "/", o, StringComparison.Ordinal));
 
         public static bool IsInternal(string text) => Uri.TryCreate(text, UriKind.Absolute, out var uri)
             && uri.Scheme == "https" && uri.Host == Host && uri.Port == 443 && string.IsNullOrEmpty(uri.UserInfo);
@@ -231,7 +241,7 @@ namespace ChugcLite
 
         static byte[] FetchBytes(string url, int maxBytes)
         {
-            if (!url.StartsWith(Program.UpdateOrigin, StringComparison.Ordinal)) throw new Exception("Non-canonical update URL");
+            if (!Program.IsAcceptedOrigin(url)) throw new Exception("Non-canonical update URL");
             var req = (HttpWebRequest)WebRequest.Create(url);
             req.Method = "GET";
             req.AllowAutoRedirect = false;

@@ -9,7 +9,9 @@ final class NavigationPolicy {
     // Stable offline WebView origin: changing this would orphan existing tracker storage.
     static final String HOME = "https://hsc2027.de5.net/";
     // Downloads use the current public root, not the historical storage origin above.
-    static final String UPDATE_HOME = "https://web.chugc.workers.dev/";
+    static final String UPDATE_HOME = "https://chugc.bond/";
+    // The previous public root stays readable so an installed build keeps syncing.
+    static final String[] UPDATE_HOME_FALLBACKS = { "https://web.chugc.workers.dev/" };
     enum Destination { INTERNAL, EXTERNAL, BLOCKED }
 
     static Destination destination(String value) {
