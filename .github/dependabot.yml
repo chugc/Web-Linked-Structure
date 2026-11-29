@@ -38,3 +38,9 @@ updates:
     open-pull-requests-limit: 3
     commit-message:
       prefix: "deps(android)"
+    ignore:
+      # AGP 8.7.3 does not support Gradle 9: a wrapper bump to 9.9.2 was merged and
+      # made the Android build fail intermittently. The two must move together.
+      - dependency-name: "gradle-wrapper"
+        update-types:
+          - "version-update:semver-major"
