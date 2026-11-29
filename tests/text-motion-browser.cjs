@@ -45,7 +45,11 @@ async function settle(page) {
         assert.equal(initial.filter(effect=>effect.classes.includes('hero-title-')).length,3);
         assert.ok(initial.some(effect=>effect.classes==='sub'));
       }
-      assert.equal(await page.locator('.hero-title>span').count(),3,'Bengali words/conjuncts are not split into glyph spans');
+      // The animated words stay three spans; any extra span is the visually hidden
+      // college prefix that names the site, and it must carry no text-motion class.
+      assert.equal(await page.locator('.hero-title>span:not(.sr-only)').count(),3,'Bengali words/conjuncts are not split into glyph spans');
+      assert.equal(await page.locator('.hero-title>span.sr-only').count(),1,'the h1 names the college in a hidden prefix');
+      assert.equal(await page.locator('.hero-title>span.sr-only[class*="hero-title-"]').count(),0,'the hidden prefix never joins the animation');
       await page.locator('#college-online').evaluate(node=>node.scrollIntoView({behavior:'instant',block:'center'}));
       await page.waitForFunction(count=>window.textEntranceLog.length>count,initial.length);await settle(page);
       if (!lite) assert.ok(await page.evaluate(()=>window.textEntranceNodes.some(node=>node.matches('.college-portal h3'))));

@@ -49,7 +49,25 @@ test('home Website structured data is valid, accurate, and references the canoni
   const data=JSON.parse(tags[0][1]);
   assert.equal(data['@context'],'https://schema.org'); assert.equal(data['@type'],'WebSite');
   assert.equal(data.url,base+'/'); assert.equal(data.inLanguage,'bn');
-  assert.ok(data.name.includes('HSC 2027'));
+  // The searched name is the college itself; the HSC 2027 wording is an alternate.
+  assert.equal(data.name, 'চুনারুঘাট সরকারি কলেজ');
+  assert.ok(data.alternateName.some(n => n.includes('HSC 2027')), 'the HSC 2027 wording stays as an alternate');
+});
+
+test('every site-name signal on the homepage names the college, so Google has one answer', () => {
+  const html = read('index.html');
+  const siteName = /<meta property="og:site_name" content="([^"]*)"/.exec(html);
+  const website = JSON.parse(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"WebSite".*?)<\/script>/.exec(html)[1]);
+  assert.equal(siteName[1], website.name, 'og:site_name and WebSite name must be identical');
+  assert.equal(website.name, 'চুনারুঘাট সরকারি কলেজ');
+  // Google also reads the homepage heading; the college must be named there.
+  const h1 = /<h1 class="hero-title">([\s\S]*?)<\/h1>/.exec(html)[1];
+  assert.ok(h1.includes('চুনারুঘাট সরকারি কলেজ'), 'the h1 names the college');
+  // One name per site: no other page may claim a different site name.
+  for (const file of fs.readdirSync(site).filter(n => n.endsWith('.html') && !n.startsWith('google'))) {
+    const other = /<meta property="og:site_name" content="([^"]*)"/.exec(read(file));
+    if (other) assert.equal(other[1], website.name, `${file} disagrees about the site name`);
+  }
 });
 
 test('all indexable pages can be discovered through ordinary links from the homepage', () => {

@@ -97,5 +97,5 @@ test('home page title leads with the searched name instead of the word "হো�
   assert.match(html, /<title>HSC 2027 স্টাডি প্ল্যাটফর্ম — চুনারুঘাট সরকারি কলেজ, হবিগঞ্জ<\/title>/);
   assert.match(html, /name="description" content="[^"]*Chunarughat Government College, Habiganj[^"]*"/);
   const site = JSON.parse(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"WebSite".*?)<\/script>/.exec(html)[1]);
-  assert.ok(site.alternateName.includes('HSC 2027 Chunarughat Government College'));
+  assert.ok(site.alternateName.includes('Chunarughat Government College'));
 });
