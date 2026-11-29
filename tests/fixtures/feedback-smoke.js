@@ -21,8 +21,11 @@
     function retained() { check(form.elements.body.value.indexOf('শুধু বিচ্ছিন্ন') === 0, 'failed submit erased text'); }
     try {
       check(form && status && button && !button.disabled, 'bundled feedback form is not ready');
-      check(document.querySelector('.feedback-next a').href === 'https://github.com/chugc/Web-Linked-Structure/issues', 'wrong public issue destination');
-      check(document.querySelector('.feedback-security a').href === 'https://github.com/numb-netizen/Temp/security/advisories/new', 'wrong private security destination');
+      // One channel only: no public Issue link and no separate advisory route.
+      check(!document.querySelector('.feedback-next'), 'public Issue link must not be bundled');
+      check(!document.querySelector('.feedback-security'), 'advisory route must not be bundled');
+      check(!document.querySelector('a[href*="security/advisories"]'), 'no advisory anchor is bundled');
+      check(!document.querySelector('a[href*="/issues"]'), 'no Issue anchor is bundled');
       // All harnesses deny this one real outbound request BEFORE it can leave.
       fill(); send(); await settled(); retained();
       check(status.textContent.indexOf('নিশ্চিত হওয়া যায়নি') >= 0, 'offline request falsely reported success');
