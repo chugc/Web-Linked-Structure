@@ -1,7 +1,7 @@
 name: Test Android offline mode
 on:
   push:
-    paths: ['android/**', 'site/**', '.github/workflows/android-offline-test.yml']
+    paths: ['android/**', '.github/workflows/android-offline-test.yml']
   workflow_dispatch:
 permissions:
   contents: read

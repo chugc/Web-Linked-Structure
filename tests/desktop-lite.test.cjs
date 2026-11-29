@@ -72,7 +72,7 @@ test('Lite CI checks both real packages before an explicitly requested draft and
   const ci = read('.github/workflows/desktop-lite.yml');
   for (const text of ['tests/*lite*', 'data/lite-release.json', 'needs: [validate, linux, windows]', 'inputs.prepare_release',
     '--verify-linux', 'windows/test-package.ps1', 'lite-first.json', 'lite-restart.json', 'node scripts/lite-release.cjs --prepare release',
-    '--draft --prerelease', 'refusing to overwrite', 'git ls-remote --tags origin', 'node scripts/check-feedback-service.cjs']) assert.ok(ci.includes(text), text);
+    '--draft --prerelease', 'refusing to overwrite', 'git ls-remote --tags origin']) assert.ok(ci.includes(text), text);
   assert.doesNotMatch(ci, /--clobber|--draft=false|publish_beta|pull_request_target|secrets\.|DISABLE_SANDBOX/);
   assert.equal(fs.existsSync(path.join(root, '.github/workflows/desktop-lite-publish.yml')), false);
   const attributes = read('.gitattributes');

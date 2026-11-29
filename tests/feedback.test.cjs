@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const site = path.join(__dirname, '../site');
+const root = path.join(__dirname, '..');
 const read = p => fs.readFileSync(path.join(site,p), 'utf8');
 test('feedback stays out of navigation, with a prominent in-flow home invitation and footer links', () => {
   const files = fs.readdirSync(site).filter(n => n.endsWith('.html') && n !== 'googleb7da7b15e33059e0.html');
@@ -41,14 +42,22 @@ test('security policy routes sensitive reports privately and ordinary reports pu
 });
 
 
-test('ordinary feedback is this repo only, while the enabled private-security fallback stays explicit', () => {
+test('ordinary feedback goes straight to the owner Gmail through Apps Script, with no CI job in between', () => {
   const html = read('feedback.html'), js = read('assets/feedback.js');
-  for (const suffix of ['issues', 'issues/new']) assert.ok(html.includes('https://github.com/chugc/Web-Linked-Structure/' + suffix));
-  assert.doesNotMatch(html, /numb-netizen\/(?:Temp|Web-Linked-Structure)\/issues/);
+  // The private-security fallback stays explicit and separate.
   assert.ok(html.includes('https://github.com/numb-netizen/Temp/security/advisories/new'));
-  assert.ok(html.includes('সক্রিয় Temp'));
-  assert.ok(js.includes('/functions/v1/study-feedback/submit'));
-  assert.doesNotMatch(js, /functions\/v1\/feedback\/submit|GITHUB_TOKEN|SERVICE_ROLE_KEY/);
-  for (const token of ["credentials:'omit'", "redirect:'error'", '15000', 'button.disabled', 'form.reset()']) assert.ok(js.includes(token), token);
-  assert.match(html, /assets\/feedback\.js\?v=3/);
+  assert.ok(html.includes('আগের সক্রিয় Temp পথে'), 'private-security fallback stays explicit');
+  // Delivery is a Google Apps Script web app: no Supabase, no token, no GitHub Actions cron.
+  assert.ok(js.includes('APPS_SCRIPT_EXEC_URL'), 'the deployed /exec URL is the only endpoint placeholder');
+  assert.doesNotMatch(js, /supabase|functions\/v1\/|GITHUB_TOKEN|SERVICE_ROLE_KEY|Authorization/);
+  assert.ok(js.includes("'Content-Type':'text/plain;charset=utf-8'"), 'simple CORS request, no preflight');
+  for (const token of ["credentials:'omit'", '15000', 'button.disabled', 'form.reset()', "error === 'rate_limit'"]) assert.ok(js.includes(token), token);
+  assert.match(html, /assets\/feedback\.js\?v=4/);
+  // The expensive cron plus its OIDC bridge are gone.
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/feedback-issues.yml')), false, 'no per-hour feedback cron');
+  const mailer = fs.readFileSync(path.join(root, 'apps-script/feedback-mailer.gs'), 'utf8');
+  assert.match(mailer, /Session\.getEffectiveUser\(\)\.getEmail\(\)/, 'the recipient is the script owner, never a literal address');
+  assert.doesNotMatch(mailer, /[\w.+-]+@(?:gmail|yahoo|outlook)\./, 'no personal address is committed');
+  assert.match(mailer, /MAX_PER_HOUR = 20/);
+  assert.match(mailer, /if \(data\.website\) return reply\(\{accepted: true\}\)/, 'bot trap');
 });

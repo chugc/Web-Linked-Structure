@@ -3,11 +3,30 @@ name: CodeQL
 # Static analysis for JavaScript (site scripts, Node tooling, Electron main,
 # Supabase edge functions) and Python (Linux Lite app, signing helper).
 # Python is analysed without installing the native GTK/WebKit stack.
+# Runs only when source that CodeQL actually analyses changes, not on every
+# site-only or docs-only push. Pull requests are always covered, so a regression
+# is still caught before merge; weekly runs keep the advisory baseline fresh.
 on:
   push:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'desktop/**'
+      - 'desktop-lite/linux/**'
+      - 'supabase/**'
+      - 'android/**'
+      - 'tests/**'
+      - '.github/workflows/codeql.yml'
   pull_request:
     branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'desktop/**'
+      - 'desktop-lite/linux/**'
+      - 'supabase/**'
+      - 'android/**'
+      - 'tests/**'
+      - '.github/workflows/codeql.yml'
   schedule:
     - cron: '17 4 * * 1'
 

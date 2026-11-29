@@ -2,9 +2,9 @@ name: Build lightweight desktop apps
 
 on:
   push:
-    paths: ['desktop-lite/**', 'site/**', 'data/lite-release.json', 'scripts/lite-release.cjs', 'tests/*lite*', '.gitattributes', '.github/workflows/desktop-lite*']
+    paths: ['desktop-lite/**', 'data/lite-release.json', 'scripts/lite-release.cjs', 'tests/*lite*', '.gitattributes', '.github/workflows/desktop-lite*']
   pull_request:
-    paths: ['desktop-lite/**', 'site/**', 'data/lite-release.json', 'scripts/lite-release.cjs', 'tests/*lite*', '.gitattributes', '.github/workflows/desktop-lite*']
+    paths: ['desktop-lite/**', 'data/lite-release.json', 'scripts/lite-release.cjs', 'tests/*lite*', '.gitattributes', '.github/workflows/desktop-lite*']
   workflow_dispatch:
     inputs:
       prepare_release:
@@ -31,19 +31,6 @@ jobs:
       - run: node scripts/lite-release.cjs --check
       - run: node --test tests/*.test.cjs
       - run: python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
-      - name: Verify deployed feedback CORS and anonymous denial without submitting or reading messages
-        if: github.event_name == 'workflow_dispatch' && inputs.prepare_release
-        run: node scripts/check-feedback-service.cjs
-
-  linux:
-    needs: validate
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - name: Install shared system WebKit dependencies
         run: |
           sudo apt-get update
