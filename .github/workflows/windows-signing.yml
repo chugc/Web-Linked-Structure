@@ -19,10 +19,10 @@ jobs:
       run:
         working-directory: desktop
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -51,7 +51,7 @@ jobs:
         run: |
           $p = Start-Process -FilePath 'dist-signed/win-unpacked/CHUGC Study Portal.exe' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Signed app test failed: $($p.ExitCode)" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: HSC-2027-Windows-signed
           path: desktop/dist-signed/*.exe
@@ -64,8 +64,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: HSC-2027-Windows-signed
           path: release

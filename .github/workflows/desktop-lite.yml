@@ -24,8 +24,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - run: node scripts/lite-release.cjs --check
@@ -72,7 +72,7 @@ jobs:
           file=$(node -p 'require("./data/lite-release.json").linux.file')
           node scripts/lite-release.cjs --record linux "desktop-lite/dist/$file" "$RUNNER_TEMP/lite-first.json" \
             "$RUNNER_TEMP/lite-restart.json" desktop-lite/dist/LINUX-VERIFICATION.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: lite-linux-package
           path: |
@@ -86,8 +86,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install shared system WebKit dependencies
@@ -131,7 +131,7 @@ jobs:
           file=$(node -p 'require("./data/lite-release.json").linux.file')
           node scripts/lite-release.cjs --record linux "desktop-lite/dist/$file" "$RUNNER_TEMP/lite-first.json" \
             "$RUNNER_TEMP/lite-restart.json" desktop-lite/dist/LINUX-VERIFICATION.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: lite-linux-package
           path: |
@@ -146,11 +146,11 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
       - name: Build a framework-dependent .NET Framework 4.8 app, not a runtime bundle
@@ -159,7 +159,7 @@ jobs:
       - name: Extract the actual ZIP and test offline quiz, routines and restart persistence
         shell: pwsh
         run: desktop-lite/windows/test-package.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: lite-windows-package
           path: |
@@ -177,13 +177,13 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - id: release
         run: node scripts/lite-release.cjs --github-output >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           pattern: lite-*-package
           path: release
