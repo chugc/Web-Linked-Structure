@@ -98,8 +98,8 @@ jobs:
           apk=$(find android/app/build/outputs/apk -name '*.apk' -type f ! -path '*/androidTest/*' | sort | head -n 1)
           echo "candidates:"; find android/app/build/outputs/apk -name '*.apk' ! -path '*/androidTest/*'
           test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
-          test -n "$apk" || { echo '::error title=Android package::no debug APK was produced'; exit 1; }
-          echo "packaging $apk"
+          test -n "$APK_FILE" || { echo '::error title=Android package::APK_FILE output is empty'; exit 1; }
+          echo "packaging $apk as $APK_FILE"
           mkdir release
           cp "$apk" "release/$APK_FILE"
           # aapt (v1) can refuse a perfectly good APK with "no AndroidManifest.xml found";
