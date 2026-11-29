@@ -63,7 +63,7 @@ test('Bengali fonts, their redistribution license and interface assets ship in t
 
 test('the light-first design retains keyboard focus, no-script navigation and responsive reading layouts', () => {
   const css = read('assets/style.css');
-  for (const required of ['color-scheme:light','--header-height:108px','focus-visible','.skip-link:focus','html:not([data-js="true"]) .links','@media(max-width:760px)','@media(max-width:350px)','prefers-reduced-motion:reduce']) assert.ok(css.includes(required), required);
+  for (const required of ['color-scheme:light','--header-height:calc(76px + var(--topbar-h))','focus-visible','.skip-link:focus','html:not([data-js="true"]) .links','@media(max-width:760px)','@media(max-width:350px)','prefers-reduced-motion:reduce']) assert.ok(css.includes(required), required);
   for (const file of ['teachers.css','student-group.css','college-details.css','android-download.css']) {
     const pageCSS = read('assets/' + file);
     assert.ok(pageCSS.includes('var(--header-height)'), file);

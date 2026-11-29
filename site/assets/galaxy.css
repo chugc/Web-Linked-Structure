@@ -46,10 +46,10 @@ footer{border-top-color:#789b99}
 /* The uploaded building fills the hero. Overlays grade it to deep green/sky blue.
    No artificial building, photo window, orbit frame or cropped image card. */
 .hero{--text:#f1f6f4;--muted:#c9dcda;--green2:#b8eddd;--green:#367969;--panel:#112e38;--line:#577e7f;--accent-soft:#1b4749;--button:#d4eee4;--button-ink:#133c35;background:#071f29;padding-top:171px;border-bottom-color:#486967;isolation:isolate}
-.campus-backdrop{position:absolute;inset:108px 0 0;background:#183a3f url("college-campus.webp") center 43%/cover no-repeat;filter:saturate(.79) brightness(.94);z-index:0}
+.campus-backdrop{position:absolute;inset:var(--header-height) 0 0;background:#183a3f url("college-campus.webp") center 43%/cover no-repeat;filter:saturate(.79) brightness(.94);z-index:0}
 .hero::before{inset:0;z-index:1;opacity:1!important;background:linear-gradient(90deg,#061e28f5 0%,#061e28ed 23%,#061e28c2 42%,#061e284d 69%,#061e2838 100%),linear-gradient(0deg,#071f29 0%,#071f29bd 17%,#071f2900 65%,#071f2933 100%)}
 /* Grade decorations beneath the photo overlay so bright stars cannot wash out reading text. */
-.hero-galaxy{position:absolute;inset:108px 0 0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-galaxy{position:absolute;inset:var(--header-height) 0 0;overflow:hidden;pointer-events:none;z-index:0}
 .hero-galaxy .galaxy-stars{opacity:.65;background-image:radial-gradient(1px 1px at 18px 26px,#e8fff4 95%,transparent),radial-gradient(1px 1px at 102px 170px,#d0eaff 95%,transparent),radial-gradient(1.5px 1.5px at 250px 85px,#f2e6bd 95%,transparent);animation-duration:38s}
 .hero-galaxy .galaxy-nebula{opacity:.45;width:78%;height:100%;min-width:360px}
 .hero-galaxy .galaxy-nebula--violet{left:-32%;top:10%;background:radial-gradient(ellipse,#30857680,transparent 68%)}
@@ -133,9 +133,9 @@ footer{border-top-color:#789b99}
 @media(max-width:1000px){.hero-grid{gap:32px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.hero h1{font-size:43px}.hero p.sub{font-size:15px}.hero .countdown-body{padding:16px}.hero .cd-cell b{font-size:27px}.countdown-context{gap:10px}.hero .countdown-source,.countdown-context p{font-size:10px}}
 @media(max-width:760px){
   .hero{padding-top:315px}
-  .campus-backdrop{top:76px;bottom:auto;height:330px;background-position:50% 40%;filter:saturate(.85) brightness(.95)}
+  .campus-backdrop{top:var(--header-height);bottom:auto;height:330px;background-position:50% 40%;filter:saturate(.85) brightness(.95)}
   .hero::before{background:linear-gradient(180deg,#071f290d 76px,#071f2926 168px,#071f29c7 303px,#071f29 407px)}
-  .hero-galaxy{inset:76px 0 0}
+  .hero-galaxy{inset:var(--header-height) 0 0}
   .campus-place{top:98px;right:18px;font-size:10px;padding:8px 12px;gap:8px}
   .campus-place .icon{width:14px;height:14px}
   .hero-grid{grid-template-columns:minmax(0,1fr);min-height:0;gap:30px;padding-bottom:34px}
