@@ -259,13 +259,11 @@ Build: Windows-এ `pwsh desktop-lite/windows/build.ps1`; Linux-এ `desktop-lit
 
 ### মতামত ও নিরাপত্তা রিপোর্ট
 
-হোমপেজের **মতামত জানাও** অংশ বা পেজের ফুটার থেকে সাইট ও Full/Lite অ্যাপের ফর্ম খোলে। GitHub লগইন ছাড়াই বিষয়/বিবরণ পাঠানো যায়; গ্রহণের নিশ্চিত বার্তা মানে Dabi-র নতুন private `study_feedback_queue`-তে রাখা হয়েছে, Issue তখনই তৈরি হয়ে গেছে নয়। এই রিপোর নির্দিষ্ট main workflow প্রায় **১৫ মিনিট অন্তর** সর্বোচ্চ পাঁচটি pending item এই রিপোর [প্রকাশ্য Issue](https://github.com/chugc/Web-Linked-Structure/issues)-এ দেয়; GitHub-এর বিলম্ব/নিষ্ক্রিয়তায় বেশি সময় লাগতে পারে। ইন্টারনেট ও JavaScript লাগে; no-JS fallback-এ GitHub login প্রয়োজন।
+হোমপেজের **মতামত জানাও** অংশ বা পেজের ফুটার থেকে সাইট ও Full/Lite অ্যাপের ফর্ম খোলে। GitHub অ্যাকাউন্ট ছাড়াই লেখা পাঠানো যায়, আর সেটা **সরাসরি সাইট পরিচালকের ইমেইলে** পৌঁছায় — কোনো প্রকাশ্য Issue, কোনো ডেটাবেস বা কোনো GitHub Actions job নয়। ফর্মে বিষয় ও মতামত বাধ্যতামূলক; নাম ও ইমেইল ঐচ্ছিক (ইমেইল দিলে Reply দিয়ে উত্তর দেওয়া যায়)। ইন্টারনেট ও JavaScript লাগে; স্প্যাম ঠেকাতে ঘণ্টায় সর্বোচ্চ **২০টি** গ্রহণ করা হয়।
 
-Issue **সবার জন্য প্রকাশ্য**—ফোন/রোল/পাসওয়ার্ড/ব্যক্তিগত তথ্য বা নিরাপত্তার দুর্বলতা লিখবেন না। পুরো CHUGC সাইট ও অ্যাপ মিলিয়ে ঘণ্টায় সর্বোচ্চ **৫টি** গ্রহণ হয়; এটি সম্পূর্ণ anti-spam নয়। ব্যর্থতা/429-এ লেখা থাকে, pending অবস্থায় duplicate submit বন্ধ, আর পাঠানোর সময় লেখা বদলালে success-এও নতুন লেখা মুছে না। সংযোগ বিচ্ছিন্ন হলে গৃহীত হয়েছে কি না অনিশ্চিত হতে পারে; form আবার পাঠালে duplicate হতে পারে। Worker-এর stable UUID marker প্রকাশের পরে mark ব্যর্থ হলেও পুনরায় Issue তৈরি কমায়।
+প্রেরণ একমাত্র **Google Apps Script** web app দিয়ে হয় (`apps-script/feedback-mailer.gs`) — প্রাপকের ঠিকানা কোডে নেই, স্ক্রিপ্টের মালিককেই বোঝায়। সেটআপ ও রক্ষণাবেক্ষণ: [apps-script/README.md](apps-script/README.md)। আগের Supabase queue, OIDC bridge ও প্রতি ঘণ্টায় ৪ বার চলা `feedback-issues.yml` অপ্রয়োজনীয় হয়ে সরানো হয়েছে — এতে মাসে ~২৮৮০ Actions রান বাঁচে।
 
-নতুন endpoint `study-feedback`, queue/RPC, advisory lock, OIDC audience ও repo-scoped worker **Temp-এর পুরোনো service থেকে আলাদা**। শুধু এই রিপোর যাচাইকৃত signed main workflow নতুন private queue পড়তে/mark করতে পারে; anon/authenticated নয়। GitHub token browser বা Supabase-এ যায় না। Temp-এর function/queue/worker/পুরোনো records অপরিবর্তিত; পুরোনো beta.1 bundled form এখনও পুরোনো পথ ব্যবহার করতে পারে। নতুন নিজস্ব feedback-এর জন্য **Full/Lite beta.2** বা বর্তমান সাইট ব্যবহার করুন; আগের release assets overwrite হয়নি। Tracker/quiz উত্তর সংগ্রহ করা হয় না; queue retention/অপব্যবহার owner-কে পর্যবেক্ষণ করতে হয়।
-
-নিরাপত্তার দুর্বলতা পাবলিক ফর্ম/Issue নয়, [আগের সক্রিয় private vulnerability report](https://github.com/numb-netizen/Temp/security/advisories/new)-এ জানান (GitHub login প্রয়োজন)। [SECURITY.md](SECURITY.md), [feedback architecture/deployment/validation](docs/feedback-worker.md)-এ privacy, exact OIDC, পৃথক cron, native mock/offline পরীক্ষা ও পুরোনো duplicate-workflow repair-এর ইতিহাস আছে। পরীক্ষার জন্য production feedback/Issue তৈরি করা হয় না।
+নিরাপত্তার দুর্বলতাও **একই ফর্মে** জানান: লেখা ব্যক্তিগতভাবে যায়, প্রকাশ্যে নয়। [SECURITY.md](SECURITY.md)-এ পূর্ণ নীতি আছে।
 
 ## ⚠️ ব্যবহারের অনুমতি — কঠোর নিষেধাজ্ঞা
 
