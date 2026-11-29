@@ -8,9 +8,9 @@
 
 - `data/bangla-mcq.json` একমাত্র মূল প্রশ্নসেট। `sources`-এ সংযুক্তির আসল filename, পৃষ্ঠাসংখ্যা, সমন্বিত শুরুর পৃষ্ঠা ও SHA-256 আছে।
 - `reference.pdfPage` খণ্ডটির স্থানীয় পৃষ্ঠা; `scanPage` ছয় খণ্ডের ১–১০৬ ক্রম। **কোনোটিই মূল বইয়ের মুদ্রিত পৃষ্ঠা নয়।** খণ্ডগুলোর সমন্বিত সীমা: ১–২০ / ২১–৪০ / ৪১–৬০ / ৬১–৮০ / ৮১–৯৩ / ৯৪–১০৬।
-- AI-রচিত প্রশ্নের page reference শুধু আলোচিত অধ্যায়ের বিষয়ভিত্তি, উৎসে ওই প্রশ্নটি আছে এমন দাবি নয়। UI, শিট ও CSV-তে নতুন প্রশ্ন আলাদা চিহ্নিত।
+- নতুন অনুশীলন প্রশ্নের page reference শুধু আলোচিত অধ্যায়ের বিষয়ভিত্তি, উৎসে ওই প্রশ্নটি আছে এমন দাবি নয়। UI, শিট ও CSV-তে নতুন প্রশ্ন আলাদা চিহ্নিত।
 - মূল PDF, OCR cache বা স্ক্যানের ছবি সাইটে পুনঃপ্রকাশ করা হয়নি। এটি পূর্ণ প্রতিলিপি, পূর্ণ পাঠ্যসূচি, বোর্ড-অনুমোদিত পরীক্ষা বা কমন পড়ার নিশ্চয়তা নয়। প্রকাশক/বোর্ড/কলেজের অনুমোদনও দাবি করা হয়নি।
-- অটোমেটেড পরীক্ষা উত্তরসূচির কাঠামো ও শাফলিং যাচাই করে, শিক্ষাগত নির্ভুলতার স্বাধীন নিশ্চয়তা দেয় না। পাঠ্যবই ও শিক্ষক-নির্দেশনা দিয়ে মিলিয়ে নিতে হবে। অসংগতি থাকলে প্রশ্নের ID দিয়ে বিদ্যমান feedback পেজে জানানো যায়।
+- অটোমেটেড পরীক্ষা উত্তরসূচির কাঠামো ও ক্রম যাচাই করে, শিক্ষাগত নির্ভুলতার স্বাধীন নিশ্চয়তা দেয় না। পাঠ্যবই ও শিক্ষক-নির্দেশনা দিয়ে মিলিয়ে নিতে হবে। অসংগতি থাকলে প্রশ্নের ID দিয়ে বিদ্যমান feedback পেজে জানানো যায়।
 
 ## এক উৎস থেকে সাইট ও শিট
 
@@ -32,8 +32,8 @@ Google Sheet: [HSC ২০২৭ · বাংলা ১ম পত্র · MCQ �
 
 ## টেস্টের আচরণ
 
-- অধ্যায় ও origin filter; ৫/১০/২০/৩০ প্রশ্ন (pool ছোট হলে যত আছে); unlimited বা ৫/১০/২০/৩০ মিনিট। প্রশ্ন/বিকল্প দুটোই শাফল হয়, সঠিক উত্তরের mapping বজায় থাকে।
-- সঠিক +১; ভুল/বাদ ০; নেগেটিভ মার্কিং নেই। উত্তর বদলানো, মুছা, আগের/পরের প্রশ্ন ও palette navigation আছে। জমা বা পরিত্যাগের আগে inline confirmation আসে।
+- অধ্যায় ও origin filter; ৫/১০/২০/৩০ প্রশ্ন (pool ছোট হলে যত আছে); unlimited বা ৫/১০/২০/৩০ মিনিট। প্রশ্ন বইয়ের ক্রমেই আসে (অধ্যায়, তারপর প্রশ্ন নম্বর); শুধু বিকল্পের ক্রম বদলায়। অনুশীলন একটি একটানা নম্বরযুক্ত লিস্টে দেখায় — প্রশ্ন ১ থেকে শেষ পর্যন্ত উপর থেকে নিচে।
+- সঠিক +১; ভুল/বাদ ০; নেগেটিভ মার্কিং নেই। উত্তর বদলানো ও মুছা যায়; প্রতিটি প্রশ্নের পাশে সেই প্রশ্নের উত্তর বদলানোর সুযোগ আছে। জমা বা পরিত্যাগের আগে inline confirmation আসে।
 - Deadline wall-clock ভিত্তিক; background tab, visibility change এবং page restore-এর সময়ও যাচাই হয়। সময় শেষ হলে শুধু ইতোমধ্যে দেওয়া উত্তর দিয়ে ফল হিসাব হয়। সিস্টেম clock ইচ্ছাকৃত বদলানো ঠেকানোর server-side anti-cheat নেই—এটি self-practice।
 - ফলের পরে উত্তর/ব্যাখ্যা/উৎস, একই settings বা শুধু ভুল/বাদ দেওয়া canonical প্রশ্ন দিয়ে retry করা যায়। ফল board grade নয়।
 - উত্তর/স্কোর memory-তেই থাকে; refresh বা page ছাড়লে মুছে যায়। login, cookies, local/session storage, analytics বা server submission নেই। বিদ্যমান অধ্যায় tracker-এর keys ও ডেটা অপরিবর্তিত।
@@ -41,7 +41,7 @@ Google Sheet: [HSC ২০২৭ · বাংলা ১ম পত্র · MCQ �
 
 ## পরীক্ষা
 
-`tests/bangla-mcq.test.cjs`: schema/count/reference bounds, tracker mapping, shuffle/answer key, filtering, grading, deadlines, export drift, HTML/CSV escaping ও page/playlist/privacy integration।
+`tests/bangla-mcq.test.cjs`: schema/count/reference bounds, tracker mapping, linear order/answer key, filtering, grading, deadlines, export drift, HTML/CSV escaping ও page/playlist/privacy integration।
 
 `tests/bangla-mcq-browser.cjs`: ৩২০/৩৯০/৭৬৮/১৪৪০ px × light/dark, keyboard/radio selection, উত্তর মুছা/পরিবর্তন, navigation, ফল/ব্যাখ্যা, retry, deadline, no-JS/missing bank/storage denial, `file://` offline, Android app context, CSV ও print fallback। setup/running/confirmation/results এবং static sheet-এ targeted axe audits চালায়। এটি পূর্ণ manual accessibility certification বা বাস্তব Android ডিভাইসের instrumented test নয়।
 

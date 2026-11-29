@@ -45,12 +45,18 @@ test('chapter and origin filters return only actual available questions', () => 
   assert.equal(core.filterQuestions(bank,'missing').length,0);
 });
 
-test('question and option shuffling preserve each correct answer without mutating the bank', () => {
+test('questions stay in bank order while options still shuffle, and every answer survives', () => {
   const before=JSON.stringify(bank);
   const random=()=>0.2;
   const session=core.createSession(bank.questions,30,10,1000,random);
   assert.equal(session.questions.length,30); assert.equal(new Set(session.questions.map(q=>q.id)).size,30);
-  assert.notDeepEqual(session.questions.map(q=>q.id),bank.questions.slice(0,30).map(q=>q.id));
+  // Linear on purpose: the first thirty questions are the first thirty of the bank, in
+  // order, so a learner continues through the book instead of landing at random.
+  assert.deepEqual(session.questions.map(q=>q.id),bank.questions.slice(0,30).map(q=>q.id));
+  // Options must still move, otherwise the answer position gives the answer away.
+  const optionOrder = session.questions.map(q => JSON.stringify(q.options));
+  const bankOrder = session.questions.map(q => { const o = bank.questions.find(p=>p.id===q.id); return JSON.stringify(o.options); });
+  assert.ok(optionOrder.some((v,i) => v !== bankOrder[i]), 'at least one question reshuffles its options');
   for(const q of session.questions) {
     const original=bank.questions.find(p=>p.id===q.id);
     assert.deepEqual(q.options.slice().sort(),original.options.slice().sort());
@@ -133,7 +139,7 @@ test('Bangla page has one in-page quiz and the exact user playlist, not a search
   assert.match(main,/সম্পূর্ণ বিষয়ের ওয়ান শট ক্লাস/);
   assert.ok(main.indexOf('id="bangla-mcq"')<main.indexOf('data-subject="bangla"'));
   assert.ok(main.includes('id="mcq-open" aria-controls="mcq-app" hidden'));
-  for(const [asset,version] of [['mcq-core.js',1],['bangla-mcq-bank.js',1],['bangla-mcq.js',2]]) assert.equal((html.match(new RegExp(`src="assets/${asset.replace('.','\\.')}\\?v=${version}"`,'g'))||[]).length,1);
+  for(const [asset,version] of [['mcq-core.js',1],['bangla-mcq-bank.js',1],['bangla-mcq.js',3]]) assert.equal((html.match(new RegExp(`src="assets/${asset.replace('.','\\.')}\\?v=${version}"`,'g'))||[]).length,1);
   const js=read('site/assets/bangla-mcq.js');
   assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|innerHTML|eval\(/);
   assert.doesNotMatch(js,/\.replaceChildren\(/, 'older Android WebViews must render and submit the quiz too');

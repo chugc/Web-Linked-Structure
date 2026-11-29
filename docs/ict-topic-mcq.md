@@ -28,7 +28,7 @@ The source has **24 questions with explanations**, covering bus, star, ring, mes
 
 ### Local behavior
 
-- Choose **10, 20 or all 24** unique questions. Question and option orders are shuffled; answer indexes follow the shuffled text.
+- Choose **10, 20 or all 24** unique questions. Questions stay in the bank's own order (topik note order) so the test reads straight through; only the options are shuffled, so the answer position never gives it away.
 - Timed mode defaults to **40 seconds per question** and uses an absolute deadline, including after background throttling. Students can switch the limit **off before starting** to practice without a time limit.
 - At most **three distinct selections per question**, then it locks. The rule explicitly includes radio-group arrow-key changes; the lock moves focus to the question's message before disabling its radios.
 - Manual submission asks for confirmation and states the unanswered count. Cancel/Escape returns to submission. Expiry grades automatically, even while confirmation is open. Results distinguish correct, wrong and skipped answers and show every correct answer/explanation. No negative marks.
@@ -68,7 +68,7 @@ The MP4 is website-only:
 
 ## Tests and limits
 
-- `tests/ict-mcq.test.cjs`: pinned data, draft provenance, unchanged tuples, validation failures, seeded shuffling/remapped answers, allowed counts, three-pick lock, deadlines/untimed mode, idempotent results, escaped deterministic sheet, offline inclusion, reciprocal links and unchanged ICT chapter IDs.
+- `tests/ict-mcq.test.cjs`: pinned data, draft provenance, unchanged tuples, validation failures, linear question order/remapped option answers, allowed counts, three-pick lock, deadlines/untimed mode, idempotent results, escaped deterministic sheet, offline inclusion, reciprocal links and unchanged ICT chapter IDs.
 - `tests/ict-mcq-browser.cjs`: real local 10/20/24 tests, keyboard locking/focus, correct/wrong/skipped scoring, confirmation/cancel, auto-expiry/restart, unchanged storage, blocked-bank/no-JS/storage fallbacks, light/dark 320/1440 px, text spacing and active/result axe checks. Remote requests are blocked; no exam/feedback data is submitted.
 - `tests/hadi-speech.test.cjs`: exact media checksums/container, no autoplay/preload, explicit caption limitation, safe fallback, offline manifest and all four native packaging exclusions.
 - `tests/hadi-speech-browser.cjs`: no eager MP4 request, actual local video decoding/playback/duration, pause, error/no-JS fallback, mobile/desktop and isolated new-tab behavior. The external link is intercepted with a test fixture.

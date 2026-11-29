@@ -6,7 +6,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const letters = ['ক', 'খ', 'গ', 'ঘ'];
-  const originLabel = origin => origin === 'pdf' ? 'স্ক্যান থেকে নির্বাচিত/অভিযোজিত' : 'নতুন অনুশীলন (AI-রচিত)';
+  const originLabel = origin => origin === 'pdf' ? 'স্ক্যান থেকে নির্বাচিত/অভিযোজিত' : 'নতুন অনুশীলন';
   function validateBank(bank) {
     const fail = message => { throw new Error('Invalid MCQ bank: ' + message); };
     if (!bank || bank.schemaVersion !== 1 || !Array.isArray(bank.questions) || !bank.questions.length || !Array.isArray(bank.chapters) || !Array.isArray(bank.sources)) fail('schema');
@@ -45,7 +45,11 @@
   }
   function createSession(pool, count, minutes = 0, now = Date.now(), random = Math.random) {
     if (!Array.isArray(pool) || !pool.length || !Number.isInteger(count) || count < 1 || !Number.isFinite(now) || !Number.isFinite(minutes) || minutes < 0 || minutes > 60) throw new Error('Invalid MCQ session');
-    const selected = shuffle(pool, random).slice(0, Math.min(count, pool.length, 30));
+    // Questions run in the bank's own order - chapter by chapter, question by question -
+    // so a learner always continues from where the book is, instead of starting at a
+    // different random place each time. Only the options are shuffled, so the answer
+    // position still cannot be guessed.
+    const selected = pool.slice(0, Math.min(count, pool.length, 30));
     const questions = selected.map(q => {
       const order = shuffle([0, 1, 2, 3], random);
       return Object.assign({}, q, {options: order.map(index => q.options[index]), answer: order.indexOf(q.answer)});

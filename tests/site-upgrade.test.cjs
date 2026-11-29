@@ -43,9 +43,9 @@ test('all 37 HTML pages include Quick Finder outside nav and include upgrade ass
     assert.ok(!nav.includes('quick-finder'), `${file}: quick finder must not crowd <nav>`);
     assert.equal((html.match(/id="quick-finder-bar"/g) || []).length, 1, file);
     assert.match(html, /id="quick-finder-open"[^>]*aria-controls="quick-finder-dialog"[^>]*hidden/, file);
-    assert.ok(html.includes('href="assets/upgrade.css?v=1"'), file);
+    assert.match(html, /href="assets\/upgrade\.css\?v=\d+"/, file);
     assert.ok(html.includes('src="assets/study-index.js?v=1"'), file);
-    assert.ok(html.includes('src="assets/upgrade.js?v=1"'), file);
+    assert.match(html, /src="assets\/upgrade\.js\?v=\d+"/, file);
   }
 
   const manifest = new Set(makeManifest(SITE).files.map(f => f.path));
@@ -94,6 +94,24 @@ test('home dashboard, tracker tools and routine focus timer preserve static fall
   const js = read('site/assets/upgrade.js');
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|innerHTML|eval\(/);
   assert.doesNotMatch(js, /\.replaceChildren\(/);
+});
+
+test('the home page offers one visible subject picker that leads straight to a reading page', () => {
+  const home = read('site/index.html');
+  assert.match(home, /<form class="quick-read" id="quick-read" action="[a-z0-9-]+\.html" method="get">/,
+    'reading starts from a real form so it works with JavaScript off');
+  assert.match(home, /<label for="quick-read-subject">[^<]*বিষয়[^<]*<\/label>/);
+  // Every subject page of the site is offered, and each option points at a page that exists.
+  const options = [...home.matchAll(/<option value="([a-z0-9-]+\.html)">([^<]+)<\/option>/g)]
+    .filter(([, href]) => !['science.html', 'arts.html', 'commerce.html'].includes(href));
+  assert.ok(options.length >= 17, `expected every subject, found ${options.length}`);
+  for (const [, href] of options) assert.ok(fs.existsSync(path.join(SITE, href)), href);
+  // It sits in the hero, above every other call to action, so it is the easiest thing to reach.
+  assert.ok(home.indexOf('id="quick-read"') < home.indexOf('id="study-dashboard"'));
+  assert.ok(home.indexOf('id="quick-read"') < home.indexOf('id="departments"'));
+  const js = read('site/assets/upgrade.js');
+  assert.match(js, /getElementById\('quick-read'\)/);
+  assert.doesNotMatch(js.slice(js.indexOf('quick-read')), /innerHTML|fetch\(|XMLHttpRequest/);
 });
 
 test('upgrade.js powers Quick Finder, Smart Dashboard, Tracker filter/backup and Focus Timer including blocked storage', () => {

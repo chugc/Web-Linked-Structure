@@ -23,9 +23,9 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
-<link rel="stylesheet" href="assets/upgrade.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=2">
 <link rel="stylesheet" href="assets/syllabus.css?v=1">
-<link rel="stylesheet" href="assets/bangla-mcq.css?v=1">
+<link rel="stylesheet" href="assets/bangla-mcq.css?v=2">
 </head>
 <body data-page="bangla">
 <a class="skip-link" href="#main-content">মূল বিষয়বস্তুতে যান</a>
@@ -112,12 +112,12 @@
         <form id="mcq-config">
           <div class="mcq-settings">
             <div><label for="mcq-chapter">অধ্যায়</label><select id="mcq-chapter" name="chapter"><option value="all">সব অধ্যায় মিলিয়ে</option></select></div>
-            <div><label for="mcq-origin">প্রশ্নের ধরন</label><select id="mcq-origin" name="origin"><option value="all">সব ধরনের প্রশ্ন</option><option value="pdf">স্ক্যান থেকে নির্বাচিত/অভিযোজিত</option><option value="original">নতুন অনুশীলন (AI-রচিত)</option></select></div>
+            <div><label for="mcq-origin">প্রশ্নের ধরন</label><select id="mcq-origin" name="origin"><option value="all">সব ধরনের প্রশ্ন</option><option value="pdf">স্ক্যান থেকে নির্বাচিত/অভিযোজিত</option><option value="original">নতুন অনুশীলন</option></select></div>
             <div><label for="mcq-count">প্রশ্নসংখ্যা</label><select id="mcq-count" name="count"><option value="5">৫টি</option><option value="10" selected>১০টি</option><option value="20">২০টি</option><option value="30">৩০টি</option></select></div>
             <div><label for="mcq-duration">সময়</label><select id="mcq-duration" name="duration"><option value="0">সময় ছাড়া অনুশীলন</option><option value="5">৫ মিনিট</option><option value="10">১০ মিনিট</option><option value="20">২০ মিনিট</option><option value="30">৩০ মিনিট</option></select></div>
           </div>
           <p class="mcq-availability" id="mcq-availability" role="status" aria-live="polite"></p>
-          <ul class="mcq-rules"><li>প্রতি সঠিক উত্তরে ১ নম্বর; ভুল বা বাদ দেওয়া উত্তরে ০। কোনো নেগেটিভ মার্কিং নেই।</li><li>প্রতিবার প্রশ্ন ও অপশন এলোমেলো হবে। জমা দেওয়ার আগে উত্তর বদলানো যাবে।</li><li>সময় দিলে শেষ হলে টেস্ট নিজে জমা হবে। ট্যাব বদলালেও সময় চলবে।</li></ul>
+          <ul class="mcq-rules"><li>প্রতি সঠিক উত্তরে ১ নম্বর; ভুল বা বাদ দেওয়া উত্তরে ০। কোনো নেগেটিভ মার্কিং নেই।</li><li>প্রশ্ন ক্রমানুসারে আসবে। শুধু অপশনগুলোর ক্রম বদলাবে। জমা দেওয়ার আগে উত্তর বদলানো যাবে।</li><li>সময় দিলে শেষ হলে টেস্ট নিজে জমা হবে। ট্যাব বদলালেও সময় চলবে।</li></ul>
           <div class="btns"><button class="btn btn-p" id="mcq-start" type="submit">টেস্ট শুরু করো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></button><button class="mcq-text-button" id="mcq-close" type="button">এখন নয়</button></div>
         </form>
         <p class="mcq-privacy">উত্তর ও নম্বর এই পেজেই হিসাব হয়; কোনো সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না। রিফ্রেশ করলে চলমান টেস্ট মুছে যাবে।</p>
@@ -125,10 +125,9 @@
       <div class="mcq-panel" id="mcq-running" hidden>
         <div class="mcq-test-top"><div><p class="eyebrow">চলমান অনুশীলন</p><h3 id="mcq-question-index" tabindex="-1"></h3></div><div class="mcq-timer"><span>বাকি সময়</span><strong id="mcq-clock" role="timer" aria-live="off">সময় নির্ধারিত নয়</strong></div></div>
         <div class="mcq-progress-row"><span id="mcq-answered"></span><progress id="mcq-progress" value="0" max="10" aria-label="উত্তর দেওয়া প্রশ্নের অগ্রগতি"></progress></div>
-        <p class="mcq-question-meta" id="mcq-question-meta"></p>
-        <fieldset class="mcq-question"><legend id="mcq-prompt"></legend><div class="mcq-options" id="mcq-options"></div></fieldset>
-        <div class="mcq-question-actions"><button class="btn btn-g" type="button" id="mcq-prev">← আগের প্রশ্ন</button><button class="mcq-text-button" type="button" id="mcq-clear">এই উত্তর মুছো</button><button class="btn btn-g" type="button" id="mcq-next">পরের প্রশ্ন →</button></div>
-        <div class="mcq-palette-wrap"><p>যে কোনো প্রশ্নে যাও <small>✓ = উত্তর দেওয়া</small></p><div class="mcq-palette" id="mcq-palette" role="group" aria-label="প্রশ্নে সরাসরি যাও"></div></div>
+        <p class="mcq-question-meta" id="mcq-list-meta">প্রশ্নগুলো ক্রমানুসারে সাজানো — স্ক্রল করে উপর থেকে নিচে পড়ো, প্রতিটির উত্তর সেই প্রশ্নেই দাও।</p>
+        <div class="mcq-list" id="mcq-list"></div>
+        <!-- The list runs top to bottom; no per-question navigation buttons are needed. -->
         <div class="mcq-finish-actions"><button class="btn btn-p" type="button" id="mcq-submit">টেস্ট জমা দাও</button><button class="mcq-text-button" type="button" id="mcq-exit">টেস্ট বাদ দিয়ে সেটআপে ফেরো</button></div>
         <div class="mcq-confirm" id="mcq-confirm" hidden><h4 id="mcq-confirm-title" tabindex="-1"></h4><p id="mcq-confirm-text"></p><div class="btns"><button class="btn btn-p" type="button" id="mcq-confirm-yes">নিশ্চিত করো</button><button class="btn btn-g" type="button" id="mcq-confirm-no">টেস্টে ফিরে যাও</button></div></div>
       </div>
@@ -221,9 +220,9 @@
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
 <script src="assets/study-index.js?v=1"></script>
-<script src="assets/upgrade.js?v=1"></script>
+<script src="assets/upgrade.js?v=2"></script>
 <script src="assets/mcq-core.js?v=1"></script>
 <script src="assets/bangla-mcq-bank.js?v=1"></script>
-<script src="assets/bangla-mcq.js?v=2"></script>
+<script src="assets/bangla-mcq.js?v=3"></script>
 </body>
 </html>

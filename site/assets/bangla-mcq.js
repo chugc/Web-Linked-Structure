@@ -8,7 +8,7 @@
   try { if (!core) return; core.validateBank(bank); } catch (_) { return; }
   const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   const chapterNames = new Map(bank.chapters.map(c => [c.id, c.title]));
-  let session = null, current = 0, active = false, timer = null, lastResult = null, lastPool = [], lastMinutes = 0, lastCount = 10, confirmation = null, warned = false;
+  let session = null, active = false, timer = null, lastResult = null, lastPool = [], lastMinutes = 0, lastCount = 10, confirmation = null, warned = false;
   function node(tag, text, className) {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
@@ -37,49 +37,56 @@
     const done = session.answers.filter(a => a !== null).length;
     $('mcq-answered').textContent = bn(session.questions.length) + 'টির মধ্যে ' + bn(done) + 'টির উত্তর দেওয়া হয়েছে';
     $('mcq-progress').max = session.questions.length; $('mcq-progress').value = done;
-    [...$('mcq-palette').children].forEach((button, index) => {
-      const answered = session.answers[index] !== null;
-      button.textContent = bn(index + 1) + (answered ? ' ✓' : '');
-      button.setAttribute('aria-label', 'প্রশ্ন ' + bn(index + 1) + ', ' + (answered ? 'উত্তর দেওয়া' : 'উত্তর বাকি'));
-      button.toggleAttribute('data-answered', answered);
-      if (index === current) button.setAttribute('aria-current', 'step'); else button.removeAttribute('aria-current');
-    });
   }
-  function renderQuestion(moveFocus = true) {
-    const q = session.questions[current];
-    $('mcq-question-index').textContent = 'প্রশ্ন ' + bn(current + 1) + ' / ' + bn(session.questions.length);
-    $('mcq-prompt').textContent = q.prompt;
-    $('mcq-question-meta').textContent = chapterNames.get(q.chapterId) + ' · ' + core.originLabel(q.origin) + ' · ' + q.id;
-    // textContent reset also works in older Android System WebViews (before replaceChildren).
-    const options = $('mcq-options'); options.textContent = '';
-    q.options.forEach((text, index) => {
+  // One question, rendered in place inside the linear list. The list keeps the order the
+  // learner reads in: chapter by chapter, question number 1 to N, top to bottom.
+  function questionBlock(q, index) {
+    const block = node('section', undefined, 'mcq-question-block'); block.dataset.questionId = q.id;
+    const head = node('p', 'প্রশ্ন ' + bn(index + 1) + ' / ' + bn(session.questions.length), 'mcq-question-number');
+    const meta = node('p', chapterNames.get(q.chapterId) + ' · ' + core.originLabel(q.origin) + ' · ' + q.id, 'mcq-question-meta');
+    block.append(head, node('h4', q.prompt, 'mcq-stem'), meta);
+    const fieldset = node('fieldset', undefined, 'mcq-question');
+    fieldset.setAttribute('aria-label', 'প্রশ্ন ' + bn(index + 1) + ' এর উত্তর বাছো');
+    const options = node('div', undefined, 'mcq-options'); fieldset.append(options);
+    const clear = node('button', 'এই উত্তর মুছো', 'mcq-text-button'); clear.type = 'button';
+    clear.disabled = session.answers[index] === null;
+    clear.addEventListener('click', () => {
+      if (!active || expire()) return;
+      session.answers[index] = null; inputReset(); updateProgress();
+      say('প্রশ্ন ' + bn(index + 1) + ' এর উত্তর মুছে দেওয়া হয়েছে।');
+    });
+    function inputReset() {
+      const inputs = options.querySelectorAll('input');
+      for (let i = 0; i < inputs.length; i++) inputs[i].checked = false;
+      clear.disabled = true; inputs[0].focus();
+    }
+    q.options.forEach((text, optionIndex) => {
       const label = node('label', undefined, 'mcq-option'), input = document.createElement('input');
-      input.type = 'radio'; input.name = 'mcq-answer'; input.value = String(index); input.checked = session.answers[current] === index;
-      const copy = node('span'); copy.append(node('b', core.letters[index] + '.'), document.createTextNode(text));
+      input.type = 'radio'; input.name = 'mcq-answer-' + index; input.value = String(optionIndex);
+      input.checked = session.answers[index] === optionIndex;
+      const copy = node('span'); copy.append(node('b', core.letters[optionIndex] + '.'), document.createTextNode(text));
       label.append(input, copy); options.append(label);
       input.addEventListener('change', () => {
         if (!active || expire()) return;
-        session.answers[current] = index; updateProgress(); $('mcq-clear').disabled = false;
-        say('প্রশ্ন ' + bn(current + 1) + ' এর উত্তর বাছাই করা হয়েছে।');
+        session.answers[index] = optionIndex; clear.disabled = false; updateProgress();
+        say('প্রশ্ন ' + bn(index + 1) + ' এর উত্তর বাছাই করা হয়েছে।');
       });
     });
-    $('mcq-prev').disabled = current === 0;
-    $('mcq-next').disabled = current === session.questions.length - 1;
-    $('mcq-clear').disabled = session.answers[current] === null;
-    updateProgress();
+    block.append(fieldset, clear);
+    return block;
+  }
+  function renderList(moveFocus = true) {
+    const list = $('mcq-list'); list.textContent = '';
+    session.questions.forEach((q, index) => list.append(questionBlock(q, index)));
+    $('mcq-question-index').textContent = bn(session.questions.length) + 'টি প্রশ্ন · ক্রমানুসারে';
     if (moveFocus) focus('mcq-question-index');
   }
   function start(pool, count, minutes) {
     stopTimer();
-    session = core.createSession(pool, count, minutes); active = true; current = 0; warned = false;
+    session = core.createSession(pool, count, minutes); active = true; warned = false;
     lastPool = pool.slice(); lastCount = count; lastMinutes = minutes;
-    stage('mcq-running'); $('mcq-palette').textContent = '';
-    session.questions.forEach((q, index) => {
-      const button = node('button'); button.type = 'button';
-      button.addEventListener('click', () => { if (!active || expire()) return; current = index; renderQuestion(); });
-      $('mcq-palette').append(button);
-    });
-    renderQuestion(); tick();
+    stage('mcq-running');
+    renderList(); tick();
     if (active && session.deadline !== null) timer = setInterval(tick, 1000);
     say(bn(session.questions.length) + 'টি প্রশ্নের টেস্ট শুরু হয়েছে।');
   }
@@ -146,9 +153,6 @@
     e.preventDefault(); const pool = selectedPool(); if (!pool.length) return;
     start(pool, Number($('mcq-count').value), Number($('mcq-duration').value));
   });
-  $('mcq-prev').addEventListener('click', () => { if (!active || expire() || !current) return; current--; renderQuestion(); });
-  $('mcq-next').addEventListener('click', () => { if (!active || expire() || current >= session.questions.length - 1) return; current++; renderQuestion(); });
-  $('mcq-clear').addEventListener('click', () => { if (!active || expire()) return; session.answers[current] = null; renderQuestion(false); $('mcq-options').querySelector('input').focus(); say('এই প্রশ্নের উত্তর মুছে দেওয়া হয়েছে।'); });
   $('mcq-submit').addEventListener('click', () => confirmAction('submit'));
   $('mcq-exit').addEventListener('click', () => confirmAction('exit'));
   $('mcq-confirm-no').addEventListener('click', () => { $('mcq-confirm').hidden = true; confirmation = null; focus('mcq-question-index'); });

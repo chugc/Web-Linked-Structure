@@ -19,6 +19,13 @@ Android deliberately keeps `NavigationPolicy.HOME` on its historical **intercept
 
 The feedback function's exact CORS allowlist additionally permits `https://chugc.cc.cd`, retaining the historical native/desktop origins. This allowlist-only update was deployed to the existing `feedback` function and read back as **ACTIVE, version 2, `verify_jwt: false`**. Its existing OIDC audience, workflow identity, private queue, validation and rate limits are not changed as part of the URL migration. No database schema or existing student data is changed, and no real feedback was submitted for testing.
 
+## One-step start: subject → reading
+
+- The hero now carries a single visible form (`#quick-read`): a subject `<select>` and a **পড়া শুরু করো** button. It sits above the dashboard, the department cards and every other call to action, so "pick a subject, start reading" is the shortest path on the site.
+- The form is a real GET form whose `action` the browser submits even with JavaScript off; `upgrade.js` keeps `action` in sync with the chosen option and remembers the last subject in `localStorage` under `hsc2027:last-subject`.
+- The secondary buttons (chapter tracker, full subject list) stayed, but they are visually quieter: the primary action is the reading start, not the extras.
+- `tests/site-upgrade.test.cjs` asserts the form exists, every option points at a page that exists, and the picker sits above `#study-dashboard` and `#departments`.
+
 ## Formal home design
 
 - The `CAMPUS · GALAXY` badge/box and the requested hero footnote are removed.

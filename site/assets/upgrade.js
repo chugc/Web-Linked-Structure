@@ -868,3 +868,22 @@
     renderTimer();
   }());
 }());
+
+/* Quick read starter: the select itself carries the reading page, so the browser's own
+   form submission works with JavaScript off too. Remember the last subject locally. */
+(function () {
+  var form = document.getElementById('quick-read');
+  if (!form) return;
+  var select = form.querySelector('select');
+  if (!select) return;
+  form.action = select.value;
+  select.addEventListener('change', function () { form.action = select.value; });
+  try {
+    var saved = localStorage.getItem('hsc2027:last-subject');
+    if (saved && [].some.call(select.options, function (o) { return o.value === saved; })) select.value = saved;
+    form.action = select.value;
+  } catch (_) {}
+  form.addEventListener('submit', function () {
+    try { localStorage.setItem('hsc2027:last-subject', select.value); } catch (_) {}
+  });
+}());

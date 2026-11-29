@@ -145,7 +145,7 @@ function withShell(id, html) {
   next = next.replace(/\n?<link rel="stylesheet" href="assets\/editorial\.css[^"<>]*">/g, '');
   next = next.replace(/(<link rel="stylesheet" href="assets\/numerals\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/editorial.css?v=1">');
   next = next.replace(/\n?<link rel="stylesheet" href="assets\/upgrade\.css[^"<>]*">/g, '');
-  next = next.replace(/(<link rel="stylesheet" href="assets\/editorial\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/upgrade.css?v=1">');
+  next = next.replace(/(<link rel="stylesheet" href="assets\/editorial\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/upgrade.css?v=2">');
   next = next.replace(/\n?<script src="assets\/galaxy\.js[^"<>]*"><\/script>/g, '');
   next = next.replace(/(<script src="assets\/interface\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/galaxy.js?v=3"></script>');
   next = next.replace(/\n?<script src="assets\/text-motion\.js[^"<>]*"><\/script>/g, '');
@@ -153,7 +153,7 @@ function withShell(id, html) {
   next = next.replace(/\n?<script src="assets\/study-index\.js[^"<>]*"><\/script>/g, '');
   next = next.replace(/(<script src="assets\/text-motion\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/study-index.js?v=1"></script>');
   next = next.replace(/\n?<script src="assets\/upgrade\.js[^"<>]*"><\/script>/g, '');
-  next = next.replace(/(<script src="assets\/study-index\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/upgrade.js?v=1"></script>');
+  next = next.replace(/(<script src="assets\/study-index\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/upgrade.js?v=2"></script>');
   // Keyboard users must be able to pan wide source images and information tables.
   next = next.replace(/<div class="(table-wrap|booklet-scroll(?: wide)?)"([^>]*)>/g, (all, className, attrs) => attrs.includes('tabindex=') ? all : `<div class="${className}"${attrs} tabindex="0" role="region" aria-label="${className === 'table-wrap' ? 'তথ্য টেবিল' : 'মূল ছবিটি'}; ডানে-বাঁয়ে সরান">`);
   next = next.replace(/<div class="ic">([^<]+)<\/div>/g, (all, value) => EMOJI[value] ? `<div class="ic">${icon(value)}</div>` : all);

@@ -41,6 +41,18 @@
 .mcq-progress-row{display:flex;align-items:center;gap:16px;padding:16px 0 22px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
 .mcq-progress-row progress{display:block;flex:1;min-width:40px;height:7px;accent-color:var(--green)}
 .mcq-question-meta{color:var(--muted);font-size:12px;margin:22px 0 12px;overflow-wrap:anywhere}
+/* The running practice is one linear list: number, question, options, next question. */
+.mcq-list{display:block}
+.mcq-question-block{padding:26px 0;border-bottom:1px solid var(--line)}
+.mcq-question-block:first-child{padding-top:8px}
+.mcq-question-block:last-child{border-bottom:0;padding-bottom:8px}
+.mcq-question-number{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--green2);font-weight:600}
+.mcq-stem{margin:0 0 10px;font-size:20px;line-height:1.9;font-weight:600;color:var(--text);overflow-wrap:anywhere}
+.mcq-question-block .mcq-question-meta{margin:0 0 16px}
+.mcq-question-block .mcq-question legend{font-size:inherit;margin:0}
+.mcq-question-block .mcq-question{border:0;padding:0;margin:0;min-width:0}
+.mcq-question-block .mcq-text-button{margin-top:12px}
+@media(max-width:650px){.mcq-stem{font-size:18px}.mcq-question-block{padding:22px 0}}
 .mcq-question{min-width:0;border:0;padding:0;margin:0}
 .mcq-question legend{float:left;width:100%;padding:0;margin-bottom:22px;font-size:21px;font-weight:600;line-height:1.9;color:var(--text);overflow-wrap:anywhere}
 .mcq-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;clear:both}

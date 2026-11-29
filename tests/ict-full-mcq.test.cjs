@@ -90,7 +90,7 @@ test('ICT page mounts one progressive-enhancement MCQ desk and keeps offline man
   assert.ok(main.indexOf('id="ict-mcq"') < main.indexOf('data-subject="ict"'));
   assert.match(main, /সার্ভারে পাঠানো বা সংরক্ষণ করা হয় না/);
 
-  for (const [asset, version] of [['mcq-core.js', 1], ['ict-full-mcq-bank.js', 1], ['ict-full-mcq.js', 1]]) {
+  for (const [asset, version] of [['mcq-core.js', 1], ['ict-full-mcq-bank.js', 1], ['ict-full-mcq.js', 2]]) {
     assert.equal((html.match(new RegExp(`src="assets/${asset.replace('.', '\\.')}\\?v=${version}"`, 'g')) || []).length, 1);
   }
 
@@ -160,6 +160,16 @@ test('ICT MCQ interactive script starts, navigates, grades and resets cleanly in
           if (idx >= 0) this.parentNode.children.splice(idx, 1);
         }
       },
+      querySelectorAll(sel) {
+        const found = [];
+        (function walk(node) {
+          for (const child of node.children || []) {
+            if (sel === 'input' && child.tagName === 'INPUT') found.push(child);
+            walk(child);
+          }
+        }(this));
+        return found;
+      },
       querySelector(sel) {
         if (sel.startsWith('#')) return nodesById[sel.slice(1)] || null;
         if (sel === 'input') {
@@ -192,8 +202,8 @@ test('ICT MCQ interactive script starts, navigates, grades and resets cleanly in
     'ict-mcq-open', 'ict-mcq-close', 'ict-mcq-fallback', 'ict-mcq-app', 'ict-mcq-setup', 'ict-mcq-setup-title',
     'ict-mcq-config', 'ict-mcq-chapter', 'ict-mcq-category', 'ict-mcq-count', 'ict-mcq-duration',
     'ict-mcq-availability', 'ict-mcq-start', 'ict-mcq-running', 'ict-mcq-live', 'ict-mcq-question-index',
-    'ict-mcq-answered', 'ict-mcq-progress', 'ict-mcq-palette', 'ict-mcq-clock', 'ict-mcq-question-meta',
-    'ict-mcq-prompt', 'ict-mcq-options', 'ict-mcq-prev', 'ict-mcq-clear', 'ict-mcq-next', 'ict-mcq-submit',
+    'ict-mcq-answered', 'ict-mcq-progress', 'ict-mcq-clock', 'ict-mcq-question-meta',
+    'ict-mcq-list', 'ict-mcq-submit',
     'ict-mcq-exit', 'ict-mcq-confirm', 'ict-mcq-confirm-title', 'ict-mcq-confirm-text', 'ict-mcq-confirm-yes',
     'ict-mcq-confirm-no', 'ict-mcq-result', 'ict-mcq-result-title', 'ict-mcq-score', 'ict-mcq-percent',
     'ict-mcq-correct', 'ict-mcq-wrong', 'ict-mcq-skipped', 'ict-mcq-result-reason', 'ict-mcq-retry',
@@ -254,14 +264,31 @@ test('ICT MCQ interactive script starts, navigates, grades and resets cleanly in
   nodesById['ict-mcq-config'].dispatch('submit');
 
   assert.equal(nodesById['ict-mcq-running'].hidden, false);
-  assert.equal(nodesById['ict-mcq-options'].children.length, 4);
-  assert.equal(nodesById['ict-mcq-palette'].children.length, 5);
+  // Linear presentation: every question is rendered into one list, in order, all at once.
+  const blocks = nodesById['ict-mcq-list'].children;
+  assert.equal(blocks.length, 5);
+  const digits = '০১২৩৪৫৬৭৮৯';
+  blocks.forEach((block, index) => {
+    assert.match(block.children[0].textContent, new RegExp(digits[index + 1] + ' / ৫'));
+  });
+  assert.ok(!('ict-mcq-options' in nodesById), 'no single-question carousel container is left over');
+  assert.ok(!('ict-mcq-prev' in nodesById) && !('ict-mcq-next' in nodesById), 'no question-by-question navigation buttons');
 
-  // Select first option on question 1
-  const firstOptionInput = nodesById['ict-mcq-options'].children[0].children[0];
+  // Select first option on question 1, straight from the list block
+  const firstBlockOptions = blocks[0].children[3].children[0]; // section -> fieldset -> options grid
+  const firstOptionInput = firstBlockOptions.children[0].children[0];
   firstOptionInput.checked = true;
   firstOptionInput.dispatch('change');
-  assert.match(nodesById['ict-mcq-answered'].textContent, /১টির উত্তর দেওয়া হয়েছে/);
+  assert.match(nodesById['ict-mcq-answered'].textContent, /৫টির মধ্যে ১টির উত্তর/);
+
+  // The per-question clear button follows the answer state both ways.
+  const clearButton = blocks[0].children[4];
+  assert.equal(clearButton.disabled, false, 'a chosen option enables clearing it');
+  clearButton.dispatch('click');
+  assert.equal(clearButton.disabled, true, 'clearing disables the button again');
+  assert.match(nodesById['ict-mcq-answered'].textContent, /৫টির মধ্যে ০টির উত্তর/);
+  firstOptionInput.checked = true;
+  firstOptionInput.dispatch('change');
 
   // Submit via inline confirmation
   nodesById['ict-mcq-submit'].click();

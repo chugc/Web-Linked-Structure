@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/galaxy.css?v=4">
 <link rel="stylesheet" href="assets/numerals.css?v=1">
 <link rel="stylesheet" href="assets/editorial.css?v=1">
-<link rel="stylesheet" href="assets/upgrade.css?v=1">
+<link rel="stylesheet" href="assets/upgrade.css?v=2">
 <link rel="preload" as="image" href="assets/college-campus.webp" fetchpriority="high">
 </head>
 <body data-page="index">
@@ -57,9 +57,35 @@
       <p class="hero-overline">চুনারুঘাট সরকারি কলেজ <span aria-hidden="true">/</span> HSC ২০২৭</p>
       <h1 class="hero-title"><span class="sr-only">চুনারুঘাট সরকারি কলেজ — </span><span class="hero-title-lead">প্রস্তুতি হোক</span> <span class="hero-title-emphasis">পরিকল্পিত।</span> <span class="hero-title-closing">এগিয়ে চলুন আত্মবিশ্বাসে।</span></h1>
       <p class="sub">বিষয়ভিত্তিক পড়াশোনা, অধ্যায়ের অগ্রগতি, অনলাইন ক্লাস ও কলেজের দরকারি তথ্য — আপনার প্রস্তুতির সবকিছু এক জায়গায়।</p>
+      <!-- The main job of the site: pick a subject, start reading. One row, no scrolling. -->
+      <form class="quick-read" id="quick-read" action="bangla.html" method="get">
+        <label for="quick-read-subject">বিষয় বেছে পড়া শুরু করো</label>
+        <div class="quick-read-row">
+          <select id="quick-read-subject" name="subject">
+            <option value="bangla.html">বাংলা ১ম পত্র</option>
+            <option value="bangla-2.html">বাংলা ২য় পত্র</option>
+            <option value="english.html">English 1st Paper</option>
+            <option value="english-2.html">English 2nd Paper</option>
+            <option value="ict.html">ICT</option>
+            <option value="physics.html">পদার্থবিজ্ঞান</option>
+            <option value="chemistry.html">রসায়ন</option>
+            <option value="math.html">উচ্চতর গণিত</option>
+            <option value="biology.html">জীববিজ্ঞান</option>
+            <option value="sociology.html">সমাজবিজ্ঞান</option>
+            <option value="civics.html">পৌরনীতি ও সুশাসন</option>
+            <option value="economics.html">অর্থনীতি</option>
+            <option value="history.html">ইতিহাস</option>
+            <option value="accounting.html">হিসাববিজ্ঞান</option>
+            <option value="business.html">ব্যবসায় সংগঠন ও ব্যবস্থাপনা</option>
+            <option value="finance.html">ফিন্যান্স, ব্যাংকিং ও বিমা</option>
+            <option value="marketing.html">উৎপাদন ব্যবস্থাপনা ও বিপণন</option>
+          </select>
+          <button class="btn btn-p" type="submit">পড়া শুরু করো <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></button>
+        </div>
+      </form>
       <div class="btns">
-        <a class="btn btn-p" href="#departments">বিভাগ বেছে নিন <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a>
         <a class="btn btn-g" href="tracker.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#checklist"></use></svg> অধ্যায় ট্র্যাকার</a>
+        <a class="btn btn-g" href="#departments">সব বিষয় ও বিভাগ</a>
       </div>
       <div class="hero-quick-links" role="group" aria-label="দ্রুত পড়ার টুল">
         <a href="classes.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#play"></use></svg> অনলাইন ক্লাস</a>
@@ -373,6 +399,6 @@
 <script src="assets/galaxy.js?v=3"></script>
 <script src="assets/text-motion.js?v=2"></script>
 <script src="assets/study-index.js?v=1"></script>
-<script src="assets/upgrade.js?v=1"></script>
+<script src="assets/upgrade.js?v=2"></script>
 </body>
 </html>
