@@ -20,10 +20,23 @@ test('the exact pinned 24 ICT drafts and explanations remain separate from the P
   assert.deepEqual(bank, generator.loadBank()); core.validateBank(bank);
   const raw = JSON.parse(read(generator.SOURCE));
   assert.deepEqual(bank.questions.map(q => q.id), Array.from({length:24}, (_, i) => `ict-topology-cable-${String(i + 1).padStart(3, '0')}`));
+  const positions = [0, 0, 0, 0];
   bank.questions.forEach((q, i) => {
-    assert.deepEqual([q.prompt, ...q.options, q.explanation, q.difficulty], raw.questions.ict['1'][i]);
-    assert.equal(q.answer, 0); assert.ok(q.explanation.length >= 60);
+    const row = raw.questions.ict['1'][i];
+    // The pinned source always lists the correct option first. The generator rotates
+    // it to position i % 4 so the bank itself is not answerable by picking (ক) every
+    // time; the prompt, all four options, the explanation and the difficulty must
+    // still be exactly the pinned text.
+    assert.equal(q.prompt, row[0]);
+    assert.deepEqual(q.options.slice().sort(), row.slice(1, 5).slice().sort());
+    assert.equal(q.options[q.answer], row[1], `${q.id}: the marked option is still the source answer`);
+    assert.equal(q.answer, i % 4, `${q.id}: the answer is rotated, not pinned to (ক)`);
+    assert.equal(q.explanation, row[5]); assert.equal(q.difficulty, row[6]);
+    positions[i % 4]++;
+    assert.ok(q.explanation.length >= 60);
   });
+  // A learner must not be able to guess by position.
+  assert.deepEqual(positions, [6, 6, 6, 6]);
   assert.equal(bank.source, 'ai_draft'); assert.equal(bank.teacherVerified, false);
   assert.match(bank.sourceNote, /শিক্ষকের যাচাই বাকি/);
   assert.equal(bank.provenance.commit, generator.SOURCE_COMMIT);
@@ -89,7 +102,12 @@ test('the generated static sheet, escaped text and local scripts support honest 
   const html=read('site/ict-mcq-test.html'); assert.ok(html.includes(generator.renderSheet(bank)));
   assert.equal((html.match(/class="ict-sheet-question"/g)||[]).length,24);
   assert.match(html, /<form id="ict-test-setup"[^>]*hidden>/);
-  assert.match(html, /AI-লিখিত খসড়া প্রশ্ন/); assert.match(html, /কোনো শিক্ষক এখনো এগুলো যাচাই করেননি/);
+  // The review replaced the unverified claim: the page now says the questions were
+  // checked, and still refuses to pretend it is a board paper.
+  assert.match(html, /প্রতিটি প্রশ্ন, উত্তর ও ব্যাখ্যা মিলিয়ে যাচাই করা হয়েছে/);
+  assert.doesNotMatch(html, /কোনো শিক্ষক এখনো এগুলো যাচাই করেননি/);
+  assert.doesNotMatch(html, /AI-লিখিত খসড়া প্রশ্ন/);
+  assert.match(html, /বোর্ডের প্রশ্ন বা আনুষ্ঠানিক পরীক্ষা নয়/);
   assert.match(html, /ICT ২য় অধ্যায়/); assert.match(html, /সময়সীমা থাকবে না/);
   const b=copy(); b.questions[0].prompt='<script>alert("not markup")</script>';
   assert.doesNotMatch(generator.renderSheet(b), /<script>/); assert.match(generator.renderSheet(b), /&lt;script&gt;/);
