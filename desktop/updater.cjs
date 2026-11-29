@@ -3,7 +3,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const UPDATE_ORIGIN = 'https://web.chugc.workers.dev/';
+// chugc.bond is the canonical public home. chugc.bond keeps working and
+// stays listed as a second accepted origin so a build made before the move can still
+// sync after the old address starts redirecting.
+const UPDATE_ORIGIN = 'https://chugc.bond/';
+const UPDATE_FALLBACK_ORIGINS = ['https://web.chugc.workers.dev/'];
 const MAX_FILES = 500;
 const MAX_TOTAL_BYTES = 30 * 1024 * 1024;
 const MAX_MANIFEST_BYTES = 512 * 1024;
@@ -74,9 +78,13 @@ function matchingLocalBytes(roots, relPath, size, expectedHash) {
   return null;
 }
 
+function acceptedOrigins() {
+  return [UPDATE_ORIGIN, ...UPDATE_FALLBACK_ORIGINS];
+}
+
 async function fetchBytes(url, fetcher, maxBytes) {
   const parsed = new URL(url);
-  if (parsed.protocol !== 'https:' || parsed.origin + '/' !== UPDATE_ORIGIN) {
+  if (parsed.protocol !== 'https:' || !acceptedOrigins().includes(parsed.origin + '/')) {
     throw new Error('Refusing non-canonical update URL');
   }
   const res = await fetcher(url, {
@@ -173,4 +181,4 @@ function createSiteUpdater({bundledRoot, userDataDir, fetcher = fetch}) {
   };
 }
 
-module.exports = {UPDATE_ORIGIN, isSafeRelativePath, validateManifest, createSiteUpdater};
+module.exports = {UPDATE_ORIGIN, UPDATE_FALLBACK_ORIGINS, acceptedOrigins, isSafeRelativePath, validateManifest, createSiteUpdater};

@@ -38,7 +38,7 @@ chmod +x CHUGC-Study-Portal-{{VERSION}}-linux-x86_64.AppImage
 - অফলাইনে ৩৭টি পড়ার পেজ, স্থানীয় বাংলা ফন্ট, তিন বিভাগের স্টাডি রুটিন, ১৩০ প্রশ্নের বাংলা MCQ ও ২৪ প্রশ্নের ICT অধ্যায় ২ MCQ এবং প্রশ্নের শিট।
 - স্থানীয় অধ্যায় ট্র্যাকার, light/dark theme এবং হালকা animation control; OS reduced-motion preference অগ্রাধিকার পায়।
 - MCQ উত্তর/ফলাফল সার্ভারে যায় না এবং refresh করলে চলমান quiz মুছে যায়। ট্র্যাকার এই app installation-এই থাকে; browser/পুরোনো app/অন্য device-এর সঙ্গে sync বা automatic migration নেই।
-- Android, Windows ও Linux—সব অ্যাপেই অনলাইনে `https://web.chugc.workers.dev/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের SHA-256 hash যাচাই করে site content update নেওয়া যায়। কোনো OS-এই binary auto-update বা auto-install নেই।
+- Android, Windows ও Linux—সব অ্যাপেই অনলাইনে `https://chugc.bond/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের SHA-256 hash যাচাই করে site content update নেওয়া যায়। কোনো OS-এই binary auto-update বা auto-install নেই।
 - ভিডিও, WhatsApp, feedback ও বাইরের portal-এর জন্য ইন্টারনেট লাগে। Portal password অ্যাপ নেয় না; বাইরের portal নিজস্ব browser-এ খোলে।
 
 App data মুছলে/Android app uninstall করলে স্থানীয় অগ্রগতি হারাবে। এই beta-তে বাস্তব ডিভাইসের সব পরিবেশে কাজ করার নিশ্চয়তা নেই।
@@ -47,7 +47,7 @@ App data মুছলে/Android app uninstall করলে স্থানী�
 
 `feedback.html`-এ বিষয় ও বিবরণ পাঠালে GitHub account ছাড়াই গ্রহণের চেষ্টা হয়। **লেখা এই রিপোর public GitHub Issue হবে**—ব্যক্তিগত তথ্য, ফোন/রোল/পাসওয়ার্ড বা নিরাপত্তার দুর্বলতা দেবেন না। অ্যাপ হলে Full/Lite, version ও OS জানান। ইন্টারনেট ও JavaScript লাগে; পুরো CHUGC সাইট/অ্যাপ মিলিয়ে ঘণ্টায় ৫টি গ্রহণ হয়। Issue delivery সাধারণত ১৫ মিনিট অন্তর, GitHub বিলম্ব হতে পারে। Offline/ব্যর্থতায় লেখা থাকে; acknowledgement হারালে আবার পাঠানোয় duplicate হতে পারে। নিরাপত্তা রিপোর্ট শুধু https://github.com/numb-netizen/Temp/security/advisories/new (একই মালিকের আগে থেকে সক্রিয় Temp private পথ; login প্রয়োজন)।
 
-নতুন private `study_feedback_queue`/`study-feedback` service ও এই রিপোর exact signed main worker ব্যবহৃত; Temp-এর পুরোনো queue/function/records/worker অপরিবর্তিত। পুরোনো beta.1 bundled form পুরোনো Temp পথে যেতে পারে—এই নতুন {{VERSION}} বা https://web.chugc.workers.dev/feedback.html ব্যবহার করুন। Native smoke-এ real network-blocked offline request ও **mocked** accepted/quota/server/network failure পরীক্ষা হয়; production test Issue/submission নয়। Tracker/quiz উত্তর বা credentials পাঠানো হয় না।
+নতুন private `study_feedback_queue`/`study-feedback` service ও এই রিপোর exact signed main worker ব্যবহৃত; Temp-এর পুরোনো queue/function/records/worker অপরিবর্তিত। পুরোনো beta.1 bundled form পুরোনো Temp পথে যেতে পারে—এই নতুন {{VERSION}} বা https://chugc.bond/feedback.html ব্যবহার করুন। Native smoke-এ real network-blocked offline request ও **mocked** accepted/quota/server/network failure পরীক্ষা হয়; production test Issue/submission নয়। Tracker/quiz উত্তর বা credentials পাঠানো হয় না।
 
 ## যাচাই ও সোর্স
 

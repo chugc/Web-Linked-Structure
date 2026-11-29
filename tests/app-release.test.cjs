@@ -109,6 +109,6 @@ test('desktop and Android packaged-app smoke tests include the actual offline qu
     for (const token of ["['science','arts','commerce']", 'HSC_BANGLA_MCQ_BANK.questions.length !== 130', '#mcq-start', '#mcq-confirm-yes', '.mcq-review-item']) assert.ok(source.includes(token), token);
   }
   assert.ok(desktop.includes('UPDATE_ORIGIN'));
-  assert.ok(read('desktop/updater.cjs').includes('https://web.chugc.workers.dev/'));
-  assert.match(read('android/app/src/main/java/bd/edu/hsc2027/NavigationPolicy.java'), /UPDATE_HOME = "https:\/\/web\.chugc\.workers\.dev\/"/);
+  assert.ok(read('desktop/updater.cjs').includes('https://chugc.bond/'));
+  assert.match(read('android/app/src/main/java/bd/edu/hsc2027/NavigationPolicy.java'), /UPDATE_HOME = "https:\/\/chugc\.bond\/"/);
 });

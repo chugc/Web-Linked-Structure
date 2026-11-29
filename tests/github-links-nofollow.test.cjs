@@ -31,5 +31,5 @@ test('the homepage and sitemap never point at the repository', () => {
   const sitemap = fs.readFileSync(path.join(site, 'sitemap.xml'), 'utf8');
   const sitemapHosts = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).host);
   assert.ok(sitemapHosts.length > 0, 'sitemap still lists the public pages');
-  assert.deepEqual([...new Set(sitemapHosts)], ['web.chugc.workers.dev'], 'sitemap lists only site URLs');
+  assert.deepEqual([...new Set(sitemapHosts)], ['chugc.bond'], 'sitemap lists only site URLs');
 });

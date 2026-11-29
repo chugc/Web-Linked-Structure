@@ -23,13 +23,13 @@ Full-এর পাশাপাশি সাইট sync ও feedback-সহ **Lit
 - স্থানীয় বাংলা fonts, অধ্যায়ের tracker, বিজ্ঞান/মানবিক/ব্যবসায় শিক্ষার তিন routine, **১৩০ প্রশ্নের বাংলা MCQ** ও worksheet offline কাজ করে। MCQ start/answer/submit/review, সাত দিনের প্রতিটি routine, পৃষ্ঠা বদল ও process restart-এর পর tracker/theme persistence—দুই OS-এর **আসল packaged app**-এ পরীক্ষা হয়েছে। `TEST-RESULTS.json`-এ ব্যবহৃত system-engine version ও ফল আছে। এটি beta smoke/regression পরীক্ষা, সব OS/hardware-এ নিশ্চয়তা নয়।
 - ভিডিও, feedback, college portal, WhatsApp ও external links-এর জন্য internet প্রয়োজন। Portal credentials অ্যাপ নেয় না। External page সাধারণ browser-এ; permissions deny, কোনো native JS bridge বা analytics/account যোগ হয়নি।
 - Lite, full app, Android, পুরোনো HSC Lite ও browser-এর profile **আলাদা**। Automatic progress migration/sync নেই; পুরোনো progress রাখতে পুরোনো app/data মুছবেন না। Lite profile clear করলে নিজের স্থানীয় progress হারাবে।
-- নতুন site content-এর জন্য অনলাইনে `https://web.chugc.workers.dev/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের SHA-256 hash যাচাই করে নিরাপদে site update নেওয়া যায়; binary auto-update নেই। **ছোট archive মানেই dependencies-সহ মোট install size ছোট বা RAM কম—এমন নিশ্চয়তা নয়।**
+- নতুন site content-এর জন্য অনলাইনে `https://chugc.bond/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের SHA-256 hash যাচাই করে নিরাপদে site update নেওয়া যায়; binary auto-update নেই। **ছোট archive মানেই dependencies-সহ মোট install size ছোট বা RAM কম—এমন নিশ্চয়তা নয়।**
 
 ## সাইট ও অ্যাপের নিজস্ব feedback
 
 `feedback.html`-এ বিষয় ও বিবরণ পাঠালে GitHub account ছাড়াই গ্রহণের চেষ্টা হয়। **লেখা এই রিপোর public GitHub Issue হবে**—ব্যক্তিগত তথ্য, ফোন/রোল/পাসওয়ার্ড বা নিরাপত্তার দুর্বলতা দেবেন না। অ্যাপ হলে Full/Lite, version ও OS জানান। ইন্টারনেট ও JavaScript লাগে; পুরো CHUGC সাইট/অ্যাপ মিলিয়ে ঘণ্টায় ৫টি গ্রহণ হয়। Issue delivery সাধারণত ১৫ মিনিট অন্তর, GitHub বিলম্ব হতে পারে। Offline/ব্যর্থতায় লেখা থাকে; acknowledgement হারালে আবার পাঠানোয় duplicate হতে পারে। নিরাপত্তা রিপোর্ট শুধু https://github.com/numb-netizen/Temp/security/advisories/new (একই মালিকের আগে থেকে সক্রিয় Temp private পথ; login প্রয়োজন)।
 
-নতুন private `study_feedback_queue`/`study-feedback` service ও এই রিপোর exact signed main worker ব্যবহৃত; Temp-এর পুরোনো queue/function/records/worker অপরিবর্তিত। পুরোনো beta.1 bundled form পুরোনো Temp পথে যেতে পারে—এই নতুন {{VERSION}} বা https://web.chugc.workers.dev/feedback.html ব্যবহার করুন। Native smoke-এ real network-blocked offline request ও **mocked** accepted/quota/server/network failure পরীক্ষা হয়; production test Issue/submission নয়। Tracker/quiz উত্তর বা credentials পাঠানো হয় না।
+নতুন private `study_feedback_queue`/`study-feedback` service ও এই রিপোর exact signed main worker ব্যবহৃত; Temp-এর পুরোনো queue/function/records/worker অপরিবর্তিত। পুরোনো beta.1 bundled form পুরোনো Temp পথে যেতে পারে—এই নতুন {{VERSION}} বা https://chugc.bond/feedback.html ব্যবহার করুন। Native smoke-এ real network-blocked offline request ও **mocked** accepted/quota/server/network failure পরীক্ষা হয়; production test Issue/submission নয়। Tracker/quiz উত্তর বা credentials পাঠানো হয় না।
 
 ## যাচাই ও উৎস
 
@@ -38,7 +38,7 @@ Full-এর পাশাপাশি সাইট sync ও feedback-সহ **Lit
 - Source commit: [`{{SOURCE_SHA}}`](https://github.com/chugc/Web-Linked-Structure/commit/{{SOURCE_SHA}})
 - Build and native tests: {{RUN_URL}}
 - এই immutable prerelease: {{RELEASE_URL}}
-- Download page: https://web.chugc.workers.dev/android-app.html#lite-download
+- Download page: https://chugc.bond/android-app.html#lite-download
 - Full desktop apps / পুরোনো debug Android (পৃথক {{VERSION}}): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v{{VERSION}}
 - প্রধান signed Android (পৃথক, Lite signing নয়): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed
 - আগের Lite beta.1 / beta.2 (অপরিবর্তিত): https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2

@@ -24,7 +24,7 @@ test('IndexNow request follows the protocol: host, key, matching keyLocation, ab
   assert.equal(ENDPOINT, 'https://api.indexnow.org/indexnow');
   const body = payload(urls, key);
   assert.deepEqual(Object.keys(body), ['host', 'key', 'keyLocation', 'urlList']);
-  assert.equal(body.host, HOST); assert.equal(HOST, 'web.chugc.workers.dev');
+  assert.equal(body.host, HOST); assert.equal(HOST, 'chugc.bond');
   assert.equal(body.keyLocation, `${BASE}/${key}.txt`);
   assert.ok(body.urlList.length >= 30 && body.urlList.length <= 10000);
   for (const url of body.urlList) assert.equal(new URL(url).host, HOST, url);
@@ -65,8 +65,8 @@ test('IndexNow submission lives in its own workflow because no Pages publisher e
 test('deploy-time sitemap carries real git dates while the committed sitemap stays date-free', () => {
   assert.doesNotMatch(read('sitemap.xml'), /lastmod/);
   const xml = makeSitemap(site, {lastmod: name => name === 'index.html' ? '2026-11-19' : null});
-  assert.match(xml, /<url><loc>https:\/\/web\.chugc\.workers\.dev\/<\/loc><lastmod>2026-11-19<\/lastmod><\/url>/);
-  assert.match(xml, /<url><loc>https:\/\/web\.chugc\.workers\.dev\/physics\.html<\/loc><\/url>/);
+  assert.match(xml, /<url><loc>https:\/\/chugc\.bond\/<\/loc><lastmod>2026-11-19<\/lastmod><\/url>/);
+  assert.match(xml, /<url><loc>https:\/\/chugc\.bond\/physics\.html<\/loc><\/url>/);
   assert.match(gitLastmod(site)('index.html'), /^\d{4}-\d{2}-\d{2}$/);
   assert.equal(gitLastmod(site)('no-such-page.html'), null);
 });

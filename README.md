@@ -2,7 +2,7 @@
 
 চুনারুঘাট সরকারি কলেজের HSC ব্যাচ ২০২৭-এর শিক্ষার্থীদের জন্য তৈরি স্টাডি প্ল্যাটফর্ম।
 
-**সাইটের মূল ঠিকানা:** https://web.chugc.workers.dev/
+**সাইটের মূল ঠিকানা:** https://chugc.bond/
 
 ## ফরমাল একাডেমিক ডিজাইন
 
@@ -54,16 +54,16 @@
 
 ## নতুন ভিডিও ও ICT টপিক MCQ
 
-- **[হাদির বিশেষ বক্তব্য](https://web.chugc.workers.dev/hadi-speech.html)** — ১ মিনিট ৫৫ সেকেন্ডের মূল ভিডিও, হোম থেকে লিংক; native player, নিজে চালানো, পোস্টার ও ডাউনলোড। উৎসে যাচাই করা subtitle/পূর্ণ transcript নেই—পেজে এই সীমা স্পষ্ট বলা আছে।
-- **[ICT: টপোলজি ও কেবল](https://web.chugc.workers.dev/ict-mcq-test.html)** — ২য় অধ্যায়ের একটি টপিকের **২৪টি AI-খসড়া প্রশ্ন ও ব্যাখ্যা**; শিক্ষকের যাচাই বাকি। ১০/২০/২৪টি নিয়ে offline/local test, ঐচ্ছিক ৪০ সেকেন্ড/প্রশ্ন, ৩ বার বাছাইয়ের পরে lock, নম্বর/ভুল/বাদ ও ব্যাখ্যা। সময়সীমা বন্ধ করা যায়; JavaScript না চললেও সব প্রশ্নের শিট পড়া যায়। নাম/ইমেইল লাগে না; উত্তর/নম্বর কোথাও পাঠানো বা সেভ করা হয় না, tracker-এর টিক বদলায় না।
+- **[হাদির বিশেষ বক্তব্য](https://chugc.bond/hadi-speech.html)** — ১ মিনিট ৫৫ সেকেন্ডের মূল ভিডিও, হোম থেকে লিংক; native player, নিজে চালানো, পোস্টার ও ডাউনলোড। উৎসে যাচাই করা subtitle/পূর্ণ transcript নেই—পেজে এই সীমা স্পষ্ট বলা আছে।
+- **[ICT: টপোলজি ও কেবল](https://chugc.bond/ict-mcq-test.html)** — ২য় অধ্যায়ের একটি টপিকের **২৪টি AI-খসড়া প্রশ্ন ও ব্যাখ্যা**; শিক্ষকের যাচাই বাকি। ১০/২০/২৪টি নিয়ে offline/local test, ঐচ্ছিক ৪০ সেকেন্ড/প্রশ্ন, ৩ বার বাছাইয়ের পরে lock, নম্বর/ভুল/বাদ ও ব্যাখ্যা। সময়সীমা বন্ধ করা যায়; JavaScript না চললেও সব প্রশ্নের শিট পড়া যায়। নাম/ইমেইল লাগে না; উত্তর/নম্বর কোথাও পাঠানো বা সেভ করা হয় না, tracker-এর টিক বদলায় না।
 - `Temp`-এর pinned `f7e5613` থেকে শুধু প্রাসঙ্গিক data/media আনা; online exam backend/analytics নয়। আগের বাংলা MCQ/playlist ও নিজস্ব feedback অপরিবর্তিত। `node scripts/ict-mcq.cjs [--check]` local bank ও HTML sheet তৈরি/যাচাই করে। [সূত্র, checksum, পরীক্ষা ও সীমা](docs/ict-topic-mcq.md)।
 - ৯ MB ভিডিওটি website-only; পেজ/পোস্টার/ICT test offline manifest-এ থাকলেও MP4 থাকে না। পরবর্তী Android/Full/Lite package থেকেও MP4 বাদ পড়ে; অ্যাপে প্রয়োজনে **মূল ভিডিও (GitHub)** বাইরের ব্রাউজারে খুলতে হবে। ইতিমধ্যে প্রকাশিত signed APK বা Full/Lite release বদলায় না।
 
 ## পুরোনো কলেজ সাইটের তথ্য, গ্যালারি ও শিক্ষক-সূত্র
 
-- **[আর্কাইভের তথ্য](https://web.chugc.workers.dev/college-info.html#archive-info)** — ১৪ এপ্রিল ২০২৬-এর সংরক্ষিত পাতার EIIN/ঠিকানা, আলাদা পুরোনো যোগাযোগ এবং প্রকাশের তারিখসহ ঐতিহাসিক নোটিশের উল্লেখ। Capture date তথ্য হালনাগাদের তারিখ নয়; পুরোনো ফরমকে চালু আবেদন বলা হয় না। বইয়ের ইতিহাস/বর্তমান রাখা যোগাযোগ বদলানো হয়নি; পুরোনো `?page_id=167`-কে সঠিকভাবে ফলাফলের পৃষ্ঠা বলা হয়েছে।
-- **[ফটো গ্যালারি](https://web.chugc.workers.dev/college-info.html#photo-gallery)** — আগের ব্যবহারকারী-প্রদত্ত ক্যাম্পাসের লোকাল ছবি এবং আর্কাইভের ক্যাপশনসহ দুইটি পুরোনো ছবির উৎস। বাইরের ছবি শুধু নিজে বোতাম চাপলে লোড হয়; ১৫ সেকেন্ডে না এলে স্পষ্ট error ও মূল ছবির link থাকে। No-JS-তেও source link আছে। দূরের JPEG এই পরিবেশে নামানো/ছবি দেখে যাচাই করা যায়নি; fixture tests সত্যিকারের Wayback availability-এর প্রমাণ নয়। বাইরের ছবিগুলো offline bundle-এ নেই।
-- **[শিক্ষকতথ্যের উৎস](https://web.chugc.workers.dev/teachers.html#teacher-sources)** — আগের ১৪টি ছবিযুক্ত পরিচিতি, ফোন ও শিক্ষক পরিষদ অপরিবর্তিত। যাচাইকৃত teacher Facebook URL প্রতিষ্ঠা করা যায়নি, তাই কোনো অনুমানভিত্তিক profile/SDK/embed যোগ হয়নি; পুরোনো তালিকা আলাদা করে চিহ্নিত।
+- **[আর্কাইভের তথ্য](https://chugc.bond/college-info.html#archive-info)** — ১৪ এপ্রিল ২০২৬-এর সংরক্ষিত পাতার EIIN/ঠিকানা, আলাদা পুরোনো যোগাযোগ এবং প্রকাশের তারিখসহ ঐতিহাসিক নোটিশের উল্লেখ। Capture date তথ্য হালনাগাদের তারিখ নয়; পুরোনো ফরমকে চালু আবেদন বলা হয় না। বইয়ের ইতিহাস/বর্তমান রাখা যোগাযোগ বদলানো হয়নি; পুরোনো `?page_id=167`-কে সঠিকভাবে ফলাফলের পৃষ্ঠা বলা হয়েছে।
+- **[ফটো গ্যালারি](https://chugc.bond/college-info.html#photo-gallery)** — আগের ব্যবহারকারী-প্রদত্ত ক্যাম্পাসের লোকাল ছবি এবং আর্কাইভের ক্যাপশনসহ দুইটি পুরোনো ছবির উৎস। বাইরের ছবি শুধু নিজে বোতাম চাপলে লোড হয়; ১৫ সেকেন্ডে না এলে স্পষ্ট error ও মূল ছবির link থাকে। No-JS-তেও source link আছে। দূরের JPEG এই পরিবেশে নামানো/ছবি দেখে যাচাই করা যায়নি; fixture tests সত্যিকারের Wayback availability-এর প্রমাণ নয়। বাইরের ছবিগুলো offline bundle-এ নেই।
+- **[শিক্ষকতথ্যের উৎস](https://chugc.bond/teachers.html#teacher-sources)** — আগের ১৪টি ছবিযুক্ত পরিচিতি, ফোন ও শিক্ষক পরিষদ অপরিবর্তিত। যাচাইকৃত teacher Facebook URL প্রতিষ্ঠা করা যায়নি, তাই কোনো অনুমানভিত্তিক profile/SDK/embed যোগ হয়নি; পুরোনো তালিকা আলাদা করে চিহ্নিত।
 - `data/college-archive.json` ও `node scripts/college-archive.cjs [--check]` তারিখসহ HTML তৈরি/যাচাই করে। remote images/MP4 বাদ থাকে। বিস্তারিত [সূত্র, network/native সীমা ও পরীক্ষা](docs/college-archive-gallery.md)।
 
 ## বাংলা ১ম পত্রের MCQ অনুশীলন
@@ -88,7 +88,7 @@
 - প্রতিটি প্রকাশ্য উপপেজের **এই পেজের সংযোগ** অংশে সম্পর্কিত বিষয়, বিভাগ, পড়ার টুল ও প্রাসঙ্গিক তথ্যের পারস্পরিক লিংক আছে। দীর্ঘ তালিকা খোলা/বন্ধ করা যায়।
 - বাংলা, English-এর দুই পত্র ও ICT একই পেজ ব্যবহার করে তিন বিভাগে যুক্ত; বিভাগভিত্তিক আলাদা কপি নয়। অর্থনীতি মানবিকেই আছে, ব্যবসায় শিক্ষার তালিকায় নয়।
 - বিষয় থেকে ক্লাস ও ট্র্যাকারের সংশ্লিষ্ট কার্ডে সরাসরি যাওয়া যায়; কার্ডে বিষয়ের পেজে ফেরার লিংকও আছে। নির্দিষ্ট আগের/পরের বিষয়ের বাধ্যতামূলক ক্রম নেই।
-- Breadcrumb শুধু বিষয়ের অবস্থান বুঝতে সাহায্য করে, বাধ্যতামূলক যাতায়াতের পথ নয়। বিদ্যমান HTML ফাইলের নাম ও tracker storage key অপরিবর্তিত; নতুন public origin `https://web.chugc.workers.dev` অনুযায়ী canonical হালনাগাদ। সরানো/পুরোনো compatibility পেজগুলো নেটওয়ার্কের বাইরে থাকে।
+- Breadcrumb শুধু বিষয়ের অবস্থান বুঝতে সাহায্য করে, বাধ্যতামূলক যাতায়াতের পথ নয়। বিদ্যমান HTML ফাইলের নাম ও tracker storage key অপরিবর্তিত; নতুন public origin `https://chugc.bond` অনুযায়ী canonical হালনাগাদ। সরানো/পুরোনো compatibility পেজগুলো নেটওয়ার্কের বাইরে থাকে।
 - নেভিগেশন সাধারণ HTML লিংকে তৈরি: JavaScript বা API ছাড়াই এবং Android/desktop-এর offline snapshot-এ চলে। অনলাইন ভিডিও ও বাইরের সেবায় ইন্টারনেট লাগে।
 
 ### নেভিগেশনের ফাইল ও রক্ষণাবেক্ষণ
@@ -129,7 +129,7 @@ Browser পরীক্ষাগুলো: CI-তে Android presentation, web-l
 
 ## সাইট প্রকাশ (শুধু Cloudflare Workers)
 
-প্রকাশ্য সাইট এখন **Cloudflare Workers**-এ চলে: **https://web.chugc.workers.dev/** — root-এ `site/` ফোল্ডারের কনটেন্ট, শেষে `/site/` নয়। `wrangler.toml`-এ `[assets] directory = "./site"` ঠিক করে দিয়েছে; `CNAME`, `docs/CNAME`, `site/CNAME` আর নেই।
+প্রকাশ্য সাইট এখন **Cloudflare Workers**-এ চলে: **https://chugc.bond/** — root-এ `site/` ফোল্ডারের কনটেন্ট, শেষে `/site/` নয়। `wrangler.toml`-এ `[assets] directory = "./site"` ঠিক করে দিয়েছে; `CNAME`, `docs/CNAME`, `site/CNAME` আর নেই।
 
 ### Cloudflare Workers Builds (স্বয়ংক্রিয় deploy)
 
@@ -161,7 +161,7 @@ Public origin, পুরোনো ডোমেইন থেকে storage compat
 আগে IndexNow ping করাটা `.github/workflows/pages.yml`-এর ভিতরে ছিল, কিন্তু ওই Pages deploy job কখনো চলত না — তাই কোনো ping যেত না। Pages publisher-টা পুরোপুরি সরানোর পর এখন **একমাত্র** `.github/workflows/indexnow.yml` `main`-এ `site/**` বদলালেই চলে:
 
 - শুধু **বদলানো পেজের** URL পাঠায় (`--before <আগের sha> --after <নতুন sha>`), শুধু asset cache-busting (`?v=`) বদলালে কিছু পাঠায় না; `workflow_dispatch`-এ `indexnow_all=true` দিলে সitemap-এর সব URL যায়।
-- পাঠানোর আগে অপেক্ষা করে যতক্ষণ `https://web.chugc.workers.dev/sitemap.xml` ও `<key>.txt` নতুন Workers build থেকে live না হয় (সর্বোচ্চ ~৫ মিনিট), যাতে search engine পুরোনো তালিকা না পায়।
+- পাঠানোর আগে অপেক্ষা করে যতক্ষণ `https://chugc.bond/sitemap.xml` ও `<key>.txt` নতুন Workers build থেকে live না হয় (সর্বোচ্চ ~৫ মিনিট), যাতে search engine পুরোনো তালিকা না পায়।
 - নতুন key ফাইল যোগ/বদল করলে `tests/indexnow.test.cjs` fail করবে; key public, ইচ্ছাকৃতভাবে। `node scripts/indexnow.cjs --all --dry-run` দিয়ে payload না পাঠিয়ে দেখা যায়।
 
 **এখনো বাকি (আপনার অ্যাকাউন্টে):** Search Console/Bing-এ property verify করে sitemap জমা দেওয়া — নিচের ধাপগুলো।
@@ -177,8 +177,8 @@ Public origin, পুরোনো ডোমেইন থেকে storage compat
 - ✅ **নতুন commit-এর author/committer ঠিকানা** `chugc <360343432+chugc@users.noreply.github.com>` — GitHub-এর noreply, তাই আসল Gmail আর নতুন commit-এ প্রকাশ পাবে না। ⚠️ `.git/config` snapshot-এ থাকে না, তাই প্রতিটি commit-এ `git -c user.email=… -c user.name=…` দিয়ে identity ঠিক রাখুন; আর **পুরোনো ১৮টি commit-এ আসল Gmail এখনো history-তে আছে** — সেগুলো শুধু history rewrite (force-push) দিয়েই সরানো যায়, যা সব tag/release unbind করবে।
 - 🔎 **ইতিমধ্যে index হওয়া পাতা** (repo, release, PR) নিজে থেকে মুছে যায় না। Google Search Console → **Removals → New request → URL prefix** এবং Brave-এ `site:github.com/chugc` দিয়ে পরীক্ষা করে দেখুন। Removal সাধারণত ~৬ মাসের জন্য কাজ করে; repo-তে বাইরের কোনো লিংক না থাকলে স্থায়ীভাবে সরে যাওয়ার সম্ভাবনা বেশি।
 
-1. [Google Search Console](https://search.google.com/search-console/) খুলে নিজের Google অ্যাকাউন্টে **Add property → URL prefix**-এ `https://web.chugc.workers.dev/` দিন। HTML-file পদ্ধতিতে আপনার অ্যাকাউন্টের জন্য দেওয়া ফাইল লাগবে। রিপোতে থাকা `googleb7da7b15e33059e0.html` কেবল যে অ্যাকাউন্টের জন্য ইস্যু হয়েছে সেটির যাচাইয়ে কাজে লাগবে; অন্য অ্যাকাউন্টের জন্য আলাদা ফাইল লাগতে পারে। নির্দেশনা: [Google ownership verification](https://support.google.com/webmasters/answer/9008080)।
-2. মালিকানা যাচাই হলে **Sitemaps**-এ `https://web.chugc.workers.dev/sitemap.xml` জমা দিন। **URL inspection** দিয়ে হোমপেজ পরীক্ষা ও প্রয়োজনে indexing request করা যায়। জমা দেওয়া সফল ও index হওয়া আলাদা বিষয়।
+1. [Google Search Console](https://search.google.com/search-console/) খুলে নিজের Google অ্যাকাউন্টে **Add property → URL prefix**-এ `https://chugc.bond/` দিন। HTML-file পদ্ধতিতে আপনার অ্যাকাউন্টের জন্য দেওয়া ফাইল লাগবে। রিপোতে থাকা `googleb7da7b15e33059e0.html` কেবল যে অ্যাকাউন্টের জন্য ইস্যু হয়েছে সেটির যাচাইয়ে কাজে লাগবে; অন্য অ্যাকাউন্টের জন্য আলাদা ফাইল লাগতে পারে। নির্দেশনা: [Google ownership verification](https://support.google.com/webmasters/answer/9008080)।
+2. মালিকানা যাচাই হলে **Sitemaps**-এ `https://chugc.bond/sitemap.xml` জমা দিন। **URL inspection** দিয়ে হোমপেজ পরীক্ষা ও প্রয়োজনে indexing request করা যায়। জমা দেওয়া সফল ও index হওয়া আলাদা বিষয়।
 3. [Bing Webmaster Tools](https://www.bing.com/webmasters/) থেকে সাইট যোগ ও যাচাই করুন, অথবা আগে যাচাই করা Search Console property [import করুন](https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/)। এরপর Sitemaps-এ একই URL জমা দিন। আগের `BingSiteAuth.xml` ফাইলও নির্দিষ্ট যাচাইয়ের জন্য; অ্যাকাউন্টে যাচাই সম্পন্ন হয়েছে কি না নিজে দেখুন।
 4. নতুন পেজ যোগ করলে নির্ভুল বিষয়ভিত্তিক title ও description, canonical এবং হোম থেকে সাধারণ HTML লিংক দিন; `node --test tests/seo.test.cjs` ও sitemap check চালান। যাচাই ফাইল নিজের অ্যাকাউন্ট অনুযায়ী না বদলে সরাবেন না।
 
@@ -201,7 +201,7 @@ cd site && python3 -m http.server 8000
 
 ## CHUGC Study Portal — Android, Windows ও Linux
 
-এই সাইটের **নিজস্ব** অ্যাপের ডাউনলোড: https://web.chugc.workers.dev/android-app.html । **প্রধান Android download** এখন [release-signed beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed): non-debuggable APK, public signer certificate, SHA-256 checksum ও source/build provenance-সহ। Windows x64 installer ও Linux x64 AppImage আগের [Full beta.2 release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এই আছে; পুরোনো debug Android ও Full/Lite beta.1/beta.2 tags/assets/hashes অপরিবর্তিত। পুরোনো Temp app-এর লিংক নয়। বিস্তারিত: [Application releases](docs/application-releases.md), [signed Android release notes](docs/android-signed-release-notes.md)।
+এই সাইটের **নিজস্ব** অ্যাপের ডাউনলোড: https://chugc.bond/android-app.html । **প্রধান Android download** এখন [release-signed beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4-android-signed): non-debuggable APK, public signer certificate, SHA-256 checksum ও source/build provenance-সহ। Windows x64 installer ও Linux x64 AppImage আগের [Full beta.2 release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এই আছে; পুরোনো debug Android ও Full/Lite beta.1/beta.2 tags/assets/hashes অপরিবর্তিত। পুরোনো Temp app-এর লিংক নয়। বিস্তারিত: [Application releases](docs/application-releases.md), [signed Android release notes](docs/android-signed-release-notes.md)।
 
 ### Android অ্যাপ
 
@@ -217,7 +217,7 @@ Android Studio-তে `android/` খুলে বা JDK 17 ও Android SDK 35 �
 
 ### অফলাইন সাইট ও আপডেট
 
-Pages workflow প্রতিবার deploy করার সময় `scripts/offline-manifest.cjs` দিয়ে ফাইলের SHA-256 তালিকা তৈরি করে। Android অ্যাপ শুধু মূল HTTPS সাইট থেকে ওই তালিকা ও ফাইল ডাউনলোড করে; সম্পূর্ণ সেটের আকার ও প্রতিটি hash যাচাইয়ের পরই ব্যবহারকারীকে নতুন তথ্য চালু করার বোতাম দেখায়। সংযোগ বা যাচাই ব্যর্থ হলে পুরোনো সম্পূর্ণ কপি চালু থাকে। নতুন build-এ remote update `https://web.chugc.workers.dev/` থেকে আসে; অন্তর্নির্মিত এবং হালনাগাদ পেজ ইচ্ছাকৃতভাবে একই পুরোনো intercepted offline `https://hsc2027.de5.net` origin ব্যবহার করে, যাতে একই ইনস্টলেশনের স্থানীয় tracker storage থাকে; কোনো গোপন key অ্যাপে রাখা হয় না। ভিন্ন signing key হলে সরাসরি app update হবে না; পুরোনো progress রাখতে app আনইনস্টল বা data clear করবেন না। পুরোনো app রেখেই অনলাইন সাইট ব্যবহার করতে পারেন।
+Pages workflow প্রতিবার deploy করার সময় `scripts/offline-manifest.cjs` দিয়ে ফাইলের SHA-256 তালিকা তৈরি করে। Android অ্যাপ শুধু মূল HTTPS সাইট থেকে ওই তালিকা ও ফাইল ডাউনলোড করে; সম্পূর্ণ সেটের আকার ও প্রতিটি hash যাচাইয়ের পরই ব্যবহারকারীকে নতুন তথ্য চালু করার বোতাম দেখায়। সংযোগ বা যাচাই ব্যর্থ হলে পুরোনো সম্পূর্ণ কপি চালু থাকে। নতুন build-এ remote update `https://chugc.bond/` থেকে আসে; অন্তর্নির্মিত এবং হালনাগাদ পেজ ইচ্ছাকৃতভাবে একই পুরোনো intercepted offline `https://hsc2027.de5.net` origin ব্যবহার করে, যাতে একই ইনস্টলেশনের স্থানীয় tracker storage থাকে; কোনো গোপন key অ্যাপে রাখা হয় না। ভিন্ন signing key হলে সরাসরি app update হবে না; পুরোনো progress রাখতে app আনইনস্টল বা data clear করবেন না। পুরোনো app রেখেই অনলাইন সাইট ব্যবহার করতে পারেন।
 
 ## Windows ও Linux ডেস্কটপ অ্যাপ (beta)
 
@@ -248,7 +248,7 @@ CI-তে আলাদা temporary self-signed certificate দিয়ে sign
 
 ### ছোট system-library Lite অ্যাপ (আলাদা beta)
 
-পূর্ণ অ্যাপের পাশাপাশি **CHUGC Study Portal Lite 1.0.0-beta.2**: [নিজস্ব Lite release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2), [ডাউনলোড ও dependency](https://web.chugc.workers.dev/android-app.html#lite-download)। নতুন feedback-সহ beta.2 যোগ হয়েছে; আগের Full ও Lite beta.1 release/tag/bytes অপরিবর্তিত। Lite-এ Chromium/Electron বা ব্যক্তিগত framework runtime bundle হয় না; archive ছোট হলেও missing system dependency download ও install space বড় হতে পারে। RAM কম হওয়ার নিশ্চয়তা নয়।
+পূর্ণ অ্যাপের পাশাপাশি **CHUGC Study Portal Lite 1.0.0-beta.2**: [নিজস্ব Lite release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2), [ডাউনলোড ও dependency](https://chugc.bond/android-app.html#lite-download)। নতুন feedback-সহ beta.2 যোগ হয়েছে; আগের Full ও Lite beta.1 release/tag/bytes অপরিবর্তিত। Lite-এ Chromium/Electron বা ব্যক্তিগত framework runtime bundle হয় না; archive ছোট হলেও missing system dependency download ও install space বড় হতে পারে। RAM কম হওয়ার নিশ্চয়তা নয়।
 
 - **Windows 10 1903+ / Windows 11 x64:** OS-এর .NET Framework 4.8+ ও shared Edge WebView2 Runtime। .NET 10 Desktop Runtime লাগে না। WebView2 অনুপস্থিত হলে আলাদা official install প্রয়োজন। ZIP পুরো extract করে `CHUGC-Study-Portal-Lite.exe` চালান। Unsigned beta/SmartScreen সতর্কতা প্রযোজ্য। Virtual-host mapping থেকে স্থানীয় snapshot চলে; Windows-এ HTTP server/admin access লাগে না।
 - **Ubuntu 24.04 / Debian 12+ compatible .deb:** Python 3.9+, PyGObject, GTK 3 ও WebKitGTK 4.1 (2.40+)। Ubuntu 24.04 x86_64-এ installed-app GUI পরীক্ষা; `Architecture: all` সব distro/CPU পরীক্ষার দাবি নয়। `sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb` missing dependency resolve করবে। শুধু public bundled files-এর server `127.0.0.1:19829`-এ; port occupied হলে startup বন্ধ হয়। Root বা sandbox-disable দরকার নেই।

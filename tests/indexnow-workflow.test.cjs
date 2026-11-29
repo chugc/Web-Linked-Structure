@@ -26,7 +26,7 @@ test('a standalone workflow is the only IndexNow publisher after the Pages retir
   const submit = yml.indexOf('Submit changed pages to IndexNow');
   assert.ok(wait > 0 && submit > wait, 'staleness guard runs before the submission');
   const guard = yml.slice(wait, submit);
-  assert.match(guard, /SITE_ORIGIN: https:\/\/web\.chugc\.workers\.dev/);
+  assert.match(guard, /SITE_ORIGIN: https:\/\/chugc\.bond/);
   assert.match(guard, /\$SITE_ORIGIN\/sitemap\.xml/);
   assert.match(guard, /\$SITE_ORIGIN\/\$key_file/);
   assert.match(yml.slice(wait, submit), /continue-on-error: true/);

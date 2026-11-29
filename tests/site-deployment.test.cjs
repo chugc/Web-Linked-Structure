@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('no GitHub Pages publisher exists and the whole site folder stays the single Worker asset root', () => {
-  // The public site is Cloudflare Workers-only (web.chugc.workers.dev). GitHub Pages was
+  // The public site is Cloudflare Workers-only (chugc.bond). GitHub Pages was
   // retired deliberately: a second, half-working publisher is worse than no publisher.
   const workflows = fs.readdirSync(path.join(root, '.github/workflows')).filter(name => /\.ya?ml$/.test(name));
   for (const forbidden of [/uses:\s*actions\/deploy-pages@/, /uses:\s*actions\/configure-pages@/, /uses:\s*actions\/upload-pages-artifact@/, /\bpages:\s*write\b/])
@@ -17,15 +17,15 @@ test('no GitHub Pages publisher exists and the whole site folder stays the singl
   assert.equal(fs.existsSync(path.join(root, 'scripts/wait-pages-artifact.cjs')), false, 'Pages artifact gate removed');
   assert.match(read('wrangler.toml'), /directory = "\.\/site"/, 'wrangler serves the site folder at the public root');
   for (const file of ['index.html','robots.txt','sitemap.xml','offline-manifest.json','googleb7da7b15e33059e0.html','BingSiteAuth.xml']) assert.ok(fs.existsSync(path.join(root, 'site', file)), file);
-  for (const file of ['CNAME','docs/CNAME','site/CNAME']) assert.equal(fs.existsSync(path.join(root, file)), false, `${file} removed for web.chugc.workers.dev`);
+  for (const file of ['CNAME','docs/CNAME','site/CNAME']) assert.equal(fs.existsSync(path.join(root, file)), false, `${file} removed for chugc.bond`);
 });
 
-test('all public domain declarations, metadata and generators use web.chugc.workers.dev without /site/', () => {
-  assert.equal(SITE_ORIGIN, 'https://web.chugc.workers.dev');
+test('all public domain declarations, metadata and generators use chugc.bond without /site/', () => {
+  assert.equal(SITE_ORIGIN, 'https://chugc.bond');
   for (const name of fs.readdirSync(path.join(root, 'site')).filter(name => name.endsWith('.html') && !name.startsWith('google'))) {
     const html = read('site/' + name);
     assert.doesNotMatch(html, /hsc2027\.de5\.net|chugc\.cc\.cd|https:\/\/web\.chugc\.workers\.dev\/site\//, name);
-    assert.match(html, /<link rel="canonical" href="https:\/\/web\.chugc\.workers\.dev\//, name);
+    assert.match(html, /<link rel="canonical" href="https:\/\/chugc\.bond\//, name);
   }
   for (const name of ['breadcrumbs','generate-sitemap','indexnow']) assert.match(read(`scripts/${name}.cjs`), /require\('\.\/site-config\.cjs'\)/);
   assert.ok(read('site/robots.txt').includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`));
@@ -64,7 +64,10 @@ test('native downloads migrate to the new root without orphaning the stable offl
   assert.ok(policy.includes(`UPDATE_HOME = "${SITE_ORIGIN}/"`));
   const store = read('android/app/src/main/java/bd/edu/hsc2027/LocalSiteStore.java');
   assert.match(store, /UPDATE_HOME = NavigationPolicy.UPDATE_HOME/);
-  assert.match(store, /new URL\(UPDATE_HOME \+ path\)/);
+  // The canonical origin is tried first, then the previously published root, so an
+  // installed build keeps syncing after the old address redirects.
+  assert.match(store, /new URL\(origin \+ path\)/, 'downloads go through the origin list');
+  assert.match(store, /NavigationPolicy\.UPDATE_HOME_FALLBACKS/, 'the previous root stays available');
   assert.match(store, /setInstanceFollowRedirects\(false\)/);
   assert.ok(read('android/app/src/main/java/bd/edu/hsc2027/MainActivity.java').includes('webView.loadUrl(NavigationPolicy.HOME)'));
 });

@@ -1,6 +1,6 @@
 # Windows ও Linux app signing — কীভাবে করবেন
 
-Android-এর keystore **Windows বা Linux-এর জন্য ব্যবহার করবেন না**। তিন platform-এর trust/update model আলাদা। বর্তমান Android release-signed APK-এর link [download page](https://web.chugc.workers.dev/android-app.html)-এ; Windows Full/Lite এখনো unsigned এবং Linux package-এ এখানে নতুন signature যোগ করা হয়নি। নিচের কাজগুলো owner-এর নিজের device/provider-এ করতে হবে; private key/password/PFX/token chat, Git বা public artifact-এ নয়। পুরোনো release/tag/asset overwrite করবেন না।
+Android-এর keystore **Windows বা Linux-এর জন্য ব্যবহার করবেন না**। তিন platform-এর trust/update model আলাদা। বর্তমান Android release-signed APK-এর link [download page](https://chugc.bond/android-app.html)-এ; Windows Full/Lite এখনো unsigned এবং Linux package-এ এখানে নতুন signature যোগ করা হয়নি। নিচের কাজগুলো owner-এর নিজের device/provider-এ করতে হবে; private key/password/PFX/token chat, Git বা public artifact-এ নয়। পুরোনো release/tag/asset overwrite করবেন না।
 
 ## Windows: trusted Authenticode certificate লাগবে
 

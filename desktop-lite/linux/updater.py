@@ -8,7 +8,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-UPDATE_ORIGIN = 'https://web.chugc.workers.dev/'
+UPDATE_ORIGIN = 'https://chugc.bond/'
+# Kept so a build made before the move keeps syncing once the old host redirects.
+UPDATE_FALLBACK_ORIGINS = ('https://web.chugc.workers.dev/',)
 MAX_FILES = 500
 MAX_TOTAL_BYTES = 30 * 1024 * 1024
 MAX_MANIFEST_BYTES = 512 * 1024
@@ -78,7 +80,7 @@ def _manifest_hash(root_dir: pathlib.Path):
 
 def _default_fetch(url: str, max_bytes: int) -> bytes:
     parsed = urllib.parse.urlsplit(url)
-    if parsed.scheme != 'https' or f'{parsed.scheme}://{parsed.netloc}/' != UPDATE_ORIGIN:
+    if parsed.scheme != 'https' or f'{parsed.scheme}://{parsed.netloc}/' not in (UPDATE_ORIGIN, *UPDATE_FALLBACK_ORIGINS):
         raise ValueError('Refusing non-canonical update URL')
     opener = urllib.request.build_opener(_NoRedirectHandler)
     req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'CHUGC-Study-Portal-Lite/1.0'})
