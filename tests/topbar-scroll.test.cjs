@@ -30,3 +30,11 @@ test('the strip markup carries the college name, the batch note and the college 
   assert.match(html, /class="topbar-note">শিক্ষার্থীদের উদ্যোগে · HSC ব্যাচ ২০২৭/);
   assert.match(html, /class="site-topbar">[\s\S]*?কলেজ পরিচিতি/);
 });
+
+test('the mobile menu measures its offset inside the transformed bar, not from the viewport', () => {
+  const css = read('assets/style.css');
+  // nav carries translateY(--topbar-h), so descendants are positioned against nav's
+  // own box; using --header-height here would add the strip a second time.
+  assert.match(css, /\.links\{position:absolute;inset:calc\(76px \+ var\(--topbar-h\)\) 0 auto/);
+  assert.doesNotMatch(css, /\.links\{position:absolute;inset:var\(--header-height\)/);
+});
