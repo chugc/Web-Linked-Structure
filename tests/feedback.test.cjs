@@ -20,13 +20,13 @@ test('feedback stays out of navigation, with a prominent in-flow home invitation
   assert.ok(home.indexOf('feedback-invite') > home.indexOf('</header>'));
   assert.doesNotMatch(read('assets/feedback.css'), /position\s*:\s*(fixed|sticky|absolute)/);
 });
-test('feedback allows direct submission with a clear public notice and no-JavaScript fallback', () => {
+test('feedback allows direct submission with a clear private-inbox notice and no-JavaScript fallback', () => {
   const html = read('feedback.html');
   assert.match(html, /<form[^>]*id="feedback-form"/);
   assert.match(html, /name="title"[^>]*required[^>]*maxlength="120"/);
   assert.match(html, /name="body"[^>]*required[^>]*maxlength="500"/);
   assert.match(html, /type="submit" disabled/);
-  for (const text of ['Issue হিসেবে সবাই দেখতে পারবে','GitHub অ্যাকাউন্ট লাগে না','security/advisories/new','পাবলিক Issue-তে লিখো না']) assert.ok(html.includes(text),text);
+  for (const text of ['সরাসরি সাইট পরিচালকের ইমেইলে যায়','প্রকাশ্যে কোথাও দেখানো হয় না','GitHub অ্যাকাউন্ট লাগে না','security/advisories/new','পাবলিক Issue-তে লিখো না']) assert.ok(html.includes(text),text);
   const manifest = require('../scripts/offline-manifest.cjs').makeManifest(site).files;
   for (const asset of ['feedback.html','assets/feedback.css','assets/feedback.js']) assert.ok(manifest.some(x => x.path === asset), asset);
 });
