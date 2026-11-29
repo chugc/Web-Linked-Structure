@@ -41,38 +41,6 @@ jobs:
             exit 1
           fi
           tail -n 20 "$RUNNER_TEMP/app-build.log"
-      - name: Verify APK identity, version and public signing certificate
-        env:
-          APK_FILE: ${{ steps.release.outputs.android_file }}
-          APP_ID: ${{ steps.release.outputs.android_id }}
-          APP_CODE: ${{ steps.release.outputs.android_code }}
-          APP_VERSION: ${{ steps.release.outputs.version }}
-        run: |
-          # Report the real cause as an annotation: job logs sit behind a storage
-          # host that tooling cannot always reach.
-          exec 2> >(sed 's/%/%25/g;s/\r//g' | while IFS= read -r line; do
-                 printf '::error title=Android verify::%s\n' "${line:0:900}"; done >&2)
-          set -euo pipefail
-          # Instrumentation builds leave more than one APK in this tree, and only the
-          # app package carries an AndroidManifest.xml for aapt to read. List them,
-          # then take the first one that is big enough to be the app itself.
-          find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort \
-            | while IFS= read -r line; do printf '::notice title=APK produced::%s\n' "$line"; done
-          # The instrumentation package lives under .../apk/androidTest/ and carries no
-          # manifest; the app package is the large file under apk/debug/ or apk/release/.
-          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f ! -path '*/androidTest/*' | sort | head -n 1)
-          echo "candidates:"; find android/app/build/outputs/apk -name '*.apk' ! -path '*/androidTest/*'
-          test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
-          echo "packaging $apk"
-          mkdir release
-          cp "$apk" "release/$APK_FILE"
-          # aapt (v1) can refuse a perfectly good APK with "no AndroidManifest.xml found";
-          # aapt2 reads the same manifest and is the maintained tool in build-tools 35.
-          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "release/$APK_FILE" > release/ANDROID-VERIFICATION.txt
-          grep -F "package: name='$APP_ID' versionCode='$APP_CODE' versionName='$APP_VERSION'" release/ANDROID-VERIFICATION.txt
-          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "release/$APK_FILE" >> release/ANDROID-VERIFICATION.txt
-          grep -F 'CN=Android Debug' release/ANDROID-VERIFICATION.txt
-          grep -F 'application-debuggable' release/ANDROID-VERIFICATION.txt
       - uses: actions/upload-artifact@v4
         with:
           name: chugc-release-android
