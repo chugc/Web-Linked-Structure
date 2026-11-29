@@ -56,7 +56,9 @@ jobs:
           # AGP 9 stopped forcing debuggable=true in the debug build type, so a debug
           # build can now land in the release output directory. Find the one APK that
           # was actually produced instead of assuming the legacy path.
-          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f | head -n 1)
+          # Only the app APK: instrumentation builds drop *-androidTest.apk next to it
+          # and those carry no AndroidManifest.xml for aapt to read.
+          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f ! -name '*androidTest*' | head -n 1)
           test -n "$apk" || { echo '::error title=Android package::no debug APK was produced'; exit 1; }
           echo "packaging $apk"
           mkdir release
@@ -114,7 +116,9 @@ jobs:
           # AGP 9 stopped forcing debuggable=true in the debug build type, so a debug
           # build can now land in the release output directory. Find the one APK that
           # was actually produced instead of assuming the legacy path.
-          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f | head -n 1)
+          # Only the app APK: instrumentation builds drop *-androidTest.apk next to it
+          # and those carry no AndroidManifest.xml for aapt to read.
+          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f ! -name '*androidTest*' | head -n 1)
           test -n "$apk" || { echo '::error title=Android package::no debug APK was produced'; exit 1; }
           echo "packaging $apk"
           mkdir release
