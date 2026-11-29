@@ -1,20 +1,20 @@
 {
   "productName": "CHUGC Study Portal",
-  "version": "1.0.0-beta.4",
-  "tag": "study-portal-v1.0.0-beta.4",
+  "version": "1.0.0-beta.5",
+  "tag": "study-portal-v1.0.0-beta.5",
   "repository": "chugc/Web-Linked-Structure",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
-    "versionCode": 4,
+    "versionCode": 5,
     "minSdk": 23,
-    "file": "CHUGC-Study-Portal-1.0.0-beta.4-android-debug.apk"
+    "file": "CHUGC-Study-Portal-1.0.0-beta.5-android-debug.apk"
   },
   "windows": {
     "arch": "x64",
-    "file": "CHUGC-Study-Portal-1.0.0-beta.4-windows-x64-setup.exe"
+    "file": "CHUGC-Study-Portal-1.0.0-beta.5-windows-x64-setup.exe"
   },
   "linux": {
     "arch": "x86_64",
-    "file": "CHUGC-Study-Portal-1.0.0-beta.4-linux-x86_64.AppImage"
+    "file": "CHUGC-Study-Portal-1.0.0-beta.5-linux-x86_64.AppImage"
   }
 }
