@@ -53,15 +53,12 @@ jobs:
           exec 2> >(sed 's/%/%25/g;s/\r//g' | while IFS= read -r line; do
                  printf '::error title=Android verify::%s\n' "${line:0:900}"; done >&2)
           set -euo pipefail
-          # AGP 9 stopped forcing debuggable=true in the debug build type, so a debug
-          # build can now land in the release output directory. Find the one APK that
-          # was actually produced instead of assuming the legacy path.
-          # Instrumentation builds place more than one APK here and only the app package
-          # has an AndroidManifest.xml for aapt to read, so list them before choosing.
+          # Instrumentation builds leave more than one APK in this tree, and only the
+          # app package carries an AndroidManifest.xml for aapt to read. List them,
+          # then take the first one that is big enough to be the app itself.
           find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort
           apk=$(find android/app/build/outputs/apk -name '*.apk' -type f -size +1M | sort | head -n 1)
           test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
-          test -n "$apk" || { echo '::error title=Android package::no debug APK was produced'; exit 1; }
           echo "packaging $apk"
           mkdir release
           cp "$apk" "release/$APK_FILE"
