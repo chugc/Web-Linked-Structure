@@ -48,6 +48,10 @@ jobs:
           APP_CODE: ${{ steps.release.outputs.android_code }}
           APP_VERSION: ${{ steps.release.outputs.version }}
         run: |
+          # Report the real cause as an annotation: job logs sit behind a storage
+          # host that tooling cannot always reach.
+          exec 2> >(sed 's/%/%25/g;s/\r//g' | while IFS= read -r line; do
+                 printf '::error title=Android verify::%s\n' "${line:0:900}"; done >&2)
           set -euo pipefail
           # AGP 9 stopped forcing debuggable=true in the debug build type, so a debug
           # build can now land in the release output directory. Find the one APK that
@@ -102,6 +106,10 @@ jobs:
           APP_CODE: ${{ steps.release.outputs.android_code }}
           APP_VERSION: ${{ steps.release.outputs.version }}
         run: |
+          # Report the real cause as an annotation: job logs sit behind a storage
+          # host that tooling cannot always reach.
+          exec 2> >(sed 's/%/%25/g;s/\r//g' | while IFS= read -r line; do
+                 printf '::error title=Android verify::%s\n' "${line:0:900}"; done >&2)
           set -euo pipefail
           # AGP 9 stopped forcing debuggable=true in the debug build type, so a debug
           # build can now land in the release output directory. Find the one APK that
