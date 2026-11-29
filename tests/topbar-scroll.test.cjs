@@ -24,7 +24,10 @@ test('interface.js sets the shift from the real strip height, only above the mob
   const js = read('assets/interface.js');
   assert.match(js, /querySelector\('nav > \.site-topbar'\)/);
   assert.match(js, /window\.innerWidth > 1200 \? strip\.offsetHeight : 0/, 'the strip is hidden on phones');
-  assert.match(js, /window\.scrollY > 1 \? height : 0/, 'no shift at the very top of the page');
+  // Direction matters: a positive shift pushed the bar DOWN and left the strip on
+  // screen, which is exactly the bug that shipped twice.
+  assert.match(js, /window\.scrollY > 1 \? -height : 0/, 'the bar must move UP, so the value is negative');
+  assert.doesNotMatch(js, /scrollY > 1 \? height : 0/, 'a positive shift pushes the bar down');
   assert.match(js, /setProperty\('--nav-shift'/, 'the CSS variable is the only lever');
   assert.match(js, /addEventListener\('scroll', apply, \{passive: true\}\)/);
   // Never a scroll listener that hides and shows a bar on every frame.
@@ -34,10 +37,10 @@ test('interface.js sets the shift from the real strip height, only above the mob
 test('the sheet is re-fetched after a style change, not served from cache', () => {
   const html = read('index.html');
   assert.match(html, /assets\/style\.css\?v=4/, 'a changed sheet needs a new URL');
-  assert.match(html, /assets\/interface\.js\?v=3/, 'a changed script needs a new URL');
+  assert.match(html, /assets\/interface\.js\?v=4/, 'a changed script needs a new URL');
   const shell = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'site-shell.cjs'), 'utf8');
   assert.match(shell, /style\\\.css\)\\\?v=\[\^"<>\]\+\/g, '\$1\?v=4'/);
-  assert.match(shell, /interface\.js\?v=3/);
+  assert.match(shell, /interface\.js\?v=4/);
 });
 
 test('the strip markup carries the college name, the batch note and the college link', () => {

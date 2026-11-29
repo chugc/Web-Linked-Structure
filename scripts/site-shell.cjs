@@ -136,7 +136,7 @@ function withShell(id, html) {
   next = next.replace(/(assets\/android-download\.css)(?:\?v=[^"<>]+)?/g, '$1?v=4');
   next = next.replace(/(assets\/app\.js)\?v=[^"<>]+/g, '$1?v=20261119-accessibility');
   next = next.replace(/\n?<script src="assets\/interface\.js[^"<>]*"><\/script>/g, '');
-  next = next.replace(/(<script src="assets\/app\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/interface.js?v=3"></script>');
+  next = next.replace(/(<script src="assets\/app\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/interface.js?v=4"></script>');
   next = next.replace(/<meta name="theme-color" content="[^"]+">/, '<meta name="theme-color" content="#f8f9fb">');
   next = next.replace(/\n?<link rel="stylesheet" href="assets\/galaxy\.css[^"<>]*">/g, '');
   next = next.replace(/(<link rel="stylesheet" href="assets\/theme\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/galaxy.css?v=4">');
