@@ -13,6 +13,7 @@ function doPost(e) {
     var body  = String(data.body  || '').trim().slice(0, 500);
     var site  = String(data.site  || '').trim().slice(0, 60);
     var page  = String(data.page  || '').trim().slice(0, 200);
+    var repo  = String(data.repo  || '').trim().slice(0, 120);
     var name  = String(data.name  || '').trim().slice(0, 60);
     var email = String(data.email || '').trim().slice(0, 100);
     var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -33,7 +34,7 @@ function doPost(e) {
       subject: '[মতামত] ' + title + (name ? ' — ' + name : ''),
       body: 'বিষয়: ' + title + '\n\nমতামত:\n' + body +
             '\n\nনাম: ' + (name || 'দেওয়া হয়নি') + '\nইমেইল: ' + (email || 'দেওয়া হয়নি') +
-            '\n\nসাইট: ' + (site || 'অজানা') + '\nপেজ: ' + (page || 'অজানা') +
+            '\n\nসাইট: ' + (site || 'অজানা') + '\nরিপো: ' + (repo || 'অজানা') + '\nপেজ: ' + (page || 'অজানা') +
             '\nসময়: ' + Utilities.formatDate(new Date(), 'Asia/Dhaka', 'd MMM yyyy, h:mm a') +
             '\n\n(সাইটের মতামত ফর্ম থেকে স্বয়ংক্রিয়ভাবে এসেছে। ' +
             (emailOk ? 'Reply করলে উত্তর ওপরের ইমেইলে যাবে।)' : 'পাঠানোর ইমেইল দেওয়া হয়নি, Reply করলে কেউ পাবে না।)')
