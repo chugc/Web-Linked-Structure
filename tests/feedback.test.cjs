@@ -26,27 +26,31 @@ test('feedback allows direct submission with a clear private-inbox notice and no
   assert.match(html, /name="title"[^>]*required[^>]*maxlength="120"/);
   assert.match(html, /name="body"[^>]*required[^>]*maxlength="500"/);
   assert.match(html, /type="submit" disabled/);
-  for (const text of ['সরাসরি সাইট পরিচালকের ইমেইলে যায়','প্রকাশ্যে কোথাও দেখানো হয় না','GitHub অ্যাকাউন্ট লাগে না','security/advisories/new','পাবলিক Issue-তে লিখো না']) assert.ok(html.includes(text),text);
+  for (const text of ['সরাসরি সাইট পরিচালকের ইমেইলে যায়','প্রকাশ্যে কোথাও দেখানো হয় না','GitHub অ্যাকাউন্ট লাগে না']) assert.ok(html.includes(text),text);
+  // The owner wants a single private channel: no public Issue, no second security route.
+  assert.doesNotMatch(html, /github\.com\/chugc\/Web-Linked-Structure\/issues/, 'no public Issue link is offered');
+  assert.doesNotMatch(html, /security\/advisories/, 'no second security route is offered');
   const manifest = require('../scripts/offline-manifest.cjs').makeManifest(site).files;
   for (const asset of ['feedback.html','assets/feedback.css','assets/feedback.js']) assert.ok(manifest.some(x => x.path === asset), asset);
 });
-test('security policy routes sensitive reports privately and ordinary reports publicly', () => {
+test('security policy routes every report through the one private inbox', () => {
   const policy = fs.readFileSync(path.join(__dirname,'../SECURITY.md'),'utf8');
-  assert.match(policy, /security\/advisories\/new/);
   assert.match(policy, /feedback\.html/);
+  assert.match(policy, /সাইট পরিচালকের ইমেইলে/, 'the only channel is the owner inbox');
+  assert.doesNotMatch(policy, /security\/advisories|Web-Linked-Structure\/issues/, 'no public or advisory route');
   assert.match(policy, /Windows Full\/Lite এখনো unsigned/);
   assert.match(policy, /Android release-signed beta/);
   assert.match(policy, /non-debuggable/);
   assert.match(policy, /archive-এর Android beta\.1\/beta\.2 debug APK-গুলো debug-signed\/debuggable/);
-  assert.match(policy, /সবার জন্য দৃশ্যমান/);
+  assert.match(policy, /প্রকাশ্যে কোথাও যায় না/);
 });
 
 
 test('ordinary feedback goes straight to the owner Gmail through Apps Script, with no CI job in between', () => {
   const html = read('feedback.html'), js = read('assets/feedback.js');
-  // The private-security fallback stays explicit and separate.
-  assert.ok(html.includes('https://github.com/numb-netizen/Temp/security/advisories/new'));
-  assert.ok(html.includes('আগের সক্রিয় Temp পথে'), 'private-security fallback stays explicit');
+  // One private channel only: the owner's inbox.
+  assert.doesNotMatch(html, /security\/advisories|github\.com\/chugc\/Web-Linked-Structure\/issues/,
+    'no alternate public or advisory route is offered');
   // Delivery is a Google Apps Script web app: no Supabase, no token, no GitHub Actions cron.
   assert.match(js, /script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/, 'the deployed Apps Script /exec URL is wired');
   assert.doesNotMatch(js, /supabase|functions\/v1\/|GITHUB_TOKEN|SERVICE_ROLE_KEY|Authorization/);

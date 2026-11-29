@@ -151,7 +151,10 @@ const {config, downloadUrl, signedAndroid, androidDownloadUrl, androidReleaseUrl
       const page = await browser.newPage({javaScriptEnabled:false, viewport:{width:360,height:720}});
       await page.goto('http://127.0.0.1:8765/feedback.html');
       assert.equal(await page.locator('.feedback-form button').isDisabled(), true);
-      assert.equal(await page.locator('noscript a[href="https://github.com/chugc/Web-Linked-Structure/issues/new"]').count(), 1);
+      // No alternate submission route is offered: the no-JS note tells people to
+      // email the owner directly, and no GitHub Issue link exists on the page.
+      assert.equal(await page.locator('a[href*="github.com/chugc/Web-Linked-Structure/issues"]').count(), 0);
+      assert.match(await page.locator('noscript').innerText(), /ইমেইলে/);
       await page.close();
     }
     // Search crawlers and users without scripting must see the content, not opacity-zero sections.
