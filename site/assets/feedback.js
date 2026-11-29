@@ -2,24 +2,24 @@
 // No GitHub Actions, no database, no server: the site only POSTs JSON here and
 // Google mails it. The recipient address is never written anywhere — the script
 // belongs to the owner, so Session.getEffectiveUser() is the owner's account.
-// To change a deployed copy: paste this file into Apps Script, then
-// Deploy → Manage deployments → Edit → New version.
+// To change a deployed copy: paste apps-script/feedback-mailer.gs into Apps
+// Script, then Deploy → Manage deployments → Edit → New version.
 (function () {
   var form = document.getElementById('feedback-form');
   var status = document.getElementById('feedback-status');
   if (!form || !status) return;
   var button = form.querySelector('button[type="submit"]');
   button.disabled = false;
-  // Set this to the Apps Script /exec URL after deploying (see docs/feedback-worker.md).
-  var endpoint = 'APPS_SCRIPT_EXEC_URL';
+  // Deployed Apps Script web app (Deploy → Web app, Execute as: Me, Access: Anyone).
+  var endpoint = 'https://script.google.com/macros/s/AKfycbw3tHCOgdv2brR87JVGsVRZuXZJgn1IpvnbTUnnEBWFLz_t72gqwdGFbe3HLa-LOe22/exec';
+  // Every message says where it came from, so a shared mailbox stays readable.
+  var siteName = 'HSC 2027 স্টাডি পোর্টাল · https://web.chugc.workers.dev';
+  var repoUrl = 'https://github.com/chugc/Web-Linked-Structure';
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (button.disabled) return; // Also prevent duplicate programmatic submits while pending.
-    if (endpoint.indexOf('APPS_SCRIPT_EXEC_URL') !== -1) {
-      status.textContent = 'এই মুহূর্তে মতামত পাঠানোর ব্যবস্থা সক্রিয় নয়। পরে আবার চেষ্টা করো।';
-      return;
-    }
     var title = form.elements.title.value.trim(), body = form.elements.body.value.trim();
+    var name = (form.elements.name.value || '').trim(), email = (form.elements.email.value || '').trim();
     if (!title || !body) { status.textContent = 'বিষয় ও মতামত দুটোই লিখো।'; return; }
     if (title.length > 120 || body.length > 500) { status.textContent = 'বিষয় সর্বোচ্চ ১২০ ও মতামত সর্বোচ্চ ৫০০ অক্ষরে লিখো।'; return; }
     button.disabled = true;
@@ -30,8 +30,11 @@
       // text/plain keeps this a "simple" CORS request, so Apps Script needs no preflight.
       var response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
         credentials:'omit', cache:'no-store', redirect:'follow', referrerPolicy:'no-referrer',
-        body:JSON.stringify({title:title, body:body, site:'HSC 2027 স্টাডি পোর্টাল', page:location.pathname, website:''}),
-        signal:controller.signal});
+        body:JSON.stringify({
+          title:title, body:body, name:name, email:email,
+          site:siteName, repo:repoUrl, page:location.pathname,
+          website:form.elements.website ? form.elements.website.value : ''
+        }), signal:controller.signal});
       var result = await response.json();
       if (!response.ok || result.accepted !== true) {
         if (result && result.error === 'rate_limit') { status.textContent = 'এখন অনেক মতামত এসেছে। এক ঘণ্টা পরে আবার চেষ্টা করো।'; return; }

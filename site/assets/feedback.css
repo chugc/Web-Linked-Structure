@@ -37,3 +37,7 @@
 .feedback-form #feedback-status{min-height:1.5em;margin:0;color:var(--text)}
 
 .feedback-banner .eyebrow{font-size:11px}.feedback-banner h2{font-size:clamp(21px,2.4vw,27px);line-height:1.5;margin:5px 0}.feedback-banner p{font-size:14px}.feedback-banner-icon .icon{width:24px;height:24px}.feedback-card .feedback-notice{border-left:3px solid var(--gold)}.feedback-card .feedback-security{margin-top:24px}
+
+/* Honeypot: never shown to people, but still in the DOM for bots to fill in. */
+.feedback-website-trap{display:none!important}
+.optional{font-weight:400;color:var(--muted,#6b7280);font-size:.9em}

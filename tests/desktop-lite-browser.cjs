@@ -27,8 +27,10 @@ const BASE = 'http://127.0.0.1:8765/';
           assert.equal(await page.evaluate(expression), true, checks[i].name);
         }
         assert.deepEqual(errors, []);
-        assert.deepEqual(external, ['https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit'],
-          'only the intentional offline feedback probe was attempted, intercepted and aborted; no production submission');
+        const expected = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+        assert.equal(external.length, 1, 'only the intentional offline feedback probe is attempted');
+        assert.match(external[0], expected, 'the probe targets the Apps Script /exec endpoint');
+        assert.ok(!external.some(u => /supabase/.test(u)), 'the retired Supabase endpoint is never contacted');
         console.log(`PASS shared native Lite smoke expressions; process restart = ${restart}`);
       } finally { await context.close(); }
     }

@@ -72,11 +72,13 @@ const {config, downloadUrl, signedAndroid, androidDownloadUrl, androidReleaseUrl
     // Intercept submissions so tests never create an issue.
     for (const width of [320, 360, 768, 1201, 1440]) {
       const page = await browser.newPage({viewport:{width, height:720}});
-      let feedbackStatus = 429;
+      let feedbackAccepted = false;
       await page.context().route('**/*', route => {
         const url = new URL(route.request().url());
         if (url.origin === 'http://127.0.0.1:8765') return route.continue();
-        if (url.origin === 'https://cciwbmtmlrlgpgewiaqk.supabase.co' && url.pathname === '/functions/v1/study-feedback/submit') return route.fulfill({status:feedbackStatus, contentType:'application/json', headers:{'access-control-allow-origin':'*'}, body:feedbackStatus === 202 ? '{"accepted":true}' : '{"error":"rate_limit"}'});
+        // Feedback now posts to the owner's Google Apps Script web app, so the mock
+        // follows that endpoint and its accepted/rate_limit contract.
+        if (url.hostname === 'script.google.com' && /\/macros\/s\/[^/]+\/exec$/.test(url.pathname)) return route.fulfill({status:200, contentType:'application/json', headers:{'access-control-allow-origin':'*'}, body:feedbackAccepted ? '{"accepted":true}' : '{"accepted":false,"error":"rate_limit"}'});
         return route.abort();
       });
       await page.goto('http://127.0.0.1:8765/index.html');
@@ -101,13 +103,13 @@ const {config, downloadUrl, signedAndroid, androidDownloadUrl, androidReleaseUrl
       await page.locator('.feedback-form button').click();
       await page.getByRole('status').getByText('এক ঘণ্টা পরে আবার চেষ্টা করো', {exact:false}).waitFor();
       assert.equal(await page.locator('#feedback-body').inputValue(), 'পেজটি খোলে না & আমি সাহায্য চাই।');
-      feedbackStatus = 202;
+      feedbackAccepted = true;
       const [request] = await Promise.all([
-        page.waitForRequest(req => req.url().endsWith('/functions/v1/study-feedback/submit') && req.method() === 'POST'),
+        page.waitForRequest(req => /\/macros\/s\/[^/]+\/exec$/.test(new URL(req.url()).pathname) && req.method() === 'POST'),
         page.locator('.feedback-form button').click()
       ]);
-      assert.deepEqual(request.postDataJSON(), {title:'ট্র্যাকারের সমস্যা', body:'পেজটি খোলে না & আমি সাহায্য চাই।'});
-      await page.getByRole('status').getByText('তোমার মতামত গ্রহণ করা হয়েছে।', {exact:false}).waitFor();
+      assert.deepEqual(request.postDataJSON(), {title:'ট্র্যাকারের সমস্যা', body:'পেজটি খোলে না & আমি সাহায্য চাই।', name:'', email:'', site:'HSC 2027 স্টাডি পোর্টাল · https://web.chugc.workers.dev', repo:'https://github.com/chugc/Web-Linked-Structure', page:'/feedback.html', website:''});
+      await page.getByRole('status').getByText('তোমার মতামত পাঠানো হয়েছে।', {exact:false}).waitFor();
       assert.equal(await page.locator('#feedback-body').inputValue(), '');
       await page.locator('.theme-toggle').click();
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');

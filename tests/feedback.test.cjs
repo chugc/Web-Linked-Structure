@@ -48,11 +48,11 @@ test('ordinary feedback goes straight to the owner Gmail through Apps Script, wi
   assert.ok(html.includes('https://github.com/numb-netizen/Temp/security/advisories/new'));
   assert.ok(html.includes('আগের সক্রিয় Temp পথে'), 'private-security fallback stays explicit');
   // Delivery is a Google Apps Script web app: no Supabase, no token, no GitHub Actions cron.
-  assert.ok(js.includes('APPS_SCRIPT_EXEC_URL'), 'the deployed /exec URL is the only endpoint placeholder');
+  assert.match(js, /script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/, 'the deployed Apps Script /exec URL is wired');
   assert.doesNotMatch(js, /supabase|functions\/v1\/|GITHUB_TOKEN|SERVICE_ROLE_KEY|Authorization/);
   assert.ok(js.includes("'Content-Type':'text/plain;charset=utf-8'"), 'simple CORS request, no preflight');
   for (const token of ["credentials:'omit'", '15000', 'button.disabled', 'form.reset()', "error === 'rate_limit'"]) assert.ok(js.includes(token), token);
-  assert.match(html, /assets\/feedback\.js\?v=4/);
+  assert.match(html, /assets\/feedback\.js\?v=5/);
   // The expensive cron plus its OIDC bridge are gone.
   assert.equal(fs.existsSync(path.join(root, '.github/workflows/feedback-issues.yml')), false, 'no per-hour feedback cron');
   const mailer = fs.readFileSync(path.join(root, 'apps-script/feedback-mailer.gs'), 'utf8');

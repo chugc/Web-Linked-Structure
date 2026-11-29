@@ -69,6 +69,15 @@
         <input id="feedback-title-input" name="title" type="text" required maxlength="120" placeholder="যেমন: ট্র্যাকারে সমস্যা" autocomplete="off">
         <label for="feedback-body">তোমার মতামত <span aria-hidden="true">*</span></label>
         <textarea id="feedback-body" name="body" required maxlength="500" rows="7" placeholder="কী সমস্যা হয়েছে বা কী পরিবর্তন চাইছো?" aria-describedby="feedback-help"></textarea>
+        <label for="feedback-name">নাম <span class="optional">(ঐচ্ছিক)</span></label>
+        <input id="feedback-name" name="name" type="text" maxlength="60" placeholder="যেমন: রাহিম" autocomplete="name">
+        <label for="feedback-email">ইমেইল <span class="optional">(ঐচ্ছিক)</span></label>
+        <input id="feedback-email" name="email" type="email" maxlength="100" placeholder="যোগাযোগ চাইলে ইমেইল দাও" autocomplete="email" inputmode="email" aria-describedby="feedback-contact-help">
+        <p id="feedback-contact-help" class="feedback-help">নাম/ইমেইল না দিলেও পাঠানো যাবে। ইমেইল দিলে উত্তর দেওয়া সহজ হয়; এটি কোথাও প্রকাশ করা হয় না।</p>
+        <div class="feedback-website-trap" aria-hidden="true">
+          <label for="feedback-website">ওয়েবসাইট</label>
+          <input id="feedback-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <p id="feedback-help" class="feedback-help">সর্বোচ্চ ৫০০ অক্ষর। সংবেদনশীল বা ব্যক্তিগত তথ্য দিও না।</p>
         <button class="btn btn-p" type="submit" disabled>মতামত পাঠাও</button>
         <p id="feedback-status" role="status" aria-live="polite"></p>
@@ -124,7 +133,7 @@
     <p class="ict-inspiration" id="ict-inspiration">ICT চতুর্থ অধ্যায় থেকে অনুপ্রাণিত হয়ে বানানো</p>
   </div>
 </footer>
-<script src="assets/feedback.js?v=4"></script>
+<script src="assets/feedback.js?v=5"></script>
 <script src="assets/app.js?v=20261119-accessibility"></script>
 <script src="assets/interface.js?v=2"></script>
 <script src="assets/galaxy.js?v=3"></script>

@@ -8,7 +8,8 @@
     var form = document.getElementById('feedback-form');
     var status = document.getElementById('feedback-status');
     var button = form && form.querySelector('button[type="submit"]');
-    var endpoint = 'https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit';
+    // The live delivery endpoint is the owner's Apps Script web app.
+    var endpoint = 'https://script.google.com/macros/s/AKfycbw3tHCOgdv2brR87JVGsVRZuXZJgn1IpvnbTUnnEBWFLz_t72gqwdGFbe3HLa-LOe22/exec';
     var realFetch = window.fetch;
     function check(value, message) { if (!value) throw Error(message); }
     function fill() { form.elements.title.value = 'অ্যাপ পরীক্ষার মতামত'; form.elements.body.value = 'শুধু বিচ্ছিন্ন পরীক্ষায়: <b>@name</b> & বাংলা।'; }
@@ -29,25 +30,28 @@
       window.fetch = async function (url, options) {
         calls++;
         check(url === endpoint && options.method === 'POST', 'unexpected feedback endpoint/method');
-        check(options.credentials === 'omit' && options.redirect === 'error', 'feedback privacy options missing');
+        check(options.credentials === 'omit' && options.redirect === 'follow', 'feedback privacy options missing');
         var data = JSON.parse(options.body);
         check(data.title === 'অ্যাপ পরীক্ষার মতামত' && data.body.indexOf('শুধু বিচ্ছিন্ন') === 0, 'payload changed');
         if (mode === 'offline') throw new TypeError('mock network failure');
         if (mode === 'pending') return new Promise(function (resolve) { finish = resolve; });
         if (mode === 'invalid') return new Response('not json', {status:202});
-        return new Response(JSON.stringify(mode === 202 ? {accepted:true} : {error:'test_only'}), {status:mode, headers:{'content-type':'application/json'}});
+        return new Response(JSON.stringify(mode === 202 ? {accepted:true} : {accepted:false, error: mode === 429 ? 'rate_limit' : 'test_only'}), {status: mode === 202 || mode === 429 ? 200 : mode, headers:{'content-type':'application/json'}});
       };
       fill(); send(); await settled();
-      check(status.textContent.indexOf('গ্রহণ করা হয়েছে') >= 0 && form.elements.body.value === '', 'accepted response not handled');
+      check(status.textContent.indexOf('ধন্যবাদ') >= 0 && form.elements.body.value === '', 'accepted response not handled');
+      // The success sentence is "…পাঠানো হয়েছে।" while every failure message is
+      // "…পাঠানো হয়েছে কি না নিশ্চিত…", so match the thank-you tail only.
+      function reportedSuccess() { return status.textContent.indexOf('ধন্যবাদ') >= 0; }
       for (var value of [429, 400, 503, 'offline', 'invalid']) {
         mode = value; fill(); send(); await settled(); retained();
-        check(status.textContent.indexOf('গ্রহণ করা হয়েছে') < 0, 'failure falsely reported success');
+        check(!reportedSuccess(), 'failure falsely reported success');
         if (mode === 429) check(status.textContent.indexOf('এক ঘণ্টা পরে') >= 0, 'quota message missing');
       }
       mode = 'pending'; fill(); var before = calls; send(); send();
       check(calls === before + 1 && button.disabled, 'duplicate in-flight submission');
       form.elements.body.value = 'আমার নতুন লেখা';
-      finish(new Response('{"accepted":true}', {status:202, headers:{'content-type':'application/json'}}));
+      finish(new Response('{"accepted":true}', {status:200, headers:{'content-type':'application/json'}}));
       await settled();
       check(form.elements.body.value === 'আমার নতুন লেখা', 'in-flight edits were erased');
       check(calls === 7, 'unexpected number of mocked submissions');
