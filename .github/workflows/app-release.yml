@@ -58,10 +58,10 @@ jobs:
           # then take the first one that is big enough to be the app itself.
           find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort \
             | while IFS= read -r line; do printf '::notice title=APK produced::%s\n' "$line"; done
-          # The instrumentation package is the small one; the app package is larger and
-          # is the only file aapt can read a manifest from. Take the largest APK.
-          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f -printf '%s %p\n' \
-                | sort -rn | head -n 1 | cut -d' ' -f2-)
+          # The instrumentation package lives under .../apk/androidTest/ and carries no
+          # manifest; the app package is the large file under apk/debug/ or apk/release/.
+          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f ! -path '*/androidTest/*' | sort | head -n 1)
+          echo "candidates:"; find android/app/build/outputs/apk -name '*.apk' ! -path '*/androidTest/*'
           test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
           echo "packaging $apk"
           mkdir release
@@ -123,10 +123,10 @@ jobs:
           # has an AndroidManifest.xml for aapt to read, so list them before choosing.
           find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort \
             | while IFS= read -r line; do printf '::notice title=APK produced::%s\n' "$line"; done
-          # The instrumentation package is the small one; the app package is larger and
-          # is the only file aapt can read a manifest from. Take the largest APK.
-          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f -printf '%s %p\n' \
-                | sort -rn | head -n 1 | cut -d' ' -f2-)
+          # The instrumentation package lives under .../apk/androidTest/ and carries no
+          # manifest; the app package is the large file under apk/debug/ or apk/release/.
+          apk=$(find android/app/build/outputs/apk -name '*.apk' -type f ! -path '*/androidTest/*' | sort | head -n 1)
+          echo "candidates:"; find android/app/build/outputs/apk -name '*.apk' ! -path '*/androidTest/*'
           test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
           test -n "$apk" || { echo '::error title=Android package::no debug APK was produced'; exit 1; }
           echo "packaging $apk"
