@@ -56,7 +56,8 @@ jobs:
           # Instrumentation builds leave more than one APK in this tree, and only the
           # app package carries an AndroidManifest.xml for aapt to read. List them,
           # then take the first one that is big enough to be the app itself.
-          find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort
+          find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort \
+            | while IFS= read -r line; do printf '::notice title=APK produced::%s\n' "$line"; done
           apk=$(find android/app/build/outputs/apk -name '*.apk' -type f -size +1M | sort | head -n 1)
           test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
           echo "packaging $apk"
@@ -117,7 +118,8 @@ jobs:
           # was actually produced instead of assuming the legacy path.
           # Instrumentation builds place more than one APK here and only the app package
           # has an AndroidManifest.xml for aapt to read, so list them before choosing.
-          find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort
+          find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort \
+            | while IFS= read -r line; do printf '::notice title=APK produced::%s\n' "$line"; done
           apk=$(find android/app/build/outputs/apk -name '*.apk' -type f -size +1M | sort | head -n 1)
           test -n "$apk" || { echo '::error title=Android package::no app APK was produced'; exit 1; }
           test -n "$apk" || { echo '::error title=Android package::no debug APK was produced'; exit 1; }
