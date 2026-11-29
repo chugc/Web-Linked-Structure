@@ -38,6 +38,27 @@
     }
   }
 
+  // The location strip sits inside the fixed nav, so it can only leave the screen if
+  // nav slides up by exactly the strip's height. Below 1200px the strip is hidden and
+  // the shift stays zero.
+  (function () {
+    var root = document.documentElement;
+    var strip = document.querySelector('nav > .site-topbar');
+    if (!strip) return;
+    var shifted = null;
+    function apply() {
+      var height = window.innerWidth > 1200 ? strip.offsetHeight : 0;
+      var shift = height && window.scrollY > 1 ? height : 0;
+      if (shift === shifted) return;
+      shifted = shift;
+      root.style.setProperty('--nav-shift', shift + 'px');
+    }
+    apply();
+    window.addEventListener('scroll', apply, {passive: true});
+    window.addEventListener('resize', apply, {passive: true});
+    window.addEventListener('pageshow', apply);
+  }());
+
   var form = document.querySelector('.directory-search');
   var directory = document.querySelector('.network-directory');
   if (!form || !directory) return;

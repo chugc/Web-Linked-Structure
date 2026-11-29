@@ -1,5 +1,7 @@
-// The location strip is information, not navigation. Only the menu bar should stay
-// pinned while the page scrolls, otherwise the strip eats a row of every screen.
+// The location strip lives inside the fixed <nav>, so it can only leave the screen if
+// nav itself slides up by the strip's height. A first attempt pulled the strip "above"
+// nav while nav stayed put, which kept it pinned and is why the strip still followed
+// the page down the screen.
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -7,21 +9,35 @@ const path = require('node:path');
 const site = path.join(__dirname, '..', 'site');
 const read = p => fs.readFileSync(path.join(site, p), 'utf8');
 
-test('the location strip scrolls away instead of riding along with the pinned menu', () => {
+test('nav slides up by the strip height so the strip leaves the screen while the menu stays', () => {
   const css = read('assets/style.css');
-  assert.match(css, /nav\{position:fixed;[^}]*transform:translateY\(var\(--topbar-h,0px\)\)/, 'the bar is offset by exactly the strip height');
-  assert.match(css, /nav>\.site-topbar\{position:absolute;bottom:100%/, 'the strip hangs above the bar, in the scrolling flow');
-  assert.match(css, /\.site-topbar\{height:var\(--topbar-h\)/, 'the strip height is a single variable');
-  assert.match(css, /--header-height:calc\(76px \+ var\(--topbar-h\)\);--topbar-h:32px/, 'pinned heights follow the strip');
-  // Nothing may hardcode the old 108px offset again.
-  assert.doesNotMatch(css, /inset:108px(?![\s\S]{0,0})/);
+  assert.match(css, /nav\{position:fixed;[^}]*transform:translateY\(var\(--nav-shift,0px\)\)/, 'nav moves as a whole');
+  assert.match(css, /--nav-shift:0px/, 'a default keeps the strip visible before any scroll');
+  // The strip must be a normal child of nav, never an absolutely positioned overlay
+  // that hangs outside it: that pattern pins with nav and looks broken.
+  assert.match(css, /nav>\.site-topbar\{flex:none\}/);
+  assert.doesNotMatch(css, /nav>\.site-topbar\{position:absolute/);
+  assert.match(css, /nav\{[^}]*display:flex;flex-direction:column/, 'strip and bar stack in the flow');
 });
 
-test('mobile keeps the strip hidden and the pinned bar at zero offset', () => {
-  const css = read('assets/style.css');
-  assert.match(css, /@media\(max-width:760px\)\{\s*:root\{--header-height:76px;--topbar-h:0px\}/);
-  assert.match(css, /\.site-topbar\{display:none\}/);
-  assert.match(css, /html:not\(\[data-js="true"\]\) nav\{position:static;transform:none\}/, 'without scripts the bar is in the flow, so no offset');
+test('interface.js sets the shift from the real strip height, only above the mobile breakpoint', () => {
+  const js = read('assets/interface.js');
+  assert.match(js, /querySelector\('nav > \.site-topbar'\)/);
+  assert.match(js, /window\.innerWidth > 1200 \? strip\.offsetHeight : 0/, 'the strip is hidden on phones');
+  assert.match(js, /window\.scrollY > 1 \? height : 0/, 'no shift at the very top of the page');
+  assert.match(js, /setProperty\('--nav-shift'/, 'the CSS variable is the only lever');
+  assert.match(js, /addEventListener\('scroll', apply, \{passive: true\}\)/);
+  // Never a scroll listener that hides and shows a bar on every frame.
+  assert.doesNotMatch(js, /style\.display\s*=\s*'none'/);
+});
+
+test('the sheet is re-fetched after a style change, not served from cache', () => {
+  const html = read('index.html');
+  assert.match(html, /assets\/style\.css\?v=4/, 'a changed sheet needs a new URL');
+  assert.match(html, /assets\/interface\.js\?v=3/, 'a changed script needs a new URL');
+  const shell = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'site-shell.cjs'), 'utf8');
+  assert.match(shell, /style\\\.css\)\\\?v=\[\^"<>\]\+\/g, '\$1\?v=4'/);
+  assert.match(shell, /interface\.js\?v=3/);
 });
 
 test('the strip markup carries the college name, the batch note and the college link', () => {
@@ -29,12 +45,4 @@ test('the strip markup carries the college name, the batch note and the college 
   assert.match(html, /<div class="site-topbar">[\s\S]*?চুনারুঘাট, হবিগঞ্জ/);
   assert.match(html, /class="topbar-note">শিক্ষার্থীদের উদ্যোগে · HSC ব্যাচ ২০২৭/);
   assert.match(html, /class="site-topbar">[\s\S]*?কলেজ পরিচিতি/);
-});
-
-test('the mobile menu measures its offset inside the transformed bar, not from the viewport', () => {
-  const css = read('assets/style.css');
-  // nav carries translateY(--topbar-h), so descendants are positioned against nav's
-  // own box; using --header-height here would add the strip a second time.
-  assert.match(css, /\.links\{position:absolute;inset:calc\(76px \+ var\(--topbar-h\)\) 0 auto/);
-  assert.doesNotMatch(css, /\.links\{position:absolute;inset:var\(--header-height\)/);
 });

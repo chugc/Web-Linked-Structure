@@ -56,7 +56,7 @@ function renderSheet(data) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ICT MCQ প্রশ্নের শিট · HSC ২০২৭</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <link rel="stylesheet" href="numerals.css?v=1">
 <link rel="stylesheet" href="mcq-sheet.css?v=1">
 </head>

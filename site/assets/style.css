@@ -2,7 +2,7 @@
 @font-face{font-family:"Hind Siliguri";src:url("fonts/hind-siliguri-regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Hind Siliguri";src:url("fonts/hind-siliguri-semibold.woff2") format("woff2");font-style:normal;font-weight:500 600;font-display:swap}
 @font-face{font-family:"Hind Siliguri";src:url("fonts/hind-siliguri-bold.woff2") format("woff2");font-style:normal;font-weight:700 900;font-display:swap}
-:root{color-scheme:light;--bg:#f8f9fb;--bg2:#eef2f5;--panel:#fff;--line:#dfe5eb;--text:#192f48;--muted:#5f6e80;--green:#236d61;--green2:#1c6c5e;--gold:#8b6b32;--red:#b13e4c;--accent-soft:#eaf3ef;--nav-bg:#ffffff;--button:#1c374e;--button-ink:#fff;--radius:12px;--shadow:0 8px 28px #182f4806;--header-height:calc(76px + var(--topbar-h));--topbar-h:32px}
+:root{color-scheme:light;--bg:#f8f9fb;--bg2:#eef2f5;--panel:#fff;--line:#dfe5eb;--text:#192f48;--muted:#5f6e80;--green:#236d61;--green2:#1c6c5e;--gold:#8b6b32;--red:#b13e4c;--accent-soft:#eaf3ef;--nav-bg:#ffffff;--button:#1c374e;--button-ink:#fff;--radius:12px;--shadow:0 8px 28px #182f4806;--header-height:calc(76px + var(--topbar-h));--topbar-h:32px;--nav-shift:0px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 20px)}
 body{margin:0;font-family:"Hind Siliguri",sans-serif;font-size:16px;line-height:1.7;background:var(--bg);color:var(--text)}
@@ -39,10 +39,11 @@ h2.title{font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;margin:10px 0 14px
 .section-link .icon{width:17px;height:17px}
 
 /* Global navigation */
-nav{position:fixed;inset:0 0 auto;z-index:100;background:var(--nav-bg);border-bottom:1px solid var(--line);transform:translateY(var(--topbar-h,0px))}
-/* The location strip is information, not navigation: it scrolls away with the page
-   instead of riding along at the top of every screen. */
-nav>.site-topbar{position:absolute;bottom:100%;left:0;right:0}
+nav{position:fixed;inset:0 0 auto;z-index:100;display:flex;flex-direction:column;background:var(--nav-bg);border-bottom:1px solid var(--line);transform:translateY(var(--nav-shift,0px))}
+/* The location strip is information, not navigation. nav is fixed, so the strip only
+   leaves the screen if nav itself slides up by its height; interface.js sets
+   --nav-shift to that height as soon as the page scrolls. */
+nav>.site-topbar{flex:none}
 .site-topbar{height:var(--topbar-h);background:var(--button);color:#e3ebf1;font-size:11px;line-height:1}
 .site-topbar>.wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .site-topbar span,.site-topbar a{display:inline-flex;align-items:center;gap:6px}

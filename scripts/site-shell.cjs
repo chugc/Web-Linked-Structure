@@ -130,13 +130,13 @@ function withShell(id, html) {
   next = next.replace(/^.*assets\/(?:heading-motion|light-motion|motion|home-motion|subject-scene)\.(?:css|js)[^\n]*\n/gm, '');
   next = next.replace(/<div class="blob b[123]"><\/div>/g, '');
   next = next.replace(/ data-scene="[^"]+"/g, '');
-  next = next.replace(/(assets\/style\.css)\?v=[^"<>]+/g, '$1?v=3');
+  next = next.replace(/(assets\/style\.css)\?v=[^"<>]+/g, '$1?v=4');
   next = next.replace(/(assets\/theme\.(?:css|js))\?v=[^"<>]+/g, '$1?v=2');
   next = next.replace(/(assets\/(?:college-details|teachers|student-group|feedback)\.css)(?:\?v=[^"<>]+)?/g, '$1?v=3');
   next = next.replace(/(assets\/android-download\.css)(?:\?v=[^"<>]+)?/g, '$1?v=4');
   next = next.replace(/(assets\/app\.js)\?v=[^"<>]+/g, '$1?v=20261119-accessibility');
   next = next.replace(/\n?<script src="assets\/interface\.js[^"<>]*"><\/script>/g, '');
-  next = next.replace(/(<script src="assets\/app\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/interface.js?v=2"></script>');
+  next = next.replace(/(<script src="assets\/app\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/interface.js?v=3"></script>');
   next = next.replace(/<meta name="theme-color" content="[^"]+">/, '<meta name="theme-color" content="#f8f9fb">');
   next = next.replace(/\n?<link rel="stylesheet" href="assets\/galaxy\.css[^"<>]*">/g, '');
   next = next.replace(/(<link rel="stylesheet" href="assets\/theme\.css[^"<>]*">)/, '$1\n<link rel="stylesheet" href="assets/galaxy.css?v=4">');
