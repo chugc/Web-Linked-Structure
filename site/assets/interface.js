@@ -48,7 +48,9 @@
     var shifted = null;
     function apply() {
       var height = window.innerWidth > 1200 ? strip.offsetHeight : 0;
-      var shift = height && window.scrollY > 1 ? height : 0;
+      // The bar has to move UP by the strip's height, so the value is negative.
+      // A positive value pushed the bar down and left the strip on screen.
+      var shift = height && window.scrollY > 1 ? -height : 0;
       if (shift === shifted) return;
       shifted = shift;
       root.style.setProperty('--nav-shift', shift + 'px');
