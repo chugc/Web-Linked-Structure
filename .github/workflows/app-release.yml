@@ -66,7 +66,9 @@ jobs:
           echo "packaging $apk"
           mkdir release
           cp "$apk" "release/$APK_FILE"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "release/$APK_FILE" > release/ANDROID-VERIFICATION.txt
+          # aapt (v1) can refuse a perfectly good APK with "no AndroidManifest.xml found";
+          # aapt2 reads the same manifest and is the maintained tool in build-tools 35.
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "release/$APK_FILE" > release/ANDROID-VERIFICATION.txt
           grep -F "package: name='$APP_ID' versionCode='$APP_CODE' versionName='$APP_VERSION'" release/ANDROID-VERIFICATION.txt
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "release/$APK_FILE" >> release/ANDROID-VERIFICATION.txt
           grep -F 'CN=Android Debug' release/ANDROID-VERIFICATION.txt
@@ -132,7 +134,9 @@ jobs:
           echo "packaging $apk"
           mkdir release
           cp "$apk" "release/$APK_FILE"
-          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "release/$APK_FILE" > release/ANDROID-VERIFICATION.txt
+          # aapt (v1) can refuse a perfectly good APK with "no AndroidManifest.xml found";
+          # aapt2 reads the same manifest and is the maintained tool in build-tools 35.
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "release/$APK_FILE" > release/ANDROID-VERIFICATION.txt
           grep -F "package: name='$APP_ID' versionCode='$APP_CODE' versionName='$APP_VERSION'" release/ANDROID-VERIFICATION.txt
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "release/$APK_FILE" >> release/ANDROID-VERIFICATION.txt
           grep -F 'CN=Android Debug' release/ANDROID-VERIFICATION.txt
