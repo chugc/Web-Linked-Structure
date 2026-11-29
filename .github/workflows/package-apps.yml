@@ -1,0 +1,57 @@
+name: Publish apps to GitHub Packages
+
+# The beta installers already live in GitHub Releases. This workflow copies those
+# exact bytes into GitHub Packages as OCI artifacts, so they are also reachable
+# from the repo's Packages tab and from any OCI client:
+#
+#   gh release download study-portal-v1.0.0-beta.4
+#   oras pull ghcr.io/chugc/web-linked-structure/lite:1.0.0-beta.4
+#
+# Nothing is rebuilt: bytes come from the release, so the checksums published on
+# the site stay the single source of truth.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to mirror (empty means every beta release)
+        type: string
+        required: false
+        default: ''
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: packages-${{ github.event.release.tag_name || inputs.tag || 'all' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'chugc/Web-Linked-Structure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install oras
+        uses: oras-project/setup-oras@v1
+        with:
+          version: 1.2.0
+
+      - name: Sign in to GitHub Packages
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Mirror release assets as OCI artifacts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          REGISTRY_PATH: ghcr.io/${{ github.repository }}
+        run: bash scripts/publish-packages.sh

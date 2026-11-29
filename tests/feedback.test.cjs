@@ -26,7 +26,7 @@ test('feedback allows direct submission with a clear private-inbox notice and no
   assert.match(html, /name="title"[^>]*required[^>]*maxlength="120"/);
   assert.match(html, /name="body"[^>]*required[^>]*maxlength="500"/);
   assert.match(html, /type="submit" disabled/);
-  for (const text of ['সরাসরি সাইট পরিচালকের ইমেইলে যায়','প্রকাশ্যে কোথাও দেখানো হয় না','GitHub অ্যাকাউন্ট লাগে না']) assert.ok(html.includes(text),text);
+  for (const text of ['সরাসরি সাইট পরিচালকের ইমেইলে যায়','প্রকাশ্যে কোথাও দেখানো হয় না']) assert.ok(html.includes(text),text);
   // The owner wants a single private channel: no public Issue, no second security route.
   assert.doesNotMatch(html, /github\.com\/chugc\/Web-Linked-Structure\/issues/, 'no public Issue link is offered');
   assert.doesNotMatch(html, /security\/advisories/, 'no second security route is offered');
@@ -48,6 +48,9 @@ test('security policy routes every report through the one private inbox', () => 
 
 test('ordinary feedback goes straight to the owner Gmail through Apps Script, with no CI job in between', () => {
   const html = read('feedback.html'), js = read('assets/feedback.js');
+  // The wallet-and-contacts lecture and the JavaScript notice are gone by request.
+  assert.doesNotMatch(html, /ফোন নম্বর|সংবেদনশীল/, 'no PII lecture is shown');
+  assert.doesNotMatch(html, /GitHub অ্যাকাউন্ট লাগে না|JavaScript প্রয়োজন/, 'no account/JS note is shown');
   // One private channel only: the owner's inbox.
   assert.doesNotMatch(html, /security\/advisories|github\.com\/chugc\/Web-Linked-Structure\/issues/,
     'no alternate public or advisory route is offered');
