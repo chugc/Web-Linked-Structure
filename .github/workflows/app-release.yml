@@ -42,15 +42,17 @@ jobs:
           fi
           tail -n 20 "$RUNNER_TEMP/app-build.log"
       - name: Package and verify the debug-signed APK
-        env:
-          APK_FILE: ${{ steps.release.outputs.android_file }}
-          APP_ID: ${{ steps.release.outputs.android_id }}
-          APP_CODE: ${{ steps.release.outputs.android_code }}
-          APP_VERSION: ${{ steps.release.outputs.version }}
         run: |
           exec 2> >(sed 's/%/%25/g;s/\r//g' | while IFS= read -r line; do
                  printf '::error title=Android package::%s\n' "${line:0:900}"; done >&2)
           set -euo pipefail
+          # This job has no release-id step: the expected identity comes straight from
+          # the checked-in configuration, which app-release.cjs --check just validated.
+          APK_FILE=$(node -p "require('./data/app-release.json').android.file")
+          APP_ID=$(node -p "require('./data/app-release.json').android.applicationId")
+          APP_CODE=$(node -p "require('./data/app-release.json').android.versionCode")
+          APP_VERSION=$(node -p "require('./data/app-release.json').version")
+          export APK_FILE APP_ID APP_CODE APP_VERSION
           # Instrumentation builds leave a second APK under apk/androidTest/ with no
           # AndroidManifest.xml, so only the app package may be selected.
           find android/app/build/outputs/apk -name '*.apk' -type f -printf '%p %s bytes\n' | sort \
