@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 // on web.chugc.workers.dev, but that host never appears as a canonical, a share URL, a
 // sitemap entry or a feedback payload: two self-canonicalising hosts split one site.
 
-const LEGACY = /web\.chugc\.workers\.dev/;
+const LEGACY = /web\.chugc\.workers\.dev/;  // dots escaped: this must not match look-alike hosts
 
 test('the canonical origin is https://chugc.bond and nothing else', () => {
   assert.equal(SITE_ORIGIN, 'https://chugc.bond');
