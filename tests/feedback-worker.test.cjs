@@ -31,19 +31,22 @@ test('non-owner worker exits before token/queue/issue requests; authorized deliv
   } finally { global.fetch = oldFetch; process.env = oldEnv; }
 });
 
-test('only the separately scoped main delivery job has issue/OIDC permissions and a modest schedule', () => {
-  const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
-  const source = read('.github/workflows/feedback-issues.yml');
-  const triggers = source.slice(source.indexOf('\non:'), source.indexOf('\npermissions:'));
-  assert.match(triggers, /workflow_dispatch:/);
-  assert.match(triggers, /cron: '7,22,37,52 \* \* \* \*'/);
-  assert.doesNotMatch(triggers, /push:|pull_request/);
-  const diagnostic = source.slice(source.indexOf('  diagnostic:'), source.indexOf('  deliver:'));
-  assert.doesNotMatch(diagnostic, /id-token: write|issues: write|GITHUB_TOKEN:/);
-  assert.match(source, /if: github.repository == 'chugc\/Web-Linked-Structure' && github.ref == 'refs\/heads\/main'/);
-  assert.doesNotMatch(source, /continue-on-error|\|\| true|actions\/github-script/);
-  const processor = read('scripts/process-feedback.cjs');
-  assert.match(processor, /functions\/v1\/study-feedback/);
-  assert.match(processor, /web\.chugc\.workers\.dev\/study-feedback-processor/);
-  assert.doesNotMatch(processor, /numb-netizen\/Temp|functions\/v1\/feedback['"/]/);
+test('feedback delivery no longer needs a per-hour GitHub Actions job at all', () => {
+  const root = path.join(__dirname, '..');
+  // The Supabase queue + OIDC bridge + 4-per-hour cron cost ~2880 runs a month and
+  // contributed to an account suspension. Delivery is now a Google Apps Script
+  // web app that mails the owner directly, so the cron must stay deleted.
+  assert.equal(fs.existsSync(path.join(root, '.github/workflows/feedback-issues.yml')), false,
+    'the per-hour feedback workflow stays removed');
+  const workflows = fs.readdirSync(path.join(root, '.github/workflows'));
+  for (const name of workflows) {
+    const source = fs.readFileSync(path.join(root, '.github/workflows', name), 'utf8');
+    assert.doesNotMatch(source, /cron: '\d+,\d+,\d+,\d+ \* \* \* \*'/, `${name}: no 4-per-hour cron is allowed back`);
+    assert.doesNotMatch(source, /process-feedback\.cjs/, `${name}: the OIDC feedback bridge is retired`);
+  }
+  // The replacement is a self-hosted Apps Script mailer with a per-hour cap and a bot trap.
+  const mailer = fs.readFileSync(path.join(root, 'apps-script/feedback-mailer.gs'), 'utf8');
+  assert.match(mailer, /MAX_PER_HOUR/);
+  assert.match(mailer, /CacheService/);
+  assert.match(mailer, /if \(data\.website\) return reply/);
 });

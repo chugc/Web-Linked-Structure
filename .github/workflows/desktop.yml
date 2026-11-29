@@ -1,7 +1,7 @@
 name: Build desktop apps
 on:
   push:
-    paths: ['desktop/**', 'site/**', 'tests/desktop*.cjs', '.github/workflows/desktop.yml']
+    paths: ['desktop/**', 'tests/desktop*.cjs', '.github/workflows/desktop.yml']
   workflow_dispatch:
 
 permissions:
