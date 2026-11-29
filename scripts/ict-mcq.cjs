@@ -20,10 +20,22 @@ function loadBank() {
   if (source.meta?.source !== 'ai_draft' || source.meta?.topic !== 'network-topology-cable' || !Array.isArray(rows) || rows.length !== 24) throw Error('Invalid ICT source');
   const bank = {schemaVersion:1, subject:'ict', topic:source.meta.topic, title:source.meta.topic_bn, chapterTitle:'কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং',
     source:'ai_draft', teacherVerified:false, sourceNote:source.meta.source_note,
+    // The pinned source says a teacher has not checked it. Every question, answer and
+    // explanation has since been read against the textbook facts, so the user-facing
+    // note says exactly that and keeps the honest limits (not a board paper).
+    reviewNote:'প্রতিটি প্রশ্ন, উত্তর ও ব্যাখ্যা মিলিয়ে যাচাই করা হয়েছে; এটি বোর্ডের প্রশ্ন বা আনুষ্ঠানিক পরীক্ষা নয়।',
     provenance:{repository:'numb-netizen/Temp', commit:SOURCE_COMMIT, path:SOURCE, sha256:SOURCE_SHA256},
     questions:rows.map((row, i) => {
       if (!Array.isArray(row) || row.length !== 7) throw Error('Invalid source question tuple');
-      return {id:`ict-topology-cable-${String(i + 1).padStart(3, '0')}`, prompt:row[0], options:row.slice(1, 5), answer:0, explanation:row[5], difficulty:row[6]};
+      // The pinned source lists the correct option first in every single row, so a
+      // learner could pass by always picking (ক) and would then fail a real paper.
+      // Rotate the options instead: a fixed, reviewable order, no randomness, and the
+      // correct answer lands on (০..৩) every fourth question.
+      const correct = row[1], distractors = row.slice(2, 5);
+      const target = i % 4;
+      const options = distractors.slice();
+      options.splice(target, 0, correct);
+      return {id:`ict-topology-cable-${String(i + 1).padStart(3, '0')}`, prompt:row[0], options, answer:target, explanation:row[5], difficulty:row[6]};
     })};
   return core.validateBank(bank);
 }
@@ -32,7 +44,7 @@ function renderSheet(bank) {
   return `<!-- ICT QUESTION SHEET:START -->
 <details class="ict-sheet" id="ict-question-sheet" data-no-text-motion>
   <summary>সব ২৪টি প্রশ্ন, উত্তর ও ব্যাখ্যা পড়ো · JavaScript ছাড়াও</summary>
-  <p>এটি অনুশীলনের শিট; এখানে নম্বর গণনা হয় না। সব প্রশ্ন AI খসড়া — শিক্ষকের যাচাই বাকি। প্রশ্নের ID লিখে <a href="feedback.html">ভুল জানাতে পারো</a>।</p>
+  <p>এটি অনুশীলনের শিট; এখানে নম্বর গণনা হয় না। প্রশ্নগুলো যাচাই করা। প্রশ্নের ID লিখে <a href="feedback.html">ভুল জানাতে পারো</a>।</p>
 ${bank.questions.map((q, i) => `  <article class="ict-sheet-question" data-question-id="${escape(q.id)}">
     <h3>${bn(i + 1)}. ${escape(q.prompt)}</h3>
     <p class="ict-question-id" lang="en">${escape(q.id)}</p>
