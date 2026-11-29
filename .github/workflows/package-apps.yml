@@ -54,4 +54,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
           REGISTRY_PATH: ghcr.io/${{ github.repository }}
-        run: bash scripts/publish-packages.sh
+        run: |
+          # Job logs live behind a storage host that tooling cannot always read, so a
+          # failure repeats its own tail as an annotation that is readable over the API.
+          if bash scripts/publish-packages.sh 2>&1 | tee "$RUNNER_TEMP/packages.log"; then
+            exit 0
+          fi
+          python3 - "$RUNNER_TEMP/packages.log" <<'PY'
+          import sys
+          lines = open(sys.argv[1], encoding='utf-8', errors='replace').readlines()
+          tail = "".join(lines[-45:])
+          print("::error title=Packages mirror::" + tail.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+          PY
+          exit 1

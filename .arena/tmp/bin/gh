@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+case "$1 $2" in
+  "release list")
+    echo "study-portal-v1.0.0-beta.4"
+    echo "study-portal-lite-v1.0.0-beta.4" ;;
+  "release download")
+    tag="$3"; shift 3; dir=""
+    while [ $# -gt 0 ]; do [ "$1" = "--dir" ] && dir="$2"; shift; done
+    mkdir -p "$dir"
+    case "$tag" in
+      *lite*) touch "$dir/CHUGC-Study-Portal-Lite-1.0.0-beta.4-linux.deb" "$dir/CHUGC-Study-Portal-Lite-1.0.0-beta.4-windows-x64.zip" "$dir/SHA256SUMS.txt" ;;
+      *)      touch "$dir/CHUGC-Study-Portal-1.0.0-beta.4-windows-x64-setup.exe" "$dir/CHUGC-Study-Portal-1.0.0-beta.4-linux-x86_64.AppImage" "$dir/SHA256SUMS.txt" ;;
+    esac ;;
+esac
