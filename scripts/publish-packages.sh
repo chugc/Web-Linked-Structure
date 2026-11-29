@@ -44,7 +44,8 @@ plan_for() {
 }
 
 for tag in "${TAGS[@]}"; do
-  version="${tag##*-v}"
+  # Tags look like <app>-v<version>[-flavour]; keep the version only.
+  version="$(printf '%s' "${tag}" | sed -E 's/.*-v([0-9].*)$/\1/' | sed -E 's/-(android-signed|android|signed)$//')"
   dir="${WORK}/${tag}"
   mkdir -p "${dir}"
   echo "::group::${tag} -> ${version}"
@@ -53,7 +54,7 @@ for tag in "${TAGS[@]}"; do
   # Every package also carries the checksums and build provenance when present.
   extras=()
   for name in SHA256SUMS.txt BUILD-INFO.json ANDROID-VERIFICATION.txt START-HERE.txt; do
-    [ -f "${dir}/${name}" ] && extras+=("${dir}/${name}")
+    [ -f "${dir}/${name}" ] && extras+=("${name}")
   done
 
   while read -r suffix pattern title; do
@@ -62,13 +63,17 @@ for tag in "${TAGS[@]}"; do
       echo "skip ${suffix}: no *${pattern} in ${tag}"; continue
     fi
     echo "pushing ${REGISTRY_PATH}/${suffix}:${version}  (${#files[@]} file(s) + ${#extras[@]} extras)"
-    oras push "${REGISTRY_PATH}/${suffix}:${version}" \
-      --artifact-type application/vnd.chugc.study-portal.app.v1 \
-      --annotation "org.opencontainers.image.title=${title}" \
-      --annotation "org.opencontainers.image.version=${version}" \
-      --annotation "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY:-chugc/Web-Linked-Structure}" \
-      --annotation "org.opencontainers.image.licenses=proprietary" \
-      "${files[@]}" "${extras[@]}"
+    # oras refuses absolute paths, so push with relative names from the release dir.
+    (
+      cd "${dir}"
+      oras push "${REGISTRY_PATH}/${suffix}:${version}" \
+        --artifact-type application/vnd.chugc.study-portal.app.v1 \
+        --annotation "org.opencontainers.image.title=${title}" \
+        --annotation "org.opencontainers.image.version=${version}" \
+        --annotation "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY:-chugc/Web-Linked-Structure}" \
+        --annotation "org.opencontainers.image.licenses=proprietary" \
+        "${files[@]##*/}" "${extras[@]##*/}"
+    )
     # A moving channel tag makes the newest beta discoverable without a version.
     oras tag "${REGISTRY_PATH}/${suffix}:${version}" beta
   done < <(plan_for "${tag}")

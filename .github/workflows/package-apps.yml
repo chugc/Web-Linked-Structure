@@ -54,4 +54,18 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
           REGISTRY_PATH: ghcr.io/${{ github.repository }}
-        run: bash scripts/publish-packages.sh
+        run: |
+          # Job logs live behind a storage host that tooling cannot always read, so a
+          # failure replays the tail of its own output as overridable annotations.
+          set +e
+          bash scripts/publish-packages.sh 2>&1 | tee "$RUNNER_TEMP/packages.log" | tail -60
+          status=${PIPESTATUS[0]}
+          if [ "${status}" -ne 0 ]; then
+            # ::error syntax is line based: percent, CR and LF must be escaped.
+            # Each line becomes its own annotation, so the failure stays readable
+            # through the annotations API even when the job log is unreachable.
+            tail -40 "$RUNNER_TEMP/packages.log" \
+              | sed 's/%/%25/g' | sed 's/\r//g' \
+              | while IFS= read -r line; do printf '::error title=Packages mirror::%s\n' "${line:0:900}"; done
+          fi
+          exit "${status}"
