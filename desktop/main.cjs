@@ -91,7 +91,7 @@ async function runSmoke(win) {
     document.querySelector('#mcq-open').click();
     const count = document.querySelector('#mcq-count'); count.value = '5'; count.dispatchEvent(new Event('change'));
     document.querySelector('#mcq-start').click();
-    const radio = document.querySelector('#mcq-options input'); if (!radio) return false;
+    const radio = document.querySelector('#mcq-list .mcq-question-block .mcq-option input'); if (!radio) return false;
     radio.click(); document.querySelector('#mcq-submit').click(); document.querySelector('#mcq-confirm-yes').click();
     return !document.querySelector('#mcq-result').hidden && document.querySelectorAll('.mcq-review-item').length === 5;
   })()`), true, 'bundled 130-question quiz can be answered and submitted offline');

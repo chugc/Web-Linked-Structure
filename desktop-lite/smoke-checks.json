@@ -17,7 +17,7 @@
   {
     "page": "bangla.html",
     "name": "130-question MCQ answer, submit and review",
-    "check": "(() => { if (!window.HSC_BANGLA_MCQ_BANK || HSC_BANGLA_MCQ_BANK.questions.length !== 130) return false; document.querySelector('#mcq-open').click(); const count=document.querySelector('#mcq-count'); count.value='5'; count.dispatchEvent(new Event('change')); document.querySelector('#mcq-start').click(); const radio=document.querySelector('#mcq-options input'); if (!radio) return false; radio.click(); document.querySelector('#mcq-submit').click(); document.querySelector('#mcq-confirm-yes').click(); const review=document.querySelector('.mcq-review-item'); if (!review) return false; review.querySelector('summary').click(); return !document.querySelector('#mcq-result').hidden && document.querySelectorAll('.mcq-review-item').length === 5 && review.open; })()"
+    "check": "(() => { if (!window.HSC_BANGLA_MCQ_BANK || HSC_BANGLA_MCQ_BANK.questions.length !== 130) return false; document.querySelector('#mcq-open').click(); const count=document.querySelector('#mcq-count'); count.value='5'; count.dispatchEvent(new Event('change')); document.querySelector('#mcq-start').click(); const radio=document.querySelector('#mcq-list .mcq-question-block .mcq-option input'); if (!radio) return false; radio.click(); document.querySelector('#mcq-submit').click(); document.querySelector('#mcq-confirm-yes').click(); const review=document.querySelector('.mcq-review-item'); if (!review) return false; review.querySelector('summary').click(); return !document.querySelector('#mcq-result').hidden && document.querySelectorAll('.mcq-review-item').length === 5 && review.open; })()"
   },
   {
     "page": "assets/bangla-mcq-sheet.html",
