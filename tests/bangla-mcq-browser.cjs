@@ -75,7 +75,7 @@ async function submit(page) {
    const expected=core.createSession(core.filterQuestions(bank,'aparichita','all'),5,0,0,()=>0.5).questions.map(q=>q.id);
    assert.deepEqual(ids,expected,'the list follows chapter and question order, not a random draw');
    assert.ok(!(await page.locator('#mcq-prev').count())&&!(await page.locator('#mcq-next').count()),'no carousel navigation left');
-   assert.equal(await page.locator('#mcq-clock').textContent(),'সময় নির্ধারিত নয়');
+   assert.equal(await page.locator('#mcq-clock').textContent(),'সময় নির্ধারিত নয়');
    const firstClear=blocks.first().locator('.mcq-text-button');
    assert.equal(await firstClear.isDisabled(),true,'nothing to clear before an answer is picked');
    await chooseAt(page,0,true);
