@@ -20,16 +20,20 @@ async function layout(page,width) {
   const boxes=await page.locator('#mcq-running input,#mcq-running .btn:visible,#mcq-setup select:visible').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().toJSON()));
   for(const box of boxes)assert.ok(box.x>=0 && box.right<=width+1,`control fits ${width}px`);
 }
-async function choose(page, correct) {
-  const meta=await page.locator('#mcq-question-meta').textContent();
-  const id=meta.match(/BN1-\d+/)[0],q=bank.questions.find(q=>q.id===id);
-  const answer=q.options[correct?q.answer:(q.answer+1)%4];
-  const texts=await page.locator('#mcq-options label span').allTextContents();
-  const index=texts.findIndex(t=>t.slice(2)===answer);
-  assert.ok(index>=0,`${id}: the canonical answer is among the shuffled options`);
-  await page.locator('#mcq-options input').nth(index).check();
+async function chooseAt(page, index, correct) {
+  const block = page.locator('#mcq-list .mcq-question-block').nth(index);
+  const id = await block.getAttribute('data-question-id');
+  const q = bank.questions.find(q => q.id === id);
+  assert.ok(q, `${id}: rendered block maps back to a bank question`);
+  const answer = q.options[correct ? q.answer : (q.answer + 1) % 4];
+  // The span also holds the bold letter prefix, so compare its last text node.
+  const texts = await block.locator('.mcq-option span').evaluateAll(nodes => nodes.map(n => n.lastChild.textContent));
+  const optionIndex = texts.findIndex(t => t === answer);
+  assert.ok(optionIndex >= 0, `${id}: the canonical answer is among the shuffled options`);
+  await block.locator('.mcq-option input').nth(optionIndex).check();
   return id;
 }
+async function choose(page, correct) { return chooseAt(page, 0, correct); }
 async function submit(page) {
   await page.locator('#mcq-submit').click();
   await page.locator('#mcq-confirm-yes').click();
@@ -58,20 +62,39 @@ async function submit(page) {
    if([390,1440].includes(width)){await audit(page,`${width}/${theme}/setup`);audits++;}
    await layout(page,width);
    await page.locator('#mcq-start').click();
-   assert.equal(await page.locator('#mcq-options input[type="radio"]').count(),4);
+   // Linear presentation: five questions, one after another, all visible at once.
+   const blocks=page.locator('#mcq-list .mcq-question-block');
+   assert.equal(await blocks.count(),5);
+   for(let i=0;i<5;i++){
+     const digits='০১২৩৪৫৬৭৮৯';
+     assert.match(await blocks.nth(i).locator('.mcq-question-number').textContent(),new RegExp(`${digits[i+1]} / ৫`));
+     assert.equal(await blocks.nth(i).locator('.mcq-option input[type="radio"]').count(),4);
+   }
+   // Reading order must match the bank order: question n is the nth question of the selection.
+   const ids=await blocks.evaluateAll(nodes=>nodes.map(n=>n.dataset.questionId));
+   const expected=core.createSession(core.filterQuestions(bank,'aparichita','all'),5,0,0,()=>0.5).questions.map(q=>q.id);
+   assert.deepEqual(ids,expected,'the list follows chapter and question order, not a random draw');
+   assert.ok(!(await page.locator('#mcq-prev').count())&&!(await page.locator('#mcq-next').count()),'no carousel navigation left');
    assert.equal(await page.locator('#mcq-clock').textContent(),'সময় নির্ধারিত নয়');
-   await choose(page,true);
-   await page.locator('#mcq-clear').click();
-   assert.equal(await page.locator('#mcq-options input:checked').count(),0);
-   await choose(page,true);await page.locator('#mcq-next').click();
-   await choose(page,false);await page.locator('#mcq-next').click();
-   await page.locator('#mcq-next').click();await choose(page,true);await page.locator('#mcq-next').click();
-   assert.equal(await page.locator('#mcq-next').isDisabled(),true);
+   const firstClear=blocks.first().locator('.mcq-text-button');
+   assert.equal(await firstClear.isDisabled(),true,'nothing to clear before an answer is picked');
+   await chooseAt(page,0,true);
+   assert.equal(await blocks.nth(0).locator('.mcq-option input:checked').count(),1);
+   await firstClear.click();
+   assert.equal(await blocks.nth(0).locator('.mcq-option input:checked').count(),0);
+   assert.equal(await firstClear.isDisabled(),true);
+   await chooseAt(page,0,true);
+   await chooseAt(page,1,false);
+   await chooseAt(page,3,true);
    assert.equal(await page.locator('#mcq-progress').getAttribute('value'),'3');
-   await page.locator('#mcq-palette button').first().click();
-   assert.equal(await page.locator('#mcq-options input:checked').count(),1,'answers survive navigating back');
-   if([390,1440].includes(width)){await audit(page,`${width}/${theme}/running`);audits++;await page.locator('#mcq-question-index').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(DIR,`${width}-${theme}-test.png`)});}
-   await layout(page,width);
+   // Answers stay put while the learner scrolls the list; nothing re-renders under them.
+   assert.equal(await blocks.nth(0).locator('.mcq-option input:checked').count(),1,'answers survive scrolling the list');
+   if([390,1440].includes(width)){
+     await audit(page,`${width}/${theme}/running`);audits++;
+     await page.locator('#mcq-question-index').scrollIntoViewIfNeeded();
+     await page.screenshot({path:path.join(DIR,`${width}-${theme}-test.png`),fullPage:false});
+     await layout(page,width);
+   }
    await page.locator('#mcq-submit').click();
    assert.match(await page.locator('#mcq-confirm-text').textContent(),/২টি প্রশ্নের উত্তর বাকি/);
    if([390,1440].includes(width)){await audit(page,`${width}/${theme}/confirmation`);audits++;}
@@ -85,23 +108,25 @@ async function submit(page) {
    assert.ok(await page.locator('.mcq-review-item').first().locator('.mcq-answer-correct').isVisible());
    if([390,1440].includes(width)){await audit(page,`${width}/${theme}/results`);audits++;await page.locator('#mcq-result-title').scrollIntoViewIfNeeded();await page.screenshot({path:path.join(DIR,`${width}-${theme}-result.png`)});}
    await page.locator('#mcq-retry-wrong').click();
-   assert.equal(await page.locator('#mcq-palette button').count(),3);
+   const retryBlocks=page.locator('#mcq-list .mcq-question-block');
+   assert.equal(await retryBlocks.count(),3);
    const retried=[];
-   for(let i=0;i<3;i++){retried.push(await choose(page,true));if(i<2)await page.locator('#mcq-next').click();}
+   for(let i=0;i<3;i++) retried.push(await chooseAt(page,i,true));
    assert.deepEqual(retried.sort(),missed);
    await submit(page);assert.equal(await page.locator('#mcq-score').textContent(),'৩ / ৩');
    assert.equal(await page.locator('#mcq-retry-wrong').isDisabled(),true);
    assert.equal(await page.evaluate(()=>localStorage.getItem('hsc2027:bangla:0')),'1','quiz never changes chapter progress');
    await page.locator('#mcq-new').click();await page.locator('#mcq-origin').selectOption('original');await page.locator('#mcq-count').selectOption('30');await page.locator('#mcq-duration').selectOption('5');
    assert.match(await page.locator('#mcq-availability').textContent(),/১টি আসবে/);
-   await page.locator('#mcq-start').click();assert.equal(await page.locator('#mcq-palette button').count(),1);
-   await choose(page,true);
+   await page.locator('#mcq-start').click();
+   assert.equal(await page.locator('#mcq-list .mcq-question-block').count(),1,'a one-question selection is a one-item list');
+   await chooseAt(page,0,true);
    await page.evaluate(()=>{const now=Date.now;Date.now=()=>now()+300001;document.dispatchEvent(new Event('visibilitychange'));});
    await page.locator('#mcq-result').waitFor({state:'visible'});
    assert.equal(await page.locator('#mcq-score').textContent(),'১ / ১');
    assert.match(await page.locator('#mcq-result-reason').textContent(),/সময় শেষ হয়েছে/);
    assert.deepEqual(errors,[]);assert.deepEqual(external,[],'MCQ never makes an external request');
-   console.log(`PASS ${width}px ${theme}: selection, clear/change, navigation, grading, missed-only retry, deadline, privacy, layout`);
+   console.log(`PASS ${width}px ${theme}: selection, linear list, clear/change, grading, missed-only retry, deadline, privacy, layout`);
    await context.close();
   }
   // Android presentation keeps the quiz/worksheet, without offering unsupported Blob downloads.
@@ -115,8 +140,9 @@ async function submit(page) {
    assert.ok(await page.locator('.mcq-intro a[href="assets/bangla-mcq-sheet.html"]').isVisible());
    assert.equal(await page.locator('nav a[href="android-app.html"]').isVisible(),false);
    await page.locator('#mcq-open').click();await page.locator('#mcq-chapter').selectOption('aparichita');await page.locator('#mcq-origin').selectOption('pdf');await page.locator('#mcq-count').selectOption('5');await page.locator('#mcq-start').click();
-   assert.equal(await page.locator('#mcq-palette button').count(),4);
-   const radios=page.locator('#mcq-options input');
+   const androidBlocks=page.locator('#mcq-list .mcq-question-block');
+   assert.equal(await androidBlocks.count(),4);
+   const radios=androidBlocks.first().locator('.mcq-option input');
    await radios.first().focus();await page.keyboard.press('Space');assert.equal(await radios.first().isChecked(),true);
    await page.keyboard.press('ArrowDown');assert.equal(await radios.nth(1).isChecked(),true);assert.equal(await radios.first().isChecked(),false);
    assert.equal(await page.locator('#mcq-progress').getAttribute('value'),'1','changing a radio is still one answered question');
@@ -125,7 +151,7 @@ async function submit(page) {
    await page.locator('#mcq-origin').selectOption('original');await page.locator('#mcq-duration').selectOption('5');await page.locator('#mcq-start').click();await choose(page,true);await page.locator('#mcq-submit').click();
    await page.evaluate(()=>{window.dispatchEvent(new Event('pagehide'));const now=Date.now;Date.now=()=>now()+300001;window.dispatchEvent(new Event('pageshow'));});
    await page.locator('#mcq-result').waitFor({state:'visible'});assert.equal(await page.locator('#mcq-confirm').isVisible(),false);assert.equal(await page.locator('#mcq-score').textContent(),'১ / ১');
-   await page.locator('#mcq-retry').click();assert.equal(await page.locator('#mcq-palette button').count(),1);assert.equal(await page.locator('#mcq-clock').textContent(),'০৫:০০');
+   await page.locator('#mcq-retry').click();assert.equal(await page.locator('#mcq-list .mcq-question-block').count(),1);assert.equal(await page.locator('#mcq-clock').textContent(),'০৫:০০');
    await choose(page,true);await submit(page);assert.equal(await page.locator('#mcq-score').textContent(),'১ / ১');
    await page.locator('#mcq-new').click();await page.locator('#mcq-close').click();assert.equal(await page.locator('#mcq-open').getAttribute('aria-expanded'),'false');
    await context.close();

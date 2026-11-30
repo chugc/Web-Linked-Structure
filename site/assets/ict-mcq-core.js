@@ -31,7 +31,9 @@
     if (COUNTS.indexOf(count) === -1) throw Error('Invalid question count');
     var now = options.now == null ? Date.now() : options.now;
     if (!Number.isFinite(now)) throw Error('Invalid clock');
-    var questions = shuffle(bank.questions, options.random).slice(0, count).map(function (q) {
+    // Linear on purpose: the same questions come in the same order every attempt, so
+    // the test follows the topik note from top to bottom. Options stay shuffled.
+    var questions = bank.questions.slice(0, count).map(function (q) {
       var order = shuffle([0, 1, 2, 3], options.random);
       return {id:q.id, prompt:q.prompt, options:order.map(function (i) { return q.options[i]; }),
         answer:order.indexOf(q.answer), explanation:q.explanation, difficulty:q.difficulty};

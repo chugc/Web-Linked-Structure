@@ -868,3 +868,31 @@
     renderTimer();
   }());
 }());
+
+/* Quick read starter: the submit button belongs to the chosen subject's page.
+   A form's `formaction` takes the page from the option the learner picked, so the
+   browser navigates natively - with or without JavaScript - and no location value is
+   ever built from page text. The last choice is remembered locally. */
+(function () {
+  var form = document.getElementById('quick-read');
+  if (!form) return;
+  var select = form.querySelector('select');
+  if (!select) return;
+  var submit = form.querySelector('button[type="submit"]');
+  var pages = [];
+  for (var i = 0; i < select.options.length; i++) pages.push(select.options[i].value);
+  function sync() {
+    if (!submit) return;
+    if (pages.indexOf(select.value) === -1) submit.removeAttribute('formaction');
+    else submit.setAttribute('formaction', select.value);
+  }
+  try {
+    var saved = localStorage.getItem('hsc2027:last-subject');
+    if (saved && pages.indexOf(saved) !== -1) select.value = saved;
+  } catch (_) {}
+  sync();
+  select.addEventListener('change', sync);
+  form.addEventListener('submit', function () {
+    try { localStorage.setItem('hsc2027:last-subject', select.value); } catch (_) {}
+  });
+}());

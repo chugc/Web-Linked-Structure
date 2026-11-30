@@ -74,7 +74,7 @@
     });
     score.textContent = (result.timeUp ? 'সময় শেষ! স্বয়ংক্রিয়ভাবে ফল দেখানো হয়েছে। ' : '') + 'তোমার নম্বর: ' + bn(result.correct) + ' / ' + bn(result.total) +
       ' (' + bn(Math.round(result.correct * 100 / result.total)) + '%)। সঠিক ' + bn(result.correct) + 'টি · ভুল ' + bn(result.wrong) + 'টি · উত্তর দাওনি ' + bn(result.skipped) +
-      'টি। প্রশ্নগুলো AI খসড়া — সন্দেহ হলে পাঠ্যবই ও শিক্ষকের সঙ্গে মিলিয়ে নাও।';
+      'টি। উত্তর ও ব্যাখ্যা যাচাই করা; তবুও পাঠ্যবইয়ের সঙ্গে মিলিয়ে পড়ো।';
     score.hidden = false; submit.hidden = true; again.hidden = false;
     timer.hidden = true; timeNote.textContent = ''; quiz.classList.add('is-done'); score.focus();
   }

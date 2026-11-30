@@ -43,7 +43,7 @@ function sheetRows(data) {
       core.letters[q.answer],
       q.options[q.answer],
       q.explanation,
-      'AI-রচিত অনুশীলন প্রশ্ন (পাঠ্যক্রমের ধারণার আলোকে প্রস্তুত; বোর্ড প্রশ্ন নয়)'
+      'অনুশীলন প্রশ্ন (পাঠ্যক্রমের ধারণার আলোকে প্রস্তুত; বোর্ড প্রশ্ন নয়)'
     ])
   ];
 }
@@ -75,12 +75,12 @@ ${data.chapters.map(c => `<section class="sheet-chapter" id="${escape(c.id)}"><h
 ${data.questions.filter(q => q.chapterId === c.id).map(q => `<article class="sheet-question" data-question-id="${escape(q.id)}">
 <h3><span lang="en">${escape(q.id)}</span> · ${escape(q.prompt)}</h3>
 <ol class="sheet-options">${q.options.map((o, i) => `<li><b>${core.letters[i]}.</b> ${escape(o)}</li>`).join('')}</ol>
-<p class="sheet-provenance">${escape(categoryLabel(q.category))} · পাঠ্যাংশ: ${escape(q.topic)} · AI-রচিত অনুশীলন</p>
+<p class="sheet-provenance">${escape(categoryLabel(q.category))} · পাঠ্যাংশ: ${escape(q.topic)} · অনুশীলন</p>
 <details class="sheet-answer"><summary>উত্তর ও ব্যাখ্যা</summary><div><p><strong>সঠিক উত্তর: ${core.letters[q.answer]}. ${escape(q.options[q.answer])}</strong></p><p>${escape(q.explanation)}</p></div></details>
 </article>`).join('\n')}
 </section>`).join('\n')}
 <section id="sources"><h2>উৎস ও ব্যবহারের নির্দেশনা</h2>
-<p>এই শিটের ৪৮টি প্রশ্নই উচ্চমাধ্যমিক তথ্য ও যোগাযোগ প্রযুক্তি (ICT) বিষয়ের ৬টি প্রচলিত অধ্যায়ের মৌলিক ধারণা, সংখ্যা পদ্ধতি, লজিক গেট, HTML, C প্রোগ্রামিং ও SQL অনুশীলনের জন্য <strong>AI-রচিত অনুশীলন প্রশ্ন</strong>। এগুলো কোনো শিক্ষা বোর্ড, কলেজ বা প্রকাশকের প্রশ্নপত্রের প্রতিলিপি নয়।</p>
+<p>এই শিটের ৪৮টি প্রশ্নই উচ্চমাধ্যমিক তথ্য ও যোগাযোগ প্রযুক্তি (ICT) বিষয়ের ৬টি প্রচলিত অধ্যায়ের মৌলিক ধারণা, সংখ্যা পদ্ধতি, লজিক গেট, HTML, C প্রোগ্রামিং ও SQL অনুশীলনের জন্য <strong>অনুশীলন প্রশ্ন</strong>। এগুলো কোনো শিক্ষা বোর্ড, কলেজ বা প্রকাশকের প্রশ্নপত্রের প্রতিলিপি নয়।</p>
 <p>HSC ২০২৭ ব্যাচের পূর্ণ পাঠ্যসূচি ও মানবণ্টন এখনো আনুষ্ঠানিকভাবে যাচাইকৃত নয়; তাই অনুশীলনের পাশাপাশি নিজের পাঠ্যবই ও কলেজ শিক্ষকের নির্দেশনা অবশ্যই অনুসরণ করো।</p>
 <p>কোনো প্রশ্নে সংশোধন বা পরামর্শ থাকলে প্রশ্নের ID উল্লেখ করে <a href="../feedback.html">মতামত পেজে জানাও</a>।</p>
 <a class="btn btn-p" href="../ict.html#ict-mcq">ICT পেজের টেস্টে ফিরে যাও</a>

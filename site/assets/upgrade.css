@@ -154,3 +154,15 @@
 @media print{
   .quick-finder-bar,.quick-finder-backdrop,.tracker-tools,.focus-timer-section{display:none!important}
 }
+
+/* ---------- Quick read starter: pick a subject, land on its reading page ---------- */
+.quick-read{max-width:540px;margin:22px 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.quick-read label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:9px}
+.quick-read-row{display:flex;gap:10px;align-items:stretch}
+.quick-read select{flex:1;min-width:0;min-height:48px;padding:10px 32px 10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font-size:15px}
+.quick-read .btn{flex:none;white-space:nowrap;font-size:14px;padding:10px 16px;min-height:48px}
+@media(max-width:600px){
+  .quick-read{padding:14px}
+  .quick-read-row{flex-direction:column}
+  .quick-read select,.quick-read .btn{width:100%;justify-content:center}
+}
