@@ -112,6 +112,9 @@ test('the home page offers one visible subject picker that leads straight to a r
   const js = read('site/assets/upgrade.js');
   assert.match(js, /getElementById\('quick-read'\)/);
   assert.doesNotMatch(js.slice(js.indexOf('quick-read')), /innerHTML|fetch\(|XMLHttpRequest/);
+  // Navigation is a form attribute, never a URL assembled from page text.
+  assert.match(js, /setAttribute\('formaction', select\.value\)/);
+  assert.doesNotMatch(js.slice(js.indexOf('quick-read')), /location\.(?:assign|replace|href)/);
 });
 
 test('upgrade.js powers Quick Finder, Smart Dashboard, Tracker filter/backup and Focus Timer including blocked storage', () => {
