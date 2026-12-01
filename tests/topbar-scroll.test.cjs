@@ -36,10 +36,10 @@ test('interface.js sets the shift from the real strip height, only above the mob
 
 test('the sheet is re-fetched after a style change, not served from cache', () => {
   const html = read('index.html');
-  assert.match(html, /assets\/style\.css\?v=4/, 'a changed sheet needs a new URL');
+  assert.match(html, /assets\/style\.css\?v=5/, 'a changed sheet needs a new URL');
   assert.match(html, /assets\/interface\.js\?v=4/, 'a changed script needs a new URL');
   const shell = fs.readFileSync(path.join(__dirname, '..', 'scripts', 'site-shell.cjs'), 'utf8');
-  assert.match(shell, /style\\\.css\)\\\?v=\[\^"<>\]\+\/g, '\$1\?v=4'/);
+  assert.match(shell, /style\\\.css\)\\\?v=\[\^"<>\]\+\/g, '\$1\?v=5'/);
   assert.match(shell, /interface\.js\?v=4/);
 });
 

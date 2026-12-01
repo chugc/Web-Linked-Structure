@@ -37,7 +37,7 @@ test('only changed public pages are submitted; assets, retired and verification 
   const urls = sitemapUrls();
   const changes = [
     {status: 'M', file: 'site/index.html'}, {status: 'M', file: 'site/physics.html'},
-    {status: 'M', file: 'site/assets/style.css'}, {status: 'A', file: 'site/assets/parents-meeting-notice-2026.jpg'},
+    {status: 'M', file: 'site/assets/style.css'}, {status: 'A', file: 'site/assets/class-suspended-notice-2026.jpg'},
     {status: 'M', file: 'site/dabi.html'}, {status: 'M', file: 'site/googleb7da7b15e33059e0.html'},
     {status: 'M', file: 'tests/seo.test.cjs'}, {status: 'D', file: 'site/old-page.html'},
   ];

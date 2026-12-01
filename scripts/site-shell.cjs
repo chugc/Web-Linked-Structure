@@ -130,7 +130,7 @@ function withShell(id, html) {
   next = next.replace(/^.*assets\/(?:heading-motion|light-motion|motion|home-motion|subject-scene)\.(?:css|js)[^\n]*\n/gm, '');
   next = next.replace(/<div class="blob b[123]"><\/div>/g, '');
   next = next.replace(/ data-scene="[^"]+"/g, '');
-  next = next.replace(/(assets\/style\.css)\?v=[^"<>]+/g, '$1?v=4');
+  next = next.replace(/(assets\/style\.css)\?v=[^"<>]+/g, '$1?v=5');
   next = next.replace(/(assets\/theme\.(?:css|js))\?v=[^"<>]+/g, '$1?v=2');
   next = next.replace(/(assets\/(?:college-details|teachers|student-group|feedback)\.css)(?:\?v=[^"<>]+)?/g, '$1?v=3');
   next = next.replace(/(assets\/android-download\.css)(?:\?v=[^"<>]+)?/g, '$1?v=4');

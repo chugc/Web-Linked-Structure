@@ -28,7 +28,7 @@ The source archive/comparison scratch files stay in ignored `.cache/temp-sync/`,
 
 ## Already current / deliberately retained
 
-- Science/business chapter lists, the English second-paper topic list, college profile, teachers, photographed class routine, honours information and the parents' meeting notice already match the relevant source content. They were not overwritten just to produce a diff. This is not a new official-syllabus certification.
+- Science/business chapter lists, the English second-paper topic list, college profile, teachers, photographed class routine, honours information and the current class-suspension notice already match the relevant source content. They were not overwritten just to produce a diff. This is not a new official-syllabus certification.
 - This site's reciprocal web-linked navigation, uploaded campus photo, formal/galaxy design, accessible motion control, three department study routines, the `https://chugc.bond` Workers deployment (the older `chugc.cc.cd` host survives only as the Windows Lite virtual-host mapping) and external college portal remain.
 - The existing **130-question / 26-chapter offline Bangla MCQ** and its exact one-shot playlist/button remain. Temp's separate `mcq-test.html`, question batches, per-question timing, answer-lock rules and online exam service are **not** imported. No Google Sheet or database is changed by this content sync.
 - Local corrections **লালসালু = উপন্যাস (`bangla:11`)** and **সিরাজউদ্দৌলা = নাটক (`bangla:36`)** are kept; the source snapshot still has those two genres reversed.
