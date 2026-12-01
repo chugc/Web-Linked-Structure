@@ -148,29 +148,32 @@ if(typeof IntersectionObserver !== "undefined") {
 /* ---------- MISC ---------- */
 const yr = $("#year"); if(yr) yr.textContent = bn(new Date().getFullYear());
 
-/* ---------- PARENTS' MEETING (Bangladesh time; each day marked done after it ends) ---------- */
-const meeting = document.querySelector("#parents-meeting");
-if(meeting){
-  const rows = [...meeting.querySelectorAll(".meet-row")];
+/* ---------- COLLEGE NOTICE: a date range, in Bangladesh time ---------- */
+const notice = document.querySelector("#college-notice");
+if(notice){
+  const row = notice.querySelector(".meet-row");
+  const status = row && row.querySelector(".meet-status");
+  const done = document.querySelector("#notice-done");
   const bdDay = t => Math.floor((t + 6 * 36e5) / 864e5);   // calendar day in UTC+6
-  function updateMeeting(){
-    const now = Date.now();
-    let done = 0;
-    rows.forEach(row => {
-      const start = Date.parse(row.dataset.start), end = Date.parse(row.dataset.end);
-      const status = row.querySelector(".meet-status");
-      const days = bdDay(start) - bdDay(now);
-      let state = "soon", text;
-      if(now >= end){ state = "done"; text = "✓ সম্পন্ন হয়েছে"; done++; }
-      else if(now >= start){ state = "live"; text = "আজ সকাল ১১টায় শুরু হয়েছে"; }
-      else if(days === 0){ state = "today"; text = "আজ সকাল ১১টায়"; }
-      else if(days === 1){ state = "today"; text = "আগামীকাল"; }
-      else text = "আর " + bn(days) + " দিন বাকি";
-      row.dataset.state = state;
-      status.textContent = text;
-    });
-    document.querySelector("#meet-done").hidden = done < rows.length;
+  function updateNotice(){
+    if(!row || !status) return;
+    const now = Date.now(), start = Date.parse(row.dataset.start), end = Date.parse(row.dataset.end);
+    // The notice closes at the end of 8 December, so the last closed day is 8 December.
+    const lastDay = bdDay(end) - 1, today = bdDay(now);
+    if(now >= end){
+      row.dataset.state = "done";
+      status.textContent = "✓ সম্পন্ন হয়েছে — ক্লাস চালু";
+    } else if(now >= start){
+      const left = lastDay - today;
+      row.dataset.state = "live";
+      status.textContent = left > 0 ? "চলছে · বাকি " + bn(left) + " দিন (০৮ ডিসেম্বর পর্যন্ত)" : "চলছে · আজ শেষ দিন (০৮ ডিসেম্বর)";
+    } else {
+      const days = bdDay(start) - today;
+      row.dataset.state = days <= 1 ? "today" : "soon";
+      status.textContent = days === 0 ? "আজ থেকে শুরু" : days === 1 ? "আগামীকাল থেকে" : "আর " + bn(days) + " দিন বাকি";
+    }
+    if(done) done.hidden = now < end;
   }
-  updateMeeting();
-  setInterval(updateMeeting, 60000);
+  updateNotice();
+  setInterval(updateNotice, 60000);
 }

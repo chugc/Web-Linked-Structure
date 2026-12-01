@@ -204,9 +204,9 @@ nav>.site-topbar{flex:none}
 .meet-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
 .meet-list{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:5px 24px 20px}
 .meet-row{display:flex;align-items:flex-start;gap:20px;padding:22px 0;border-bottom:1px solid var(--line)}
-.meet-date{flex:none;width:68px;background:var(--accent-soft);border:1px solid var(--line);padding:10px 4px;border-radius:7px;text-align:center;color:var(--green2)}
+.meet-date{flex:none;width:82px;background:var(--accent-soft);border:1px solid var(--line);padding:10px 4px;border-radius:7px;text-align:center;color:var(--green2)}
 .meet-date b,.meet-date span,.meet-date small{display:block}
-.meet-date b{font-size:27px;font-weight:600;line-height:1.2}
+.meet-date b{font-size:23px;font-weight:600;line-height:1.2;white-space:nowrap;letter-spacing:-.02em}
 .meet-date span{font-size:11px;font-weight:600;line-height:1.5}
 .meet-date small{font-size:10px;color:var(--muted);line-height:1.6}
 .meet-info{min-width:0;flex:1}
@@ -218,6 +218,7 @@ nav>.site-topbar{flex:none}
 .meet-row[data-state="today"] .meet-status,.meet-row[data-state="live"] .meet-status{color:var(--green2);background:var(--accent-soft)}
 .meet-row[data-state="done"] .meet-status{color:var(--muted)}
 .meet-done{font-size:14px;color:var(--green2);margin:15px 0 0}
+.meet-note{font-size:13px;line-height:1.8;color:var(--text);background:var(--accent-soft);border:1px solid var(--line);border-radius:7px;padding:12px 14px;margin:16px 0 0}
 .meet-sign{font-size:12px;color:var(--muted);margin:16px 0 0;line-height:1.8}
 .meet-figure{margin:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
 .meet-figure a{display:block;border-radius:6px;overflow:hidden}
@@ -344,7 +345,7 @@ footer{--text:#e9f0f6;--muted:#afbecd;--green2:#a9d1be;--line:#31485a;--panel:#1
   .dabi-teaser{padding:19px}
   .meet-list{padding:0 18px 18px}
   .meet-row{gap:16px}
-  .meet-date{width:60px}
+  .meet-date{width:74px}
   .tcard{padding:18px}
   .tcard header{gap:9px}
   .tcard h3{font-size:16px}
