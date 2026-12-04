@@ -1,0 +1,93 @@
+name: Record signed Android release
+
+# data/android-signed-release.json must describe the real published bytes, so it is
+# written from the signed artifact instead of hand-copied. This job only reads a
+# public artifact from the signing run; the private key never reaches it.
+on:
+  workflow_run:
+    workflows: ['Verify and sign Android release']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-signed-android
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.repository == 'chugc/Web-Linked-Structure' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-release-signed-public
+          path: signed
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - name: Write the record from the signed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const crypto = require('node:crypto');
+          const config = require('./data/app-release.json');
+          const record = require('./data/android-signed-release.json');
+          const dir = 'signed';
+          const names = fs.readdirSync(dir, {recursive: true}).filter(name => fs.statSync(path.join(dir, name)).isFile());
+          const info = JSON.parse(fs.readFileSync(path.join(dir, 'BUILD-INFO.json'), 'utf8'));
+          if (info.version !== config.version) {
+            console.log(`signed build is ${info.version}, repository config is ${config.version}; leaving the record alone`);
+            process.exit(0);
+          }
+          const tag = `study-portal-v${info.version}-android-signed`;
+          const digest = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+          const assets = names.map(name => ({
+            file: path.basename(name), bytes: fs.statSync(path.join(dir, name)).size, sha256: digest(path.join(dir, name)),
+          })).sort((a, b) => a.file.localeCompare(b.file, 'en'));
+          const apk = assets.find(a => a.file === info.file);
+          if (!apk || apk.sha256 !== info.sha256) throw new Error('APK digest does not match BUILD-INFO');
+          record.version = info.version;
+          record.tag = tag;
+          record.file = info.file;
+          record.sourceCommit = info.sourceCommit;
+          record.workflowRun = info.workflowRun;
+          record.android.versionCode = info.android.versionCode;
+          record.android.certificateSha256 = info.android.certificateSha256;
+          record.assets = assets;
+          fs.writeFileSync('data/android-signed-release.json', JSON.stringify(record, null, 2) + '\n');
+          fs.writeFileSync('signed-release-facts.json', JSON.stringify(info, null, 2) + '\n');
+          NODE
+          if git diff --quiet -- data/android-signed-release.json; then
+            echo 'record already current'
+            exit 0
+          fi
+          tag=$(node -p 'require("./data/android-signed-release.json").tag')
+          release_id=$(gh release view "$tag" --json databaseId -q .databaseId)
+          node -e "const fs=require('node:fs');const r=require('./data/android-signed-release.json');r.releaseId=Number(process.argv[1]);fs.writeFileSync('data/android-signed-release.json',JSON.stringify(r,null,2)+'\n')" "$release_id"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/android-signed-release.json
+          git commit -m "Record signed Android run $RUN_ID as the published build"
+          git push origin HEAD:main
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: signed-release-facts
+          path: signed-release-facts.json
+          if-no-files-found: ignore
+          retention-days: 7

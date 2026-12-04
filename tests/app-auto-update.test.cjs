@@ -64,3 +64,19 @@ test('the shell version moves so the store is rebuilt after this change', () => 
   assert.match(name, /^1\.0\.0-beta\.\d+$/);
   assert.equal(Number(name.split('.').pop()), code, 'the code and the beta number agree');
 });
+
+test('the signed-release record is written from the artifact, in its own workflow', () => {
+  const signing = read('.github/workflows/android-signing.yml');
+  const record = read('.github/workflows/record-signed-release.yml');
+  // GitHub refuses a workflow_run trigger in a workflow that also triggers on its own
+  // file, and the signing workflow has such a path filter. Keeping them apart is what
+  // makes the job run at all; together they silently break every push.
+  assert.match(signing, /paths: \[[^\]]*android-signing\.yml/, 'the signing workflow triggers on its own file');
+  assert.doesNotMatch(signing, /workflow_run:/, 'a workflow_run trigger here breaks the whole workflow');
+  assert.match(record, /workflow_run:\s*\n\s*workflows: \['Verify and sign Android release'\]/);
+  // The record must come from the signed bytes, never from hand-typed numbers.
+  assert.ok(record.includes("'BUILD-INFO.json'"), 'the record reads the signed metadata');
+  assert.match(record, /apk\.sha256 !== info\.sha256/, 'a mismatched APK must stop the job');
+  assert.match(record, /if \(info\.version !== config\.version\)/, 'never record a build the repository has moved past');
+  assert.match(record, /git push origin HEAD:main/);
+});
