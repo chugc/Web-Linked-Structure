@@ -96,17 +96,40 @@ jobs:
             echo 'record already current'
             exit 0
           fi
-          # A tag is a published promise. If this version is already released, its bytes
-          # are the public record; a later signing run must not rewrite them.
-          published=$(node -p 'require("./data/android-signed-release.json").tag')
-          if gh release view "$published" >/dev/null 2>&1; then
-            echo "Published release $published already exists; not rewriting its record."
+          # The record may only describe bytes the public can download. A signing run
+          # that never prepared a draft release leaves no public bytes behind, and a
+          # re-signing of an already-published version produces different bytes than
+          # the published ones. In both cases the record must stay as it is: writing
+          # it would advertise a download that does not exist.
+          version=$(node -p 'require("./data/android-signed-release.json").version')
+          tag="study-portal-v${version}-android-signed"
+          if ! release_id=$(gh release view "$tag" --json databaseId -q .databaseId 2>/dev/null); then
+            echo "No public release for $tag; leaving the record alone."
             git checkout -- data/android-signed-release.json
             exit 0
           fi
-          tag=$(node -p 'require("./data/android-signed-release.json").tag')
-          release_id=$(gh release view "$tag" --json databaseId -q .databaseId)
-          node -e "const fs=require('node:fs');const r=require('./data/android-signed-release.json');r.releaseId=Number(process.argv[1]);fs.writeFileSync('data/android-signed-release.json',JSON.stringify(r,null,2)+'\n')" "$release_id"
+          if ! gh api "repos/$GH_REPO/releases/$release_id/assets" --paginate \
+              -q '.[] | "\(.name) \((.digest // "") | sub("^sha256:"; ""))"' > "$RUNNER_TEMP/public-assets.txt"; then
+            echo "Could not read the assets of release $release_id; leaving the record alone."
+            git checkout -- data/android-signed-release.json
+            exit 0
+          fi
+          if ! node - <<'NODE'
+          const fs = require('node:fs');
+          const record = require('./data/android-signed-release.json');
+          const public = new Map(fs.readFileSync(process.env.RUNNER_TEMP + "/public-assets.txt", "utf8").split('\n')
+            .filter(Boolean).map(line => [line.slice(0, line.indexOf(' ')), line.slice(line.indexOf(' ') + 1)]));
+          const differing = record.assets.filter(a => public.get(a.file) !== a.sha256);
+          if (public.size !== record.assets.length || differing.length) {
+            console.log(`release ${record.releaseId} does not carry these exact bytes (${differing.map(a => a.file).join(', ') || 'asset count'}); leaving the record alone`);
+            process.exit(1);
+          }
+          console.log('public assets match the signed build exactly');
+          NODE
+          then
+            git checkout -- data/android-signed-release.json
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add data/android-signed-release.json

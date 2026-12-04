@@ -91,11 +91,15 @@ test('the record job only wakes for runs that actually signed an APK', () => {
   assert.match(record, /name: Write the record from the signed artifact\n\s+if: steps\.signed\.outputs\.found == 'true'/);
 });
 
-test('a published release is never rewritten by a later signing run', () => {
-  const record = read('.github/workflows/record-signed-release.yml');
-  // A tag is a public promise: beta.6's published bytes were replaced once by a
-  // re-signed build that Android would refuse as an update over an existing install.
-  assert.match(record, /if gh release view "\$published" >\/dev\/null 2>&1; then/);
-  assert.match(record, /git checkout -- data\/android-signed-release\.json/,
-    'an already-published version leaves the record untouched');
+test('the record may only describe bytes the public can actually download', () => {
+  const workflow = read('.github/workflows/record-signed-release.yml');
+  // A build that never prepared a draft leaves nothing public; a re-sign of a
+  // published version produces different bytes. Recording either one advertises
+  // a download that does not exist, and Android rejects the re-sign as an update.
+  assert.match(workflow, /if ! release_id=\$?\(?gh release view "\$tag" --json databaseId/,
+    'the build\'s own version must have a public release');
+  assert.match(workflow, /releases\/\$release_id\/assets/, 'compare against the published asset digests');
+  assert.match(workflow, /public\.get\(a\.file\) !== a\.sha256/, 'every asset must match byte for byte');
+  assert.equal(workflow.match(/git checkout -- data\/android-signed-release\.json/g).length, 3,
+    'every refusal path restores the record');
 });
