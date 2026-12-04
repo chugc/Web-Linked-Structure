@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "repository": "chugc/Web-Linked-Structure",
   "producingRepository": "chugc/Web-Linked-Structure",
-  "version": "1.0.0-beta.5",
-  "tag": "study-portal-v1.0.0-beta.5-android-signed",
-  "releaseId": 462459876,
-  "sourceCommit": "19169b80ea138b78d18e6e0ef0367eb2dc1fc96f",
-  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/46279373629",
-  "file": "CHUGC-Study-Portal-1.0.0-beta.5-android-release.apk",
+  "version": "1.0.0-beta.6",
+  "tag": "study-portal-v1.0.0-beta.6-android-signed",
+  "releaseId": 468881149,
+  "sourceCommit": "165e4ff241d33cabc8b0612164f075db2564f506",
+  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/47298071022",
+  "file": "CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
-    "versionCode": 5,
+    "versionCode": 6,
     "minSdk": 23,
     "debuggable": false,
     "debugSigned": false,
@@ -19,9 +19,9 @@
   "automaticProgressMigration": false,
   "assets": [
     {
-      "file": "CHUGC-Study-Portal-1.0.0-beta.5-android-release.apk",
-      "bytes": 13306639,
-      "sha256": "05da6e85531239bd88857936970a344efda06a1203e64d2fb9e91c64f4a38a3c"
+      "file": "CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk",
+      "bytes": 13318927,
+      "sha256": "aa2b6abd3b70cea9688e6c39284aff02180d316373bdf211d6b7a24591e96b31"
     },
     {
       "file": "ANDROID-SIGNING-CERT.der",
@@ -31,17 +31,17 @@
     {
       "file": "ANDROID-VERIFICATION.txt",
       "bytes": 2349,
-      "sha256": "2323512b58486acb8b48cd24cbdc4877dda9f34a1b32238a9016bc6e0f63b8dc"
+      "sha256": "3daeb7730578f56b0f82a4246628eccccde45200abc872c37ce94152b8f5fcc9"
     },
     {
       "file": "BUILD-INFO.json",
       "bytes": 1183,
-      "sha256": "33112868f0a15bdae2c119dfb2d41544edc3af81201f5434098fa00fbea41831"
+      "sha256": "7616bc1d97088580f1ed906d6c427c019e99bc62d305f59188f3c53309d289ed"
     },
     {
       "file": "SHA256SUMS.txt",
       "bytes": 382,
-      "sha256": "c20456962dbad22bf46a8116c7c0e31199add76fe8332a8f8b7dc49d358db1a9"
+      "sha256": "bfeb9a441bb11b103d812027f1db684e7b26e88640b470c6868f72d8cc9eadb9"
     }
   ]
 }
