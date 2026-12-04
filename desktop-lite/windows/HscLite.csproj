@@ -10,7 +10,7 @@
     <Prefer32Bit>false</Prefer32Bit>
     <AssemblyName>CHUGC-Study-Portal-Lite</AssemblyName>
     <Product>CHUGC Study Portal Lite</Product>
-    <Version>1.0.0-beta.5</Version>
+    <Version>1.0.0-beta.6</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.5</FileVersion>
     <DebugType>none</DebugType>

@@ -53,6 +53,6 @@ Release binary, unpacked app, node_modules বা keystore Git-এ রাখা 
 
 ## Offline scope
 
-বাংলা font, পড়ার পেজ, local tracker, তিনটি study routine ও MCQ offline snapshot-এর অংশ। Android, Windows ও Linux—সব অ্যাপেই `https://chugc.bond/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের সম্পূর্ণ SHA-256-যাচাইকৃত update প্রস্তুত ও সক্রিয় করা যায়; interrupted update পুরোনো সম্পূর্ণ copy রাখে। কোনো binary auto-install/update নেই।
+বাংলা font, পড়ার পেজ, local tracker, তিনটি study routine ও MCQ offline snapshot-এর অংশ। Android, Windows ও Linux—সব অ্যাপেই `https://chugc.bond/` থেকে `offline-manifest.json` ও প্রতিটি ফাইলের সম্পূর্ণ SHA-256-যাচাইকৃত update প্রস্তুত ও সক্রিয় করা যায়; interrupted update পুরোনো সম্পূর্ণ copy রাখে। **সাইট-আপডেট নিজে থেকেই চালু হয়** — hash যাচাই হওয়া snapshot পরের রিফ্রেশেই দেখায়, ব্যবহারকারীকে বাটন চাপতে হয় না; শুধু ব্যর্থ হলে একটা retry বাটন আসে। শুধু **নতুন গল্পের** ফাইল ডাউনলোড হয়, অপরিবর্তিত পেজ/ছবি ডিভাইসের আগের copy থেকেই মিলিয়ে নেওয়া হয়। কোনো binary auto-install/update নেই।
 
 একই Android installation-এর storage compatibility-এর জন্য internal intercepted origin `https://hsc2027.de5.net` রাখা হয়েছে; এই host-এ page fetch করে app চলে না। Online update base নতুন domain-ই। External links, feedback, YouTube, WhatsApp ও college portal-এর জন্য internet প্রয়োজন। Portal credentials কেবল portal-এই ব্যবহার করতে হবে।
