@@ -18,8 +18,8 @@ namespace ChugcLite
 {
     internal static class Program
     {
-        public const string Product = "CHUGC Study Portal Lite";
-        public const string Version = "1.0.0-beta.6";
+        public const string Product = "CGC Study Platform Lite";
+        public const string Version = "1.0.0-beta.7";
         // WebView2 maps this host to the local site directory, preserving existing localStorage.
         public const string Host = "chugc.cc.cd";
         public const string Origin = "https://chugc.cc.cd/";
@@ -248,7 +248,7 @@ namespace ChugcLite
             req.Timeout = 20000;
             req.ReadWriteTimeout = 20000;
             req.Headers[HttpRequestHeader.CacheControl] = "no-cache";
-            req.UserAgent = "CHUGC-Study-Portal-Lite/" + Program.Version;
+            req.UserAgent = "CGC-Study-Platform-Lite/" + Program.Version;
             using (var resp = (HttpWebResponse)req.GetResponse())
             {
                 if (resp.StatusCode != HttpStatusCode.OK) throw new Exception("HTTP " + (int)resp.StatusCode);
@@ -369,7 +369,7 @@ namespace ChugcLite
             verifyPersistence = smoke && args.Contains("--verify-persistence");
             report = smoke ? Program.Argument(args, "--smoke-report") : null;
             userData = smoke ? (Program.Argument(args, "--smoke-profile") ?? Path.Combine(Path.GetTempPath(), "chugc-lite-test-" + Guid.NewGuid()))
-                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CHUGCStudyPortalLite");
+                : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CGCStudyPlatformLite");
             bundledSite = Path.Combine(AppContext.BaseDirectory, "site");
             if (!File.Exists(Path.Combine(bundledSite, "index.html")))
                 throw new Exception("Bundled site not found. Extract the ENTIRE ZIP before running the app.");

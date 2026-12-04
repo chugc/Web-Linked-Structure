@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""CHUGC Study Portal Lite: Python/GTK and the shared system WebKitGTK engine."""
+"""CGC Study Platform Lite: Python/GTK and the shared system WebKitGTK engine."""
 import argparse
 import json
 import os
@@ -19,8 +19,8 @@ try:
 except (ImportError, ValueError) as ex:
     sys.exit('Install the system dependencies with apt: python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1.\n' + str(ex))
 
-PRODUCT = 'CHUGC Study Portal Lite'
-VERSION = '1.0.0-beta.6'
+PRODUCT = 'CGC Study Platform Lite'
+VERSION = '1.0.0-beta.7'
 ROOT = pathlib.Path(__file__).resolve().parent / 'site'
 
 
@@ -201,11 +201,11 @@ def main():
     if not args.smoke and (args.smoke_profile or args.smoke_report or args.verify_persistence):
         parser.error('test-profile flags require --smoke')
     if os.geteuid() == 0:
-        sys.exit('Do not run CHUGC Study Portal Lite as root.')
+        sys.exit('Do not run CGC Study Platform Lite as root.')
     if not (ROOT / 'index.html').is_file():
         sys.exit('Bundled site is missing; reinstall the complete package.')
     temporary = tempfile.TemporaryDirectory(prefix='chugc-lite-test-') if args.smoke and not args.smoke_profile else None
-    profile = args.smoke_profile or (temporary.name if temporary else os.path.join(GLib.get_user_data_dir(), 'chugc-study-portal-lite'))
+    profile = args.smoke_profile or (temporary.name if temporary else os.path.join(GLib.get_user_data_dir(), 'cgc-study-platform-lite'))
     pathlib.Path(profile).mkdir(parents=True, exist_ok=True)
     updater = None if args.smoke else SiteUpdater(ROOT, profile)
     initial_root = ROOT if updater is None else updater.active_root

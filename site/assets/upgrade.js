@@ -554,7 +554,7 @@
         }
       } catch (_) {}
       completed.sort();
-      return {schemaVersion: 1, batch: 'HSC-2027-CHUGC', exportedAt: new Date().toISOString(), completed: completed};
+      return {schemaVersion: 1, batch: 'HSC-2027-CGC', exportedAt: new Date().toISOString(), completed: completed};
     }
 
     function syncTrackerDomFromStorage() {

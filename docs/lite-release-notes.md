@@ -1,4 +1,4 @@
-# CHUGC Study Portal Lite {{VERSION}}
+# CGC Study Platform Lite {{VERSION}}
 
 Full-এর পাশাপাশি সাইট sync ও feedback-সহ **Lite {{VERSION}}**। আগের Full ও Lite beta.1/beta.2 releases অপরিবর্তিত আছে। এটি আলাদা ছোট **system-WebView** বিকল্প; Electron, Chromium বা ব্যক্তিগত .NET runtime bundle করা হয়নি।
 
@@ -9,13 +9,13 @@ Full-এর পাশাপাশি সাইট sync ও feedback-সহ **Lit
 ## Windows x64
 
 - **Windows 10 version 1903+ / Windows 11**, **.NET Framework 4.8+** ও **Microsoft Edge WebView2 Runtime** প্রয়োজন। এই Windows সংস্করণে Framework 4.8 OS component; WebView2 সাধারণত Windows 11 ও অনেক Windows 10-এ থাকে, কিন্তু সব পরিবর্তিত/পুরোনো installation-এ নিশ্চিত নয়। অনুপস্থিত হলে Microsoft-এর official source থেকে আলাদা install লাগবে; অ্যাপ কিছু স্বয়ংক্রিয়ভাবে download/install করে না। **.NET 10 Desktop Runtime প্রয়োজন নেই।**
-- ZIP-এর **সব ফাইল extract** করে `CHUGC-Study-Portal-Lite.exe` চালান। Administrator access বা loopback server প্রয়োজন নেই। WebView2 virtual-host mapping থেকে bundled পেজ চলে—`https://chugc.cc.cd/` এখানে স্থানীয় snapshot, live page fetch নয়।
+- ZIP-এর **সব ফাইল extract** করে `CGC-Study-Platform-Lite.exe` চালান। Administrator access বা loopback server প্রয়োজন নেই। WebView2 virtual-host mapping থেকে bundled পেজ চলে—`https://chugc.cc.cd/` এখানে স্থানীয় snapshot, live page fetch নয়।
 - **Unsigned beta**; SmartScreen সতর্ক করতে পারে। SHA-256 যাচাই করুন; Windows security বন্ধ করবেন না। ARM/32-bit native Windows build নয়।
 
 ## Linux
 
 - `.deb`: **Ubuntu 24.04 / Debian 12+ compatible system**, Python 3.9+, PyGObject, GTK 3 ও **WebKitGTK 4.1 (2.40+)**। Ubuntu 24.04 x86_64-এ installed-package GUI test হয়েছে। Package-এর `Architecture: all` মানে Python/assets architecture-independent; প্রতিটি Linux distribution/CPU-তে test করা হয়েছে—এমন দাবি নয়।
-- `sudo apt install ./CHUGC-Study-Portal-Lite-{{VERSION}}-linux.deb` দিয়ে install, তারপর menu বা terminal-এ `chugc-study-portal-lite`। `.deb` অন্য distribution-এ সরাসরি install হয় না। Dependencies না থাকলে apt ইন্টারনেট থেকে বড় অতিরিক্ত download/install করতে পারে।
+- `sudo apt install ./CGC-Study-Platform-Lite-{{VERSION}}-linux.deb` দিয়ে install, তারপর menu বা terminal-এ `chugc-study-portal-lite`। `.deb` অন্য distribution-এ সরাসরি install হয় না। Dependencies না থাকলে apt ইন্টারনেট থেকে বড় অতিরিক্ত download/install করতে পারে।
 - শুধু public bundled static files-এর জন্য `127.0.0.1:19829`-এ server; LAN-এ bind নয়, directory listing/write API নেই। Port occupied থাকলে নিরাপদে startup বন্ধ হয়। Root হিসেবে চালাবেন না, browser sandbox বন্ধ করবেন না।
 
 ## কাজ, offline ও তথ্য

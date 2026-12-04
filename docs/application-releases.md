@@ -1,4 +1,4 @@
-# CHUGC Study Portal: Android, Windows ও Linux
+# CGC Study Platform: Android, Windows ও Linux
 
 প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.6-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.6-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে [`study-portal-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)-এ (আগের `study-portal-v1.0.0-beta.2` অপরিবর্তিত); Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.bond/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
 
@@ -6,10 +6,10 @@
 
 | Platform | Package | Application identity |
 | --- | --- | --- |
-| Android 6.0+ (প্রধান, signed) | `CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk` | `bd.edu.chugc.studyportal` |
-| পুরোনো Android archive (debug) | `CHUGC-Study-Portal-1.0.0-beta.6-android-debug.apk` | একই ID, **ভিন্ন signing key** |
-| Windows 10/11 x64 | `CHUGC-Study-Portal-1.0.0-beta.6-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
-| Linux x86_64 | `CHUGC-Study-Portal-1.0.0-beta.6-linux-x86_64.AppImage` | executable `chugc-study-portal` |
+| Android 6.0+ (প্রধান, signed) | `CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk` (**বর্তমানে প্রকাশিত**) | `bd.edu.chugc.studyportal` |
+| পুরোনো Android archive (debug) | `CGC-Study-Platform-1.0.0-beta.7-android-debug.apk` | একই ID, **ভিন্ন signing key** |
+| Windows 10/11 x64 | `CGC-Study-Platform-1.0.0-beta.7-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
+| Linux x86_64 | `CGC-Study-Platform-1.0.0-beta.7-linux-x86_64.AppImage` | executable `cgc-study-platform` |
 
 Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hsc2027`-তেই আছে; installable application ID আলাদা। আগে ডাউনলোড করা Temp/HSC 2027 app overwrite হয় না। নতুন app, পুরোনো app, browser ও device-এর tracker আলাদা; automatic migration/sync নেই। পুরোনো তথ্য রাখতে পুরোনো app/data মুছবেন না। Tracker-এর বিদ্যমান `hsc2027:*` keys ও site-এর quiz/রুটিন অপরিবর্তিত।
 
@@ -28,7 +28,7 @@ Android namespace/source package ইচ্ছাকৃতভাবে `bd.edu.hs
 
 `data/app-release.json` native build/version/ID ও পুরোনো তিন-platform Full/debug packaging contract; তার debug filename/tag বদলে পুরোনো bytes-কে signed বলা যাবে না। **প্রধান signed Android publication আলাদা** `data/android-signed-release.json`-এ: reviewed exact source/run/release ID, public certificate fingerprint, পাঁচটি public asset-এর GitHub-reported size/digest। এটি private signing-এর input নয় এবং ভবিষ্যৎ native build version-এর চেয়ে published download version পিছিয়ে থাকতে পারে। `node scripts/app-release.cjs --check` দুই contract ও site-এর primary-signed/archival-debug/অপরিবর্তিত desktop links আলাদাভাবে মিলিয়ে দেখে। নতুন version-এ native versionCode/Gradle/package.json/lockfile মেলাতে হবে; সফলভাবে নতুন signed release যাচাই ও প্রকাশের পরেই publication record/site links বদলাবেন।
 
-`.github/workflows/app-release.yml` (**Package CHUGC Study Portal**) working branch-এ version manifest/workflow বদলালে, অথবা manual dispatch-এ native package যাচাই করে; draft তৈরির জন্য আলাদা manual `prepare_release=true` লাগে:
+`.github/workflows/app-release.yml` (**Package CGC Study Platform**) working branch-এ version manifest/workflow বদলালে, অথবা manual dispatch-এ native package যাচাই করে; draft তৈরির জন্য আলাদা manual `prepare_release=true` লাগে:
 
 1. Node regressions ও Python policy tests চালায়।
 2. Android unit tests + debug APK/instrumentation APK build করে; `aapt` দিয়ে identity/version এবং `apksigner` দিয়ে certificate/signature যাচাই করে।

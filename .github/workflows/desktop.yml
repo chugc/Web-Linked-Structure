@@ -50,14 +50,14 @@ jobs:
         if: matrix.platform == 'linux'
         env:
           HSC_DESKTOP_SMOKE: '1'
-        run: xvfb-run -a ./dist/linux-unpacked/chugc-study-portal --no-sandbox
+        run: xvfb-run -a ./dist/linux-unpacked/cgc-study-platform --no-sandbox
       - name: Smoke test packaged Windows app
         if: matrix.platform == 'windows'
         env:
           HSC_DESKTOP_SMOKE: '1'
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath 'dist/win-unpacked/CHUGC Study Portal.exe' -Wait -PassThru
+          $p = Start-Process -FilePath 'dist/win-unpacked/CGC Study Platform.exe' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Packaged app test failed with exit code $($p.ExitCode)" }
       - name: Exercise Windows signing with a throwaway untrusted certificate
         if: matrix.platform == 'windows'
@@ -65,7 +65,7 @@ jobs:
         run: ./scripts/test-signing.ps1
       - uses: actions/upload-artifact@v7
         with:
-          name: CHUGC-Study-Portal-desktop-${{ matrix.platform }}
+          name: CGC-Study-Platform-desktop-${{ matrix.platform }}
           path: |
             desktop/dist/*.AppImage
             desktop/dist/*.exe

@@ -227,7 +227,7 @@ jobs:
             exit 1
           fi
           cat > "$RUNNER_TEMP/signed-notes.md" <<'NOTES'
-          # CHUGC Study Portal — Android release-signed beta
+          # CGC Study Platform — Android release-signed beta
 
           Non-debuggable release APK, signed with the maintainer's pinned persistent Android key. Public certificate, checksums, exact source/run and native-test provenance accompany the APK. This is still a sideloaded beta, not Play Store certification; signing does not guarantee removal of Play Protect/installation warnings.
 
@@ -237,5 +237,5 @@ jobs:
           NOTES
           gh release create "$tag" release/android-signed/* \
             --target "$GITHUB_SHA" --draft --prerelease \
-            --title "CHUGC Study Portal $version — Android release-signed beta" \
+            --title "CGC Study Platform $version — Android release-signed beta" \
             --notes-file "$RUNNER_TEMP/signed-notes.md"

@@ -29,18 +29,18 @@ Version: $version
 Section: education
 Priority: optional
 Architecture: all
-Maintainer: CHUGC Study Portal contributors
+Maintainer: CGC Study Platform contributors
 Homepage: https://github.com/chugc/Web-Linked-Structure
 Depends: python3 (>= 3.9), python3-gi, gir1.2-gtk-3.0, gir1.2-webkit2-4.1 (>= 2.40)
 Installed-Size: $(du -sk "$tmp/opt" "$tmp/usr" | awk '{s+=$1} END {print s}')
-Description: CHUGC Study Portal Lite (system WebKitGTK)
+Description: CGC Study Platform Lite (system WebKitGTK)
  Offline Bengali study pages, chapter tracker, three study routines and MCQ.
  Uses shared system Python, GTK and WebKitGTK, not a bundled browser engine.
 CONTROL
 cat > "$tmp/usr/share/applications/$pkg.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
-Name=CHUGC Study Portal Lite
+Name=CGC Study Platform Lite
 Comment=Offline Bengali study companion using system WebKitGTK
 Exec=$pkg
 Icon=$pkg

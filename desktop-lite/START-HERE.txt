@@ -1,4 +1,4 @@
-CHUGC Study Portal Lite 1.0.0-beta.6
+CGC Study Platform Lite 1.0.0-beta.7
 ==================================
 
 This small download does NOT contain Chromium/Electron, a .NET runtime or WebKit.
@@ -7,7 +7,7 @@ This is an independent student project, not an official college/Store app.
 
 WINDOWS (x64)
 1. Extract the ENTIRE ZIP into a folder. Keep the DLLs, site folder and other files.
-2. Run CHUGC-Study-Portal-Lite.exe. No administrator access or local server is needed.
+2. Run CGC-Study-Platform-Lite.exe. No administrator access or local server is needed.
 3. Requires Windows 10 version 1903 or newer / Windows 11, .NET Framework 4.8+
    and Microsoft Edge WebView2 Runtime. Framework 4.8 is an OS component on those
    Windows versions; WebView2 is normally present on Windows 11 and many Windows
@@ -21,8 +21,8 @@ WINDOWS (x64)
 LINUX
 Use the .deb on Ubuntu 24.04 / Debian 12+ with the required system packages:
 Python 3, PyGObject, GTK 3 and WebKitGTK 4.1 (2.40+).
-  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.6-linux.deb
-Then run chugc-study-portal-lite from the menu or terminal.
+  sudo apt install ./CGC-Study-Platform-Lite-1.0.0-beta.7-linux.deb
+Then run cgc-study-platform-lite from the menu or terminal.
 The first dependency installation may need internet and substantially more disk
 space than this small app package. Other distributions cannot install .deb directly.
 Linux uses a public-static-file-only server on 127.0.0.1:19829, never the LAN.
@@ -40,8 +40,8 @@ or sync from the browser, the full Electron app, Android or older HSC 2027 Lite.
 Keep the old app and its data if you still need that progress.
 Clearing the Lite profile deletes its own local progress.
 
-Windows profile: %LOCALAPPDATA%\CHUGCStudyPortalLite
-Linux profile: $XDG_DATA_HOME/chugc-study-portal-lite (normally ~/.local/share/...)
+Windows profile: %LOCALAPPDATA%\CGCStudyPlatformLite
+Linux profile: $XDG_DATA_HOME/cgc-study-platform-lite (normally ~/.local/share/...)
 The smaller download does not guarantee lower RAM use or a smaller total install
 when system dependencies are missing.
 
@@ -49,7 +49,7 @@ FEEDBACK
 Use the in-app feedback page or https://chugc.bond/feedback.html .
 Internet and JavaScript are required; no GitHub login is needed to submit. Your
 title/body will be PUBLIC Issues in chugc/Web-Linked-Structure. Do not include
-personal data, passwords or security vulnerabilities. The whole CHUGC site/apps
+personal data, passwords or security vulnerabilities. The whole CGC site/apps
 share a five-per-hour limit; queued Issues are processed about every 15 minutes.
 On failure the text remains; retrying after a lost response can enqueue duplicates.
 Security reports: https://github.com/numb-netizen/Temp/security/advisories/new

@@ -47,8 +47,8 @@ test('Lite uses the Windows OS framework and shared engines, not a bundled Chrom
 test('native wrappers keep permissions denied, no native JS bridge, safe navigation and isolated profiles', () => {
   const win = read('desktop-lite/windows/Program.cs'), linux = read('desktop-lite/linux/hsc-lite.py');
   for (const text of ['CoreWebView2PermissionState.Deny', 'NavigationStarting', 'NewWindowRequested',
-    'AreHostObjectsAllowed = false', 'IsWebMessageEnabled = false', 'CHUGCStudyPortalLite', 'IsUserInitiated', 'WebResourceRequested']) assert.ok(win.includes(text), text);
-  for (const text of ['permission-request', 'decide-policy', 'req.deny()', 'is_user_gesture()', 'chugc-study-portal-lite',
+    'AreHostObjectsAllowed = false', 'IsWebMessageEnabled = false', 'CGCStudyPlatformLite', 'IsUserInitiated', 'WebResourceRequested']) assert.ok(win.includes(text), text);
+  for (const text of ['permission-request', 'decide-policy', 'req.deny()', 'is_user_gesture()', 'cgc-study-platform-lite',
     'NetworkProxySettings', '127.0.0.1:9', 'os.geteuid() == 0']) assert.ok(linux.includes(text), text);
   assert.doesNotMatch(linux, /register_script_message_handler|UserScript\.new/);
   assert.match(read('desktop-lite/linux/server.py'), /\('127\.0\.0\.1', 19829\)/);

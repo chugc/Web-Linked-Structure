@@ -1,4 +1,4 @@
-"""SHA-256 verified online site snapshot updater for CHUGC Study Portal Lite."""
+"""SHA-256 verified online site snapshot updater for CGC Study Platform Lite."""
 import hashlib
 import json
 import pathlib
@@ -83,7 +83,7 @@ def _default_fetch(url: str, max_bytes: int) -> bytes:
     if parsed.scheme != 'https' or f'{parsed.scheme}://{parsed.netloc}/' not in (UPDATE_ORIGIN, *UPDATE_FALLBACK_ORIGINS):
         raise ValueError('Refusing non-canonical update URL')
     opener = urllib.request.build_opener(_NoRedirectHandler)
-    req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'CHUGC-Study-Portal-Lite/1.0'})
+    req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'User-Agent': 'CGC-Study-Platform-Lite/1.0'})
     with opener.open(req, timeout=20) as resp:
         if resp.status != 200:
             raise RuntimeError(f'HTTP {resp.status}')

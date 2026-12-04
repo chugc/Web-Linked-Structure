@@ -1,4 +1,4 @@
-name: Package CHUGC Study Portal
+name: Package CGC Study Platform
 
 on:
   push:
@@ -187,14 +187,14 @@ jobs:
         if: matrix.platform == 'linux'
         env:
           HSC_DESKTOP_SMOKE: '1'
-        run: xvfb-run -a ./dist/linux-unpacked/chugc-study-portal --no-sandbox
+        run: xvfb-run -a ./dist/linux-unpacked/cgc-study-platform --no-sandbox
       - name: Smoke test the packaged Windows application
         if: matrix.platform == 'windows'
         shell: pwsh
         env:
           HSC_DESKTOP_SMOKE: '1'
         run: |
-          $p = Start-Process -FilePath 'dist/win-unpacked/CHUGC Study Portal.exe' -Wait -PassThru
+          $p = Start-Process -FilePath 'dist/win-unpacked/CGC Study Platform.exe' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Packaged app test failed: $($p.ExitCode)" }
       - uses: actions/upload-artifact@v7
         with:
@@ -253,6 +253,6 @@ jobs:
             "release/$APK_FILE" "release/$WINDOWS_FILE" "release/$LINUX_FILE" \
             release/SHA256SUMS.txt release/BUILD-INFO.json release/ANDROID-VERIFICATION.txt \
             --target "$GITHUB_SHA" --draft --prerelease \
-            --title "CHUGC Study Portal $APP_VERSION — Android, Windows & Linux" \
+            --title "CGC Study Platform $APP_VERSION — Android, Windows & Linux" \
             --notes-file release/RELEASE-NOTES.md
           echo "Draft prepared. Review native/emulator and website checks before publishing: https://github.com/$GH_REPO/releases" >> "$GITHUB_STEP_SUMMARY"
