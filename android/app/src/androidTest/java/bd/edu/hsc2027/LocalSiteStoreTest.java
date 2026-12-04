@@ -16,13 +16,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import static org.junit.Assert.*;
 
 @RunWith(AndroidJUnit4.class)
 public class LocalSiteStoreTest {
-    @Test public void updateIsCompleteVerifiedAndOnlyActivatedByUser() throws Exception {
+    @Test public void updateIsCompleteVerifiedAndActivatedAutomatically() throws Exception {
         Context base = InstrumentationRegistry.getInstrumentation().getTargetContext();
         String id = UUID.randomUUID().toString();
         File root = new File(base.getCacheDir(), "offline-test-" + id);
@@ -58,7 +60,27 @@ public class LocalSiteStoreTest {
             assertNull("Identical update must not prompt repeatedly", reloaded.checkForUpdate());
             remote.put("index.html", bytes("second home"));
             remote.put("offline-manifest.json", createManifest(remote));
+            // Only the changed page may be fetched; style.css and app.js move across
+            // from the snapshot already on the device.
+            Set<String> fetched = new HashSet<>();
+            LocalSiteStore incremental = new LocalSiteStore(isolated, path -> {
+                fetched.add(path);
+                byte[] value = remote.get(path);
+                if (value == null) throw new IOException("offline");
+                return new ByteArrayInputStream(value);
+            });
+            File second = incremental.checkForUpdate();
+            assertNotNull(second);
+            incremental.activate(second);
+            assertTrue("Changed page is downloaded", fetched.contains("index.html"));
+            assertFalse("Unchanged stylesheet is reused, not re-downloaded", fetched.contains("assets/style.css"));
+            assertFalse("Unchanged script is reused, not re-downloaded", fetched.contains("assets/app.js"));
+            assertEquals("second home", read(incremental.response("/", "GET").getData()));
+            assertEquals("new css", read(incremental.response("/assets/style.css", "GET").getData()));
+            remote.put("index.html", bytes("third home"));
+            remote.put("offline-manifest.json", createManifest(remote));
             remote.put("index.html", bytes("tampered content"));
+            // Integrity still wins: a corrupted download never replaces the good copy.
             try { reloaded.checkForUpdate(); fail("Tampered download accepted"); }
             catch (IOException expected) { }
             assertEquals("Failed update must not replace good snapshot", "new home", read(reloaded.response("/", "GET").getData()));

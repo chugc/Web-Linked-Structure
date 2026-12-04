@@ -45,6 +45,9 @@ public final class MainActivity extends Activity {
     private final ExecutorService updates = Executors.newSingleThreadExecutor();
     private final AtomicBoolean checking = new AtomicBoolean(false);
     private ConnectivityManager connectivity;
+    private static final android.os.Handler UI_HANDLER = new android.os.Handler(android.os.Looper.getMainLooper());
+    private static final long REFRESH_DELAY_MS = 60_000L;
+    private Runnable refresh;
     private ConnectivityManager.NetworkCallback networkCallback;
 
     @Override public void onCreate(Bundle state) {
@@ -156,11 +159,13 @@ public final class MainActivity extends Activity {
             updates.execute(() -> {
                 try {
                     File snapshot = siteStore.checkForUpdate();
+                    // A verified snapshot is switched on immediately: pages are fetched
+                    // from disk, so reloading costs nothing and the new notice appears
+                    // on the next refresh without asking the reader to tap anything.
                     if (snapshot != null) runOnUiThread(() -> {
-                        if (!isFinishing() && !isDestroyed()) {
-                            pendingUpdate = snapshot;
-                            updateButton.setVisibility(View.VISIBLE);
-                        }
+                        if (isFinishing() || isDestroyed()) return;
+                        pendingUpdate = snapshot;
+                        applyUpdate();
                     });
                 } catch (Exception ignored) {
                     // Offline or incomplete update: the last complete snapshot remains usable.
@@ -179,6 +184,8 @@ public final class MainActivity extends Activity {
             webView.clearCache(true);
             webView.reload();
         } catch (java.io.IOException e) {
+            // Keep the last complete copy; offer the tap as a retry instead of a failure wall.
+            updateButton.setVisibility(View.VISIBLE);
             Toast.makeText(this, R.string.site_update_failed, Toast.LENGTH_LONG).show();
         }
     }
@@ -186,6 +193,19 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         if (siteStore != null) checkForUpdates();
+        scheduleRefresh();
+    }
+
+    /** Coming back to the app is the moment a new notice should already be there. */
+    private void scheduleRefresh() {
+        if (refresh != null) UI_HANDLER.removeCallbacks(refresh);
+        refresh = this::checkForUpdates;
+        UI_HANDLER.postDelayed(refresh, REFRESH_DELAY_MS);
+    }
+
+    @Override protected void onPause() {
+        super.onPause();
+        if (refresh != null) UI_HANDLER.removeCallbacks(refresh);
     }
 
     private boolean route(Uri uri) {

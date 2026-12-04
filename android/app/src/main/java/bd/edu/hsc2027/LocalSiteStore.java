@@ -91,6 +91,9 @@ final class LocalSiteStore {
                 File file = new File(stage, entry.path);
                 File parent = file.getParentFile();
                 if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("Cannot create directory");
+                // A new manifest usually changes a page or two. Copying the bytes we
+                // already verified keeps the first usable update small and quick.
+                if (carryOver(current, entry, file)) continue;
                 downloadFile(entry.path, file, entry);
             }
             if (!new File(stage, ".complete").createNewFile()) throw new IOException("Cannot finish update");
@@ -110,6 +113,36 @@ final class LocalSiteStore {
             pointer.finishWrite(output);
             active = snapshot;
         } catch (IOException e) { pointer.failWrite(output); throw e; }
+    }
+
+    /**
+     * Copies an unchanged file into the new snapshot instead of re-downloading it.
+     * The device copy must never be a file we are about to write, or the copy would
+     * overwrite its own source.
+     */
+    private boolean carryOver(File snapshot, OfflineManifest.Entry entry, File destination) {
+        File local = snapshot == null ? null : new File(snapshot, entry.path);
+        boolean fromBundle = local == null || !local.isFile();
+        if (!fromBundle && local.getAbsolutePath().equals(destination.getAbsolutePath())) return false;
+        boolean ok = false;
+        try (InputStream input = fromBundle ? assets.open(entry.path) : new FileInputStream(local);
+             FileOutputStream output = new FileOutputStream(destination)) {
+            MessageDigest hash = OfflineManifest.sha256();
+            byte[] buffer = new byte[8192];
+            long length = 0;
+            int n;
+            while ((n = input.read(buffer)) != -1) {
+                length += n;
+                if (length > entry.size) break;
+                hash.update(buffer, 0, n);
+                output.write(buffer, 0, n);
+            }
+            ok = length == entry.size && OfflineManifest.hex(hash.digest()).equals(entry.hash);
+        } catch (IOException ignored) {
+            // Fall back to a normal download below.
+        }
+        if (!ok) destination.delete();
+        return ok;
     }
 
     private boolean matches(File snapshot, OfflineManifest manifest) {

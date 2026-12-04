@@ -1,4 +1,4 @@
-CHUGC Study Portal Lite 1.0.0-beta.5
+CHUGC Study Portal Lite 1.0.0-beta.6
 ==================================
 
 This small download does NOT contain Chromium/Electron, a .NET runtime or WebKit.
@@ -21,7 +21,7 @@ WINDOWS (x64)
 LINUX
 Use the .deb on Ubuntu 24.04 / Debian 12+ with the required system packages:
 Python 3, PyGObject, GTK 3 and WebKitGTK 4.1 (2.40+).
-  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.5-linux.deb
+  sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.6-linux.deb
 Then run chugc-study-portal-lite from the menu or terminal.
 The first dependency installation may need internet and substantially more disk
 space than this small app package. Other distributions cannot install .deb directly.
@@ -56,7 +56,7 @@ Security reports: https://github.com/numb-netizen/Temp/security/advisories/new
 (already-enabled same-owner private Temp route; GitHub login required).
 
 Source, checksums and platform requirements:
-https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.5
+https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.6
 https://chugc.bond/android-app.html#lite-download
 
 Copyright (c) 2026 Chunarughat Government College HSC 2027 Study Portal contributors.
