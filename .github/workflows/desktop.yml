@@ -50,7 +50,7 @@ jobs:
         if: matrix.platform == 'linux'
         env:
           HSC_DESKTOP_SMOKE: '1'
-        run: xvfb-run -a ./dist/linux-unpacked/chugc-study-portal --no-sandbox
+        run: xvfb-run -a ./dist/linux-unpacked/cgc-study-platform --no-sandbox
       - name: Smoke test packaged Windows app
         if: matrix.platform == 'windows'
         env:

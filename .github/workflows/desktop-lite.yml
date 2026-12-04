@@ -61,7 +61,7 @@ jobs:
             extra=()
             if [ "$phase" = restart ]; then extra+=(--verify-persistence); fi
             log="$RUNNER_TEMP/lite-$phase.log"
-            if ! timeout 140s dbus-run-session -- xvfb-run -a /usr/bin/chugc-study-portal-lite --smoke \
+            if ! timeout 140s dbus-run-session -- xvfb-run -a /usr/bin/cgc-study-platform-lite --smoke \
                 --smoke-profile "$profile" --smoke-report "$RUNNER_TEMP/lite-$phase.json" "${extra[@]}" > "$log" 2>&1; then
               cat "$log"
               python3 -c 'import sys; s=open(sys.argv[1]).read(); print("::error title=Linux Lite native smoke::"+s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))' "$log"
@@ -120,7 +120,7 @@ jobs:
             extra=()
             if [ "$phase" = restart ]; then extra+=(--verify-persistence); fi
             log="$RUNNER_TEMP/lite-$phase.log"
-            if ! timeout 140s dbus-run-session -- xvfb-run -a /usr/bin/chugc-study-portal-lite --smoke \
+            if ! timeout 140s dbus-run-session -- xvfb-run -a /usr/bin/cgc-study-platform-lite --smoke \
                 --smoke-profile "$profile" --smoke-report "$RUNNER_TEMP/lite-$phase.json" "${extra[@]}" > "$log" 2>&1; then
               cat "$log"
               python3 -c 'import sys; s=open(sys.argv[1]).read(); print("::error title=Linux Lite native smoke::"+s.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))' "$log"
