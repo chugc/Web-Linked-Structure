@@ -80,3 +80,13 @@ test('the signed-release record is written from the artifact, in its own workflo
   assert.match(record, /if \(info\.version !== config\.version\)/, 'never record a build the repository has moved past');
   assert.match(record, /git push origin HEAD:main/);
 });
+
+test('the record job only wakes for runs that actually signed an APK', () => {
+  const record = read('.github/workflows/record-signed-release.yml');
+  // Every push to the signing workflow also matches workflow_run, but those runs skip
+  // the protected `sign` job, so they carry no artifact.
+  assert.match(record, /Confirm the triggering run actually signed an APK/);
+  assert.match(record, /select\(\.name == "sign" and \.conclusion == "success"\)/);
+  assert.match(record, /if: steps\.signed\.outputs\.found == 'true'[\s\S]*?name: android-release-signed-public/);
+  assert.match(record, /name: Write the record from the signed artifact\n\s+if: steps\.signed\.outputs\.found == 'true'/);
+});
