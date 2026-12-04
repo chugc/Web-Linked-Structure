@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "repository": "chugc/Web-Linked-Structure",
   "producingRepository": "chugc/Web-Linked-Structure",
-  "version": "1.0.0-beta.6",
-  "tag": "study-portal-v1.0.0-beta.6-android-signed",
+  "version": "1.0.0-beta.7",
+  "tag": "study-portal-v1.0.0-beta.7-android-signed",
   "releaseId": 468881149,
-  "sourceCommit": "165e4ff241d33cabc8b0612164f075db2564f506",
-  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/47298071022",
-  "file": "CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk",
+  "sourceCommit": "dcd37a03e023ca8cc15c3e922a987eb31b15cada",
+  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/47352263327",
+  "file": "CGC-Study-Platform-1.0.0-beta.7-android-release.apk",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
-    "versionCode": 6,
+    "versionCode": 7,
     "minSdk": 23,
     "debuggable": false,
     "debugSigned": false,
@@ -26,22 +26,22 @@
     {
       "file": "ANDROID-VERIFICATION.txt",
       "bytes": 2349,
-      "sha256": "3daeb7730578f56b0f82a4246628eccccde45200abc872c37ce94152b8f5fcc9"
+      "sha256": "f3167dfa610ca420c52c814b4bcc7b8385d82336fa21678ccf992747a85529db"
     },
     {
       "file": "BUILD-INFO.json",
       "bytes": 1183,
-      "sha256": "7616bc1d97088580f1ed906d6c427c019e99bc62d305f59188f3c53309d289ed"
+      "sha256": "877a33edc9788df5ef8d0de1d62508b4f2b1ca56456d1f835721aad64238a933"
     },
     {
-      "file": "CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk",
+      "file": "CGC-Study-Platform-1.0.0-beta.7-android-release.apk",
       "bytes": 13318927,
-      "sha256": "aa2b6abd3b70cea9688e6c39284aff02180d316373bdf211d6b7a24591e96b31"
+      "sha256": "97b64f14646d009aa64f4d32a9877c56e1c80497f71f8d39141585d54618af86"
     },
     {
       "file": "SHA256SUMS.txt",
       "bytes": 382,
-      "sha256": "bfeb9a441bb11b103d812027f1db684e7b26e88640b470c6868f72d8cc9eadb9"
+      "sha256": "230cbdbc2dd9d2d1e790da3ebaa2185eee885a41e69c2b25e976451d47c23db6"
     }
   ]
 }
