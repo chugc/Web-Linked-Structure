@@ -90,3 +90,12 @@ test('the record job only wakes for runs that actually signed an APK', () => {
   assert.match(record, /if: steps\.signed\.outputs\.found == 'true'[\s\S]*?name: android-release-signed-public/);
   assert.match(record, /name: Write the record from the signed artifact\n\s+if: steps\.signed\.outputs\.found == 'true'/);
 });
+
+test('a published release is never rewritten by a later signing run', () => {
+  const record = read('.github/workflows/record-signed-release.yml');
+  // A tag is a public promise: beta.6's published bytes were replaced once by a
+  // re-signed build that Android would refuse as an update over an existing install.
+  assert.match(record, /if gh release view "\$published" >\/dev\/null 2>&1; then/);
+  assert.match(record, /git checkout -- data\/android-signed-release\.json/,
+    'an already-published version leaves the record untouched');
+});

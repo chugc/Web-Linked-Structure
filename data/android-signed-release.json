@@ -5,8 +5,8 @@
   "version": "1.0.0-beta.6",
   "tag": "study-portal-v1.0.0-beta.6-android-signed",
   "releaseId": 468881149,
-  "sourceCommit": "8cd3461785bba0044689538a781b14aa129ff55e",
-  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/47302041591",
+  "sourceCommit": "165e4ff241d33cabc8b0612164f075db2564f506",
+  "workflowRun": "https://github.com/chugc/Web-Linked-Structure/actions/runs/47298071022",
   "file": "CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk",
   "android": {
     "applicationId": "bd.edu.chugc.studyportal",
@@ -31,17 +31,17 @@
     {
       "file": "BUILD-INFO.json",
       "bytes": 1183,
-      "sha256": "2a586335d3e203ca3b1dded85df6e30f5b3fda19988617217cd4400e457a00e4"
+      "sha256": "7616bc1d97088580f1ed906d6c427c019e99bc62d305f59188f3c53309d289ed"
     },
     {
       "file": "CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk",
       "bytes": 13318927,
-      "sha256": "68cde09af202c29e84efcb94bb5bd52843ab64e0cf51c034d68d83cab5af5828"
+      "sha256": "aa2b6abd3b70cea9688e6c39284aff02180d316373bdf211d6b7a24591e96b31"
     },
     {
       "file": "SHA256SUMS.txt",
       "bytes": 382,
-      "sha256": "dc9331c1217f8f98e63a429202e2c86c2aca66d2b209fe77b8df623fe3edf343"
+      "sha256": "bfeb9a441bb11b103d812027f1db684e7b26e88640b470c6868f72d8cc9eadb9"
     }
   ]
 }
