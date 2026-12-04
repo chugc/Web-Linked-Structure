@@ -24,6 +24,13 @@ public class OfflineManifestTest {
         assertFalse(OfflineManifest.safePath("assets/file.json"));
         assertFalse(OfflineManifest.safePath("assets/one//two.js"));
         assertTrue(OfflineManifest.safePath("assets/style.css"));
+        // The published manifest carries the font licences; they must stay downloadable.
+        assertTrue(OfflineManifest.safePath("assets/fonts/OFL.txt"));
+        assertTrue(OfflineManifest.safePath("assets/fonts/OFL-noto-sans-bengali.txt"));
+        // Text is only ever fetched for those exact licence files.
+        assertFalse(OfflineManifest.safePath("OFL.txt"));
+        assertFalse(OfflineManifest.safePath("assets/OFL.txt"));
+        assertFalse(OfflineManifest.safePath("assets/fonts/notes.txt"));
     }
     @Test public void rejectsDuplicateUnsafeAndOversizedEntries() throws Exception {
         for (String extra : new String[]{"," + item("index.html", 1), "," + item("../evil.js", 1), "," + item("assets/huge.js", OfflineManifest.MAX_FILE + 1)}) {

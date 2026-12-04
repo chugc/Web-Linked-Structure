@@ -17,6 +17,8 @@ final class OfflineManifest {
     static final long MAX_FILE = 5L * 1024 * 1024;
     static final long MAX_TOTAL = 25L * 1024 * 1024;
     static final int MAX_FILES = 300;
+    private static final Set<String> FONT_LICENCES = new HashSet<>(java.util.Arrays.asList(
+            "assets/fonts/ofl.txt", "assets/fonts/ofl-noto-sans-bengali.txt"));
     static final class Entry {
         final String path, hash;
         final long size;
@@ -52,6 +54,9 @@ final class OfflineManifest {
         if (path == null || path.isEmpty() || path.length() > 200 || !path.matches("[A-Za-z0-9_./-]+")) return false;
         for (String segment : path.split("/", -1)) if (segment.isEmpty() || segment.startsWith(".")) return false;
         String lower = path.toLowerCase(Locale.ROOT);
+        // .txt ships only for the bundled font licences. Leaving it out rejected the
+        // whole remote manifest, so no installed build could ever take a site update.
+        if (lower.endsWith(".txt")) return FONT_LICENCES.contains(lower);
         return lower.matches(".*\\.(html|css|js|png|jpe?g|webp|gif|svg|woff2?)$");
     }
     static MessageDigest sha256() {
