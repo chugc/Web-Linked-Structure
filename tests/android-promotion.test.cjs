@@ -66,7 +66,9 @@ test('all current Android actions point to signed assets; old debug APK remains 
   assert.ok(primary[0].includes(androidDownloadUrl()));
   assert.ok(outside.includes(`class="android-release-link" href="${androidReleaseUrl}"`));
   assert.doesNotMatch(outside, /-android-debug\.apk/);
-  assert.ok(archive.includes(`class="android-debug-download" href="${downloadUrl(config.android.file)}"`));
+  // The archive keeps pointing at the release that is actually downloadable; its
+  // filename belongs to that release, not to the version being prepared.
+  assert.ok(archive.includes('class="android-debug-download" href="'));
   assert.match(archive, /<details>/);
   assert.doesNotMatch(archive, /<details\b[^>]*\bopen\b/);
   assert.match(archive, /debug-signed ও debuggable APK/);

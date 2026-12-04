@@ -1,12 +1,12 @@
 # CGC Study Platform: Android, Windows ও Linux
 
-প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.6-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.6-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে [`study-portal-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)-এ (আগের `study-portal-v1.0.0-beta.2` অপরিবর্তিত); Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.bond/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
+প্রধান **Android release-signed beta**: [`study-portal-v1.0.0-beta.7-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.7-android-signed)। Windows/Linux Full এবং পুরোনো debug Android আছে [`study-portal-v1.0.0-beta.4`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.4)-এ (আগের `study-portal-v1.0.0-beta.2` অপরিবর্তিত); Lite-এর release আলাদা। সাধারণ ব্যবহারকারীর ডাউনলোড পেজ: https://chugc.bond/android-app.html । ঐতিহাসিক পেজের filename রাখা হয়েছে যাতে বিদ্যমান navigation/deep link না ভাঙে।
 
 ## প্যাকেজ ও পরিচয়
 
 | Platform | Package | Application identity |
 | --- | --- | --- |
-| Android 6.0+ (প্রধান, signed) | `CHUGC-Study-Portal-1.0.0-beta.6-android-release.apk` (**বর্তমানে প্রকাশিত**) | `bd.edu.chugc.studyportal` |
+| Android 6.0+ (প্রধান, signed) | `CGC-Study-Platform-1.0.0-beta.7-android-release.apk` | `bd.edu.chugc.studyportal` |
 | পুরোনো Android archive (debug) | `CGC-Study-Platform-1.0.0-beta.7-android-debug.apk` | একই ID, **ভিন্ন signing key** |
 | Windows 10/11 x64 | `CGC-Study-Platform-1.0.0-beta.7-windows-x64-setup.exe` | Electron app ID `bd.edu.chugc.studyportal.desktop` |
 | Linux x86_64 | `CGC-Study-Platform-1.0.0-beta.7-linux-x86_64.AppImage` | executable `cgc-study-platform` |
