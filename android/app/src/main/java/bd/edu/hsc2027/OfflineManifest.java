@@ -52,6 +52,10 @@ final class OfflineManifest {
         if (path == null || path.isEmpty() || path.length() > 200 || !path.matches("[A-Za-z0-9_./-]+")) return false;
         for (String segment : path.split("/", -1)) if (segment.isEmpty() || segment.startsWith(".")) return false;
         String lower = path.toLowerCase(Locale.ROOT);
+        // .txt is shipped only for the bundled font licences (assets/fonts/OFL*.txt).
+        // Leaving it out rejected the whole remote manifest, so no installed build
+        // could ever take a site update.
+        if (lower.matches(".*\\.txt")) return lower.startsWith("assets/fonts/");
         return lower.matches(".*\\.(html|css|js|png|jpe?g|webp|gif|svg|woff2?)$");
     }
     static MessageDigest sha256() {
