@@ -27,7 +27,7 @@ public class OfflineManifestTest {
         // The published manifest carries the font licences; they must stay downloadable.
         assertTrue(OfflineManifest.safePath("assets/fonts/OFL.txt"));
         assertTrue(OfflineManifest.safePath("assets/fonts/OFL-noto-sans-bengali.txt"));
-        // Text is only ever fetched from the bundled licence folder.
+        // Text is only ever fetched for those exact licence files.
         assertFalse(OfflineManifest.safePath("OFL.txt"));
         assertFalse(OfflineManifest.safePath("assets/OFL.txt"));
         assertFalse(OfflineManifest.safePath("assets/fonts/notes.txt"));

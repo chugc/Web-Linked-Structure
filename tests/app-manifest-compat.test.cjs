@@ -15,12 +15,16 @@ const java = fs.readFileSync(
 
 // Mirrors OfflineManifest.safePath(), read from the shipped Java source so a change
 // in either place shows up here instead of silently breaking app updates.
+const LICENCES = new Set(['assets/fonts/ofl.txt', 'assets/fonts/ofl-noto-sans-bengali.txt']);
+
 function safePathFromJava(source, file) {
-  assert.match(source, /if \(lower\.matches\("\.\*\\\\\.txt"\)\) return lower\.startsWith\("assets\/fonts\/"\);/,
-    'the app must accept the bundled font licences');
+  assert.match(source, /FONT_LICENCES = new HashSet<>\(java\.util\.Arrays\.asList\(\s*"assets\/fonts\/ofl\.txt", "assets\/fonts\/ofl-noto-sans-bengali\.txt"\)\)/,
+    'the app must accept both bundled font licences');
+  assert.match(source, /if \(lower\.endsWith\("\.txt"\)\) return FONT_LICENCES\.contains\(lower\);/,
+    'text is allowed only for the exact licence files');
   assert.match(source, /\.\*\\\\\.\(html\|css\|js\|png\|jpe\?g\|webp\|gif\|svg\|woff2\?\)\$/,
     'the general extension list is the rest of the delivered types');
-  if (/\.txt$/.test(file)) return file.startsWith('assets/fonts/');
+  if (/\.txt$/.test(file)) return LICENCES.has(file.toLowerCase());
   return /\.(html|css|js|png|jpe?g|webp|gif|svg|woff2?)$/.test(file);
 }
 
