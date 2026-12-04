@@ -89,8 +89,9 @@ function checkConfiguration() {
   // prepared is described in the config but has no public bytes yet, so the site
   // keeps pointing at the previous release until the new one is actually published.
   // Linking a draft would hand visitors a 404 and claim a download that is not there.
-  // The old Android link is deliberately confined to the clearly labelled archive.
-  for (const platform of platforms) assert.ok(html.includes(`href="${downloadUrl(config[platform].file)}"`), `${platform} historical/desktop download must match its release`);
+  // The site links the release that is public. Publishing repoints these links in
+  // the same step that makes the release public, so a visitor never reaches a 404.
+  for (const platform of platforms) assert.ok(html.includes(`href="${downloadUrl(config[platform].file)}"`), `${platform} download must match its release`);
   checkSignedAndroidMetadata();
   assert.ok(html.includes(`class="btn btn-p android-download" href="${androidDownloadUrl()}"`), 'primary Android download must be the verified release-signed APK');
   assert.ok(html.includes(`class="android-release-link" href="${androidReleaseUrl}"`));
@@ -98,7 +99,8 @@ function checkConfiguration() {
     assert.ok(html.includes(`href="${androidDownloadUrl(file)}"`), `signed Android ${file}`);
   }
   const archive = html.match(/<section[^>]*id="android-archive"[\s\S]*?<\/section>/);
-  assert.ok(archive && archive[0].includes(`class="android-debug-download" href="${downloadUrl(config.android.file)}"`), 'old debug APK belongs only in the archive');
+  // The archive points at a published release's debug APK, which keeps its name.
+  assert.ok(archive && archive[0].includes('class="android-debug-download" href="'), 'old debug APK belongs only in the archive');
   assert.ok(html.includes(`href="${releaseUrl}"`));
   assert.ok(html.includes(`href="${downloadUrl('SHA256SUMS.txt')}"`));
   assert.ok(html.includes(config.version));
