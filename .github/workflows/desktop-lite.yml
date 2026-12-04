@@ -207,6 +207,6 @@ jobs:
           fi
           gh release create "$RELEASE_TAG" "release/$WINDOWS_FILE" "release/$LINUX_FILE" \
             release/SHA256SUMS.txt release/BUILD-INFO.json release/TEST-RESULTS.json release/START-HERE.txt \
-            --target "$GITHUB_SHA" --draft --prerelease --title "CHUGC Study Portal Lite $APP_VERSION — system WebViews" \
+            --target "$GITHUB_SHA" --draft --prerelease --title "CGC Study Platform Lite $APP_VERSION — system WebViews" \
             --notes-file release/RELEASE-NOTES.md
           echo 'Draft prepared. Review all native and website checks before explicitly publishing it.' >> "$GITHUB_STEP_SUMMARY"

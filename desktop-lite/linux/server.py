@@ -28,7 +28,7 @@ def resolve_asset(root, request_path):
 
 
 class AssetHandler(http.server.BaseHTTPRequestHandler):
-    server_version = 'CHUGC-Lite'
+    server_version = 'CGC-Lite'
     sys_version = ''
 
     def log_message(self, *args):

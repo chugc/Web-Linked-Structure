@@ -27,7 +27,14 @@ function checkSignedAndroidMetadata(record = signedAndroid) {
   // Published downloads may lag a future native build/version under development.
   assert.match(record.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
   assert.equal(record.tag, `study-portal-v${record.version}-android-signed`);
-  assert.equal(record.file, `CHUGC-Study-Portal-${record.version}-android-release.apk`);
+  // Renaming is forward-only: the already-published beta.6 bytes keep the name they
+  // were signed under, and only a newly published version may carry the new name.
+  const names = [`CGC-Study-Platform-${record.version}-android-release.apk`,
+    `CHUGC-Study-Portal-${record.version}-android-release.apk`];
+  assert.ok(names.includes(record.file), `signed APK name: ${record.file}`);
+  if (record.version === config.version) {
+    assert.equal(record.file, names[0], 'a newly published version must use the new name');
+  }
   assert.ok(Number.isSafeInteger(record.releaseId) && record.releaseId > 0);
   assert.match(record.sourceCommit, /^[a-f0-9]{40}$/);
   assert.match(record.workflowRun, new RegExp('^https://github\\.com/' + producingRepo.replaceAll('.', '\\.') + '/actions/runs/[1-9][0-9]*$'));
@@ -52,11 +59,11 @@ function checkConfiguration() {
   assert.match(config.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
   assert.equal(config.tag, `study-portal-v${config.version}`);
   assert.match(config.repository, /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/);
-  assert.equal(config.productName, 'CHUGC Study Portal');
+  assert.equal(config.productName, 'CGC Study Platform');
   assert.equal(config.android.applicationId, 'bd.edu.chugc.studyportal');
   assert.ok(Number.isSafeInteger(config.android.versionCode) && config.android.versionCode > 0);
   assert.equal(config.android.minSdk, 23);
-  const prefix = `CHUGC-Study-Portal-${config.version}`;
+  const prefix = `CGC-Study-Platform-${config.version}`;
   assert.equal(config.android.file, `${prefix}-android-debug.apk`);
   assert.equal(config.windows.file, `${prefix}-windows-x64-setup.exe`);
   // electron-builder's AppImage target expands --x64 to the conventional x86_64 filename.
@@ -71,13 +78,17 @@ function checkConfiguration() {
   assert.equal(lock.packages[''].name, pkg.name);
   assert.equal(pkg.build.productName, config.productName);
   assert.equal(pkg.build.appId, `${config.android.applicationId}.desktop`);
-  assert.equal(pkg.build.linux.executableName, 'chugc-study-portal');
-  assert.equal(pkg.build.win.artifactName, 'CHUGC-Study-Portal-${version}-windows-${arch}-setup.${ext}');
-  assert.equal(pkg.build.linux.artifactName, 'CHUGC-Study-Portal-${version}-linux-${arch}.${ext}');
+  assert.equal(pkg.build.linux.executableName, 'cgc-study-platform');
+  assert.equal(pkg.build.win.artifactName, 'CGC-Study-Platform-${version}-windows-${arch}-setup.${ext}');
+  assert.equal(pkg.build.linux.artifactName, 'CGC-Study-Platform-${version}-linux-${arch}.${ext}');
   const gradle = read('android/app/build.gradle');
   for (const token of [`applicationId '${config.android.applicationId}'`, `versionCode ${config.android.versionCode}`, `versionName '${config.version}'`, `minSdk ${config.android.minSdk}`]) assert.ok(gradle.includes(token), token);
   assert.ok(read('android/app/src/main/res/values/strings.xml').includes(`>${config.productName}</string>`));
   const html = read('site/android-app.html');
+  // Only a published release may be linked from the site. A version that is being
+  // prepared is described in the config but has no public bytes yet, so the site
+  // keeps pointing at the previous release until the new one is actually published.
+  // Linking a draft would hand visitors a 404 and claim a download that is not there.
   // The old Android link is deliberately confined to the clearly labelled archive.
   for (const platform of platforms) assert.ok(html.includes(`href="${downloadUrl(config[platform].file)}"`), `${platform} historical/desktop download must match its release`);
   checkSignedAndroidMetadata();

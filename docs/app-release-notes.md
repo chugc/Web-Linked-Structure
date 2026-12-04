@@ -1,4 +1,4 @@
-# CHUGC Study Portal {{VERSION}}
+# CGC Study Platform {{VERSION}}
 
 > এই template পুরোনো Full/debug three-platform publisher-এর জন্য; প্রধান Android download এখন [পৃথক release-signed beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.5-android-signed)। এই archive-এর APK signed release হিসেবে relabel করা হয়নি; নতুন Android signing-এর notes আলাদা।
 
@@ -8,9 +8,9 @@
 
 | ডিভাইস | প্যাকেজ | প্রয়োজন |
 | --- | --- | --- |
-| Android | `CHUGC-Study-Portal-{{VERSION}}-android-debug.apk` | Android 6.0+ ও Android System WebView; platform WebView ব্যবহারের কারণে APK-তে নির্দিষ্ট CPU ABI-র native library নেই |
-| Windows | `CHUGC-Study-Portal-{{VERSION}}-windows-x64-setup.exe` | Windows 10/11 x64; Chromium অ্যাপের সঙ্গেই আছে, আলাদা .NET/WebView2 লাগে না |
-| Linux | `CHUGC-Study-Portal-{{VERSION}}-linux-x86_64.AppImage` | সমর্থিত x86_64 desktop Linux; GTK/NSS-সহ system libraries ও কিছু distribution-এ FUSE লাগতে পারে |
+| Android | `CGC-Study-Platform-{{VERSION}}-android-debug.apk` | Android 6.0+ ও Android System WebView; platform WebView ব্যবহারের কারণে APK-তে নির্দিষ্ট CPU ABI-র native library নেই |
+| Windows | `CGC-Study-Platform-{{VERSION}}-windows-x64-setup.exe` | Windows 10/11 x64; Chromium অ্যাপের সঙ্গেই আছে, আলাদা .NET/WebView2 লাগে না |
+| Linux | `CGC-Study-Platform-{{VERSION}}-linux-x86_64.AppImage` | সমর্থিত x86_64 desktop Linux; GTK/NSS-সহ system libraries ও কিছু distribution-এ FUSE লাগতে পারে |
 
 ### Android
 
@@ -27,8 +27,8 @@ Installer চালিয়ে নিজের account-এর জন্য install
 নিজের ডাউনলোড করা ফাইলের directory-তে:
 
 ```sh
-chmod +x CHUGC-Study-Portal-{{VERSION}}-linux-x86_64.AppImage
-./CHUGC-Study-Portal-{{VERSION}}-linux-x86_64.AppImage
+chmod +x CGC-Study-Platform-{{VERSION}}-linux-x86_64.AppImage
+./CGC-Study-Platform-{{VERSION}}-linux-x86_64.AppImage
 ```
 
 কিছু distribution-এ উপযুক্ত FUSE package লাগবে। FUSE না থাকলে AppImage-এর `--appimage-extract` এবং `squashfs-root/AppRun` বিকল্প ব্যবহার করা যায়; প্রয়োজনীয় system libraries ও sandbox support তখনও লাগবে। অ্যাপকে root হিসেবে চালাবেন না বা sandbox বন্ধ করবেন না। ARM Linux build নয়।

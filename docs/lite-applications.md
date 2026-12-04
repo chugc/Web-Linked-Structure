@@ -1,4 +1,4 @@
-# CHUGC Study Portal Lite — ছোট system-library সংস্করণ
+# CGC Study Platform Lite — ছোট system-library সংস্করণ
 
 **প্রধান Android-এর পৃথক signed release**: [`study-portal-v1.0.0-beta.5-android-signed`](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.5-android-signed)। এটি Lite বা Windows/Linux-কে sign করে না। [Windows Full/Lite ও Linux signing নির্দেশনা](desktop-signing.md); Lite-এর trusted signing এখনো integrate করা হয়নি।
 
@@ -13,7 +13,7 @@
 | Shared browser engine | Microsoft Edge **WebView2 Runtime** | **WebKitGTK 4.1 (2.40+)** |
 | Extra install? | WebView2 সাধারণত থাকে, কিন্তু নিশ্চিত নয়; অনুপস্থিত হলে official Microsoft install। .NET 10 Desktop Runtime লাগে না। | `apt install ./প্যাকেজ.deb` missing system dependency download/install করতে পারে |
 | Actually GUI-tested on | Windows Server 2022 x64 GitHub runner / installed shared engine | Ubuntu 24.04 x86_64 GitHub runner / apt-provided shared engine |
-| Data profile | `%LOCALAPPDATA%\CHUGCStudyPortalLite` | `$XDG_DATA_HOME/chugc-study-portal-lite`, সাধারণত `~/.local/share/chugc-study-portal-lite` |
+| Data profile | `%LOCALAPPDATA%\CGCStudyPlatformLite` | `$XDG_DATA_HOME/cgc-study-platform-lite`, সাধারণত `~/.local/share/chugc-study-portal-lite` |
 
 Windows 10 1903+ OS component হিসেবে Framework 4.8 আনে; stripped/custom installation-এ অনুপস্থিত component ঠিক করতে হতে পারে। Windows security updates ও distro browser-engine updates ব্যবহারকারীর/OS package manager-এর দায়িত্ব। অ্যাপ কোনো runtime নিজের মতো install করে না। Windows 10-এর প্রতিটি historical release বর্তমান vendor support পাচ্ছে—এমন দাবি নয়। ARM/32-bit Windows binary নেই; Linux-এর architecture-independent package মানে সব distro/architecture-তে পরীক্ষা নয়।
 
@@ -45,8 +45,8 @@ node scripts/lite-release.cjs --check
 node --test tests/*.test.cjs
 python3 -m unittest discover -s tests -p 'desktop_lite*.py' -v
 desktop-lite/linux/build-deb.sh
-node scripts/lite-release.cjs --verify-linux desktop-lite/dist/CHUGC-Study-Portal-Lite-1.0.0-beta.5-linux.deb
-sudo apt install ./desktop-lite/dist/CHUGC-Study-Portal-Lite-1.0.0-beta.5-linux.deb
+node scripts/lite-release.cjs --verify-linux desktop-lite/dist/CGC-Study-Platform-Lite-1.0.0-beta.7-linux.deb
+sudo apt install ./desktop-lite/dist/CGC-Study-Platform-Lite-1.0.0-beta.7-linux.deb
 chugc-study-portal-lite
 ```
 

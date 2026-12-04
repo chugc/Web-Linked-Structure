@@ -1,6 +1,6 @@
 # Site/app feedback: separate ownership and safe delivery
 
-## Current CHUGC path
+## Current CGC path
 
 The website and **Full + Lite 1.0.0-beta.2 / 1.0.0-beta.3 / 1.0.0-beta.4** bundled forms send to
 `https://cciwbmtmlrlgpgewiaqk.supabase.co/functions/v1/study-feedback/submit`.
@@ -16,7 +16,7 @@ reporting under Settings → Security and then update the private links separate
 
 This is an additive service in the existing Dabi project, not a new project:
 
-| | CHUGC website / beta.2+ apps | Legacy Temp / old bundled beta.1 forms |
+| | CGC website / beta.2+ apps | Legacy Temp / old bundled beta.1 forms |
 | --- | --- | --- |
 | Edge Function | `study-feedback` | `feedback` (unchanged) |
 | Private table / RPC | `study_feedback_queue` / `enqueue_study_feedback` | `feedback_queue` / `enqueue_feedback` (unchanged) |
@@ -38,7 +38,7 @@ not edited by this change. Old records remain with their original owner.
 - RLS enabled, no public read/write policy, table/function grants revoked from
   `PUBLIC`, `anon`, `authenticated`. Only the server's existing service-role key
   accesses the database; the key is never returned or bundled.
-- A **separate serialized advisory lock** enforces five accepted CHUGC submissions
+- A **separate serialized advisory lock** enforces five accepted CGC submissions
   per hour, globally across this site's browsers/apps. Temp keeps its own existing
   quota. This is limited abuse resistance, not a complete anti-spam system.
 - Exact CORS origins: `https://chugc.bond`, Windows Lite virtual-host origin `https://chugc.cc.cd`, stable Android offline origin

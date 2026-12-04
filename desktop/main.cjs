@@ -33,7 +33,7 @@ function triggerBackgroundSync(win, reloadOnUpdate = false) {
 function createWindow() {
   const win = new BrowserWindow({
     width: 1200, height: 800, minWidth: 320, minHeight: 480,
-    title: 'CHUGC Study Portal', backgroundColor: '#07130d', show: !smoke,
+    title: 'CGC Study Platform', backgroundColor: '#07130d', show: !smoke,
     icon: path.join(siteRoot, 'assets', 'study-logo.png'),
     webPreferences: {nodeIntegration:false, contextIsolation:true, sandbox:true, webSecurity:true}
   });

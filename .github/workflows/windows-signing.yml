@@ -43,13 +43,13 @@ jobs:
         run: |
           $files = @(Get-ChildItem -Path dist-signed -Filter '*.exe' -File)
           if ($files.Count -ne 1) { throw 'Expected one signed installer.' }
-          ./scripts/verify-signature.ps1 -ExpectedThumbprint $env:WINDOWS_SIGNING_CERT_SHA1 -AppPath 'dist-signed/win-unpacked/CHUGC Study Portal.exe' -InstallerPath $files[0].FullName
+          ./scripts/verify-signature.ps1 -ExpectedThumbprint $env:WINDOWS_SIGNING_CERT_SHA1 -AppPath 'dist-signed/win-unpacked/CGC Study Platform.exe' -InstallerPath $files[0].FullName
       - name: Smoke test signed application
         env:
           HSC_DESKTOP_SMOKE: '1'
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath 'dist-signed/win-unpacked/CHUGC Study Portal.exe' -Wait -PassThru
+          $p = Start-Process -FilePath 'dist-signed/win-unpacked/CGC Study Platform.exe' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Signed app test failed: $($p.ExitCode)" }
       - uses: actions/upload-artifact@v7
         with:
@@ -81,7 +81,7 @@ jobs:
           test "$(find . -maxdepth 1 -name '*.exe' | wc -l)" -eq 1
           sha256sum ./*.exe > SHA256SUMS.txt
           cat > notes.txt <<'NOTES'
-          # CHUGC Study Portal Windows signed beta
+          # CGC Study Platform Windows signed beta
 
           Windows 10/11 x64-এর পরীক্ষামূলক installer। Authenticode যাচাই ও timestamp পরীক্ষার পর প্রকাশিত। Windows SmartScreen স্বাক্ষর থাকার পরও সুনাম বা অন্য কারণে সতর্কতা দেখাতে পারে।
 
@@ -89,4 +89,4 @@ jobs:
           NOTES
           gh release create "$tag" ./*.exe SHA256SUMS.txt \
             --target "$GITHUB_SHA" --prerelease \
-            --title 'CHUGC Study Portal Windows signed beta' --notes-file notes.txt
+            --title 'CGC Study Platform Windows signed beta' --notes-file notes.txt

@@ -199,7 +199,7 @@ cd site && python3 -m http.server 8000
 
 আবেদন পেজ সরানো হয়েছে; পুরোনো `dabi.html`-এ শুধু অপসারণের নোটিশ থাকে যাতে Android-এর আগের বান্ডল করা কপি আপডেটে প্রতিস্থাপিত হয়। বিদ্যমান Supabase ডেটা বা অনুমতি পরিবর্তন করা হয়নি: `dabi_public_supporters` টেবিলের প্রকাশ্য নামগুলো আগের মতো পাবলিক API দিয়ে পড়া এবং নতুন রেকর্ড জমা দেওয়া সম্ভব; রোল নম্বর পাবলিক API থেকে পড়া যায় না। ডেটা বা API অনুমতি সরাতে আলাদা সিদ্ধান্ত ও পদক্ষেপ প্রয়োজন। SQL স্কিমা `supabase/migrations/`-এ আছে।
 
-## CHUGC Study Portal — Android, Windows ও Linux
+## CGC Study Platform — Android, Windows ও Linux
 
 এই সাইটের **নিজস্ব** অ্যাপের ডাউনলোড: https://chugc.bond/android-app.html । **প্রধান Android download** এখন [release-signed beta.4](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.5-android-signed): non-debuggable APK, public signer certificate, SHA-256 checksum ও source/build provenance-সহ। Windows x64 installer ও Linux x64 AppImage আগের [Full beta.2 release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-v1.0.0-beta.2)-এই আছে; পুরোনো debug Android ও Full/Lite beta.1/beta.2 tags/assets/hashes অপরিবর্তিত। পুরোনো Temp app-এর লিংক নয়। বিস্তারিত: [Application releases](docs/application-releases.md), [signed Android release notes](docs/android-signed-release-notes.md)।
 
@@ -248,7 +248,7 @@ CI-তে আলাদা temporary self-signed certificate দিয়ে sign
 
 ### ছোট system-library Lite অ্যাপ (আলাদা beta)
 
-পূর্ণ অ্যাপের পাশাপাশি **CHUGC Study Portal Lite 1.0.0-beta.2**: [নিজস্ব Lite release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2), [ডাউনলোড ও dependency](https://chugc.bond/android-app.html#lite-download)। নতুন feedback-সহ beta.2 যোগ হয়েছে; আগের Full ও Lite beta.1 release/tag/bytes অপরিবর্তিত। Lite-এ Chromium/Electron বা ব্যক্তিগত framework runtime bundle হয় না; archive ছোট হলেও missing system dependency download ও install space বড় হতে পারে। RAM কম হওয়ার নিশ্চয়তা নয়।
+পূর্ণ অ্যাপের পাশাপাশি **CGC Study Platform Lite 1.0.0-beta.7**: [নিজস্ব Lite release](https://github.com/chugc/Web-Linked-Structure/releases/tag/study-portal-lite-v1.0.0-beta.2), [ডাউনলোড ও dependency](https://chugc.bond/android-app.html#lite-download)। নতুন feedback-সহ beta.2 যোগ হয়েছে; আগের Full ও Lite beta.1 release/tag/bytes অপরিবর্তিত। Lite-এ Chromium/Electron বা ব্যক্তিগত framework runtime bundle হয় না; archive ছোট হলেও missing system dependency download ও install space বড় হতে পারে। RAM কম হওয়ার নিশ্চয়তা নয়।
 
 - **Windows 10 1903+ / Windows 11 x64:** OS-এর .NET Framework 4.8+ ও shared Edge WebView2 Runtime। .NET 10 Desktop Runtime লাগে না। WebView2 অনুপস্থিত হলে আলাদা official install প্রয়োজন। ZIP পুরো extract করে `CHUGC-Study-Portal-Lite.exe` চালান। Unsigned beta/SmartScreen সতর্কতা প্রযোজ্য। Virtual-host mapping থেকে স্থানীয় snapshot চলে; Windows-এ HTTP server/admin access লাগে না।
 - **Ubuntu 24.04 / Debian 12+ compatible .deb:** Python 3.9+, PyGObject, GTK 3 ও WebKitGTK 4.1 (2.40+)। Ubuntu 24.04 x86_64-এ installed-app GUI পরীক্ষা; `Architecture: all` সব distro/CPU পরীক্ষার দাবি নয়। `sudo apt install ./CHUGC-Study-Portal-Lite-1.0.0-beta.2-linux.deb` missing dependency resolve করবে। শুধু public bundled files-এর server `127.0.0.1:19829`-এ; port occupied হলে startup বন্ধ হয়। Root বা sandbox-disable দরকার নেই।

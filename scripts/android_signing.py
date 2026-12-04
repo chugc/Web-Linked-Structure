@@ -22,7 +22,7 @@ ENVIRONMENT = "android-signing"
 FINGERPRINT_VAR = "ANDROID_SIGNING_CERT_SHA256"
 KEY_SECRET = "ANDROID_SIGNING_KEYSTORE_BASE64"
 PASSWORD_SECRET = "ANDROID_SIGNING_PASSWORD"
-APK_NAME = f'CHUGC-Study-Portal-{CONFIG["version"]}-android-release.apk'
+APK_NAME = f'CGC-Study-Platform-{CONFIG["version"]}-android-release.apk'
 PUBLIC_FILES = {APK_NAME, "ANDROID-VERIFICATION.txt", "ANDROID-SIGNING-CERT.der", "BUILD-INFO.json", "SHA256SUMS.txt"}
 
 
@@ -89,6 +89,9 @@ def generate_key(directory, password, *, test_only=False):
         # Passwords are passed through the child environment, never process arguments.
         run([keytool(), "-genkeypair", "-noprompt", "-storetype", "PKCS12", "-alias", ALIAS,
              "-keyalg", "RSA", "-keysize", "4096", "-validity", "10000", "-dname",
+             # The release certificate identity must never change: Android treats a
+             # different signer as a different app and refuses it as an update.
+             # A rename changes the display name, never this distinguished name.
              "CN=CHUGC Signing Test" if test_only else "CN=CHUGC Study Portal",
              "-keystore", key, "-storepass:env", "CHUGC_KEY_PASSWORD", "-keypass:env", "CHUGC_KEY_PASSWORD"],
             password=password)

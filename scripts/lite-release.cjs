@@ -16,17 +16,17 @@ const downloadUrl = file => `https://github.com/${config.repository}/releases/do
 const checks = JSON.parse(read('desktop-lite/smoke-checks.json')).map(item => item.name);
 
 function checkConfiguration() {
-  assert.equal(config.productName, 'CHUGC Study Portal Lite');
+  assert.equal(config.productName, 'CGC Study Platform Lite');
   assert.match(config.version, /^\d+\.\d+\.\d+-beta\.\d+$/);
   assert.equal(config.tag, `study-portal-lite-v${config.version}`);
   assert.equal(config.repository, 'chugc/Web-Linked-Structure');
   assert.equal(config.maxPackageBytes, 12 * 1024 ** 2);
-  assert.equal(config.windows.file, `CHUGC-Study-Portal-Lite-${config.version}-windows-x64.zip`);
-  assert.equal(config.windows.assemblyName, 'CHUGC-Study-Portal-Lite');
+  assert.equal(config.windows.file, `CGC-Study-Platform-Lite-${config.version}-windows-x64.zip`);
+  assert.equal(config.windows.assemblyName, 'CGC-Study-Platform-Lite');
   assert.equal(config.windows.framework, 'net48');
   assert.equal(config.windows.arch, 'x64');
-  assert.equal(config.linux.file, `CHUGC-Study-Portal-Lite-${config.version}-linux.deb`);
-  assert.equal(config.linux.packageName, 'chugc-study-portal-lite');
+  assert.equal(config.linux.file, `CGC-Study-Platform-Lite-${config.version}-linux.deb`);
+  assert.equal(config.linux.packageName, 'cgc-study-platform-lite');
   assert.equal(config.linux.debianVersion, config.version.replace('-beta.', '~beta.'));
   assert.equal(config.linux.architecture, 'all');
   const csproj = read('desktop-lite/windows/HscLite.csproj');

@@ -36,7 +36,7 @@ Environment variable `WINDOWS_SIGNING_CERT_SHA1`: নিজের certificate-�
 
 ### ৩. Windows Lite-এর ক্ষেত্রে
 
-একই উপযুক্ত trusted certificate/provider দিয়ে **নিজেদের `CHUGC-Study-Portal-Lite.exe`** sign করুন, তারপর ZIP নতুন করে তৈরি করুন। ZIP নিজে Authenticode executable নয়। Third-party Microsoft/WebView2 loader/SDK DLL-এর vendor signature/license বদলাবেন না। অন্য publisher-এর file-কে নিজেদের নামে sign করবেন না।
+একই উপযুক্ত trusted certificate/provider দিয়ে **নিজেদের `CGC-Study-Platform-Lite.exe`** sign করুন, তারপর ZIP নতুন করে তৈরি করুন। ZIP নিজে Authenticode executable নয়। Third-party Microsoft/WebView2 loader/SDK DLL-এর vendor signature/license বদলাবেন না। অন্য publisher-এর file-কে নিজেদের নামে sign করবেন না।
 
 Windows SDK-এর `signtool` এবং Windows certificate store/HSM-এ provider-সমর্থিতভাবে key প্রস্তুত থাকলে নিজের local PowerShell-এ signing-এর ধরন হবে:
 
@@ -46,11 +46,11 @@ if (!$env:SIGNING_CERT_THUMBPRINT -or !$env:SIGNING_TIMESTAMP_URL) {
     throw 'Set the public signer thumbprint and provider RFC3161 timestamp URL first.'
 }
 signtool sign /fd SHA256 /sha1 $env:SIGNING_CERT_THUMBPRINT `
-    /tr $env:SIGNING_TIMESTAMP_URL /td SHA256 .\CHUGC-Study-Portal-Lite.exe
+    /tr $env:SIGNING_TIMESTAMP_URL /td SHA256 .\CGC-Study-Platform-Lite.exe
 if ($LASTEXITCODE -ne 0) { throw 'Signing failed.' }
-signtool verify /pa /all /v .\CHUGC-Study-Portal-Lite.exe
+signtool verify /pa /all /v .\CGC-Study-Platform-Lite.exe
 if ($LASTEXITCODE -ne 0) { throw 'Signature verification failed.' }
-Get-AuthenticodeSignature .\CHUGC-Study-Portal-Lite.exe |
+Get-AuthenticodeSignature .\CGC-Study-Platform-Lite.exe |
     Format-List Status,SignerCertificate,TimeStamperCertificate
 ```
 

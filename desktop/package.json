@@ -1,8 +1,8 @@
 {
   "name": "chugc-study-portal",
-  "version": "1.0.0-beta.6",
-  "description": "CHUGC Study Portal — the chugc.bond offline study companion for Windows and Linux",
-  "author": "CHUGC Study Portal contributors",
+  "version": "1.0.0-beta.7",
+  "description": "CGC Study Platform \u2014 the chugc.bond offline study companion for Windows and Linux",
+  "author": "CGC Study Platform contributors",
   "license": "UNLICENSED",
   "homepage": "https://chugc.bond/",
   "main": "main.cjs",
@@ -18,7 +18,7 @@
   },
   "build": {
     "appId": "bd.edu.chugc.studyportal.desktop",
-    "productName": "CHUGC Study Portal",
+    "productName": "CGC Study Platform",
     "directories": {
       "output": "dist",
       "buildResources": "build-resources"
@@ -52,7 +52,7 @@
         "nsis"
       ],
       "icon": "build-resources/icon.ico",
-      "artifactName": "CHUGC-Study-Portal-${version}-windows-${arch}-setup.${ext}",
+      "artifactName": "CGC-Study-Platform-${version}-windows-${arch}-setup.${ext}",
       "signAndEditExecutable": false
     },
     "nsis": {
@@ -66,9 +66,9 @@
         "AppImage"
       ],
       "icon": "build-resources/icon.png",
-      "artifactName": "CHUGC-Study-Portal-${version}-linux-${arch}.${ext}",
+      "artifactName": "CGC-Study-Platform-${version}-linux-${arch}.${ext}",
       "category": "Education",
-      "executableName": "chugc-study-portal"
+      "executableName": "cgc-study-platform"
     }
   }
 }
