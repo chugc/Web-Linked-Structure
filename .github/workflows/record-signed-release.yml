@@ -96,6 +96,14 @@ jobs:
             echo 'record already current'
             exit 0
           fi
+          # A tag is a published promise. If this version is already released, its bytes
+          # are the public record; a later signing run must not rewrite them.
+          published=$(node -p 'require("./data/android-signed-release.json").tag')
+          if gh release view "$published" >/dev/null 2>&1; then
+            echo "Published release $published already exists; not rewriting its record."
+            git checkout -- data/android-signed-release.json
+            exit 0
+          fi
           tag=$(node -p 'require("./data/android-signed-release.json").tag')
           release_id=$(gh release view "$tag" --json databaseId -q .databaseId)
           node -e "const fs=require('node:fs');const r=require('./data/android-signed-release.json');r.releaseId=Number(process.argv[1]);fs.writeFileSync('data/android-signed-release.json',JSON.stringify(r,null,2)+'\n')" "$release_id"

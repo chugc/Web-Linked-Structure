@@ -17,7 +17,26 @@ jobs:
         with:
           node-version: '22'
       - name: Run website regression tests
-        run: node --test tests/*.test.cjs
+        run: |
+          if ! node --test tests/*.test.cjs > "$RUNNER_TEMP/node-tests.log" 2>&1; then
+            # An annotation is truncated, so print only the failing assertions.
+            python3 - <<'FAILED'
+          import os, re
+          path = os.path.join(os.environ["RUNNER_TEMP"], "node-tests.log")
+          lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
+          keep, wanted = [], False
+          for line in lines:
+              if line.startswith("not ok"):
+                  wanted = True
+              elif line.startswith(("ok ", "1..")):
+                  wanted = False
+              if wanted or re.search(r"^# (pass|fail|cancelled)", line):
+                  keep.append(line)
+          message = "\n".join(keep[:150]) or "\n".join(lines[-40:])
+          print("::error title=Node tests::" + message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
+          FAILED
+            exit 1
+          fi
       - name: Test mobile and desktop navigation in Chrome
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-test" --no-save --no-package-lock playwright-core@1.56.1 axe-core@4.10.3
