@@ -50,6 +50,15 @@ test('the board notice replaces the old class-suspension notice and stays promin
     assert.ok(!html.includes(gone), gone + ' is retired');
   }
   assert.ok(html.includes('href="#college-notice"'), 'the shortcut points at the live notice');
+  // Shortcuts on other pages must name the same notice, or they advertise a retired one.
+  const routine = fs.readFileSync(path.join(site, 'routine.html'), 'utf8');
+  const banner = routine.match(/<a class="exam-inline-link" href="index\.html#college-notice">([^<]+)<\/a>/);
+  assert.ok(banner, 'the routine page still links to the live notice');
+  assert.match(banner[1], /২৮ জানুয়ারি/, 'the banner names the new deadline');
+  for (const page of fs.readdirSync(site).filter(n => n.endsWith('.html'))) {
+    const text = fs.readFileSync(path.join(site, page), 'utf8');
+    assert.doesNotMatch(text, /শ্রেণি কার্যক্রম বন্ধ|সাপ্লিমেন্টারি|০৮\/১২\/২০২৬/, page + ' still mentions the retired notice');
+  }
 });
 
 test('the board notice links to the official PDF on the board server', () => {
