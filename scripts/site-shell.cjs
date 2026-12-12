@@ -49,7 +49,7 @@ function renderHeader(id) {
   const {subjectGroups} = require('./site-graph.cjs');
   let active = id;
   for (const group of ['science','arts','commerce']) if (subjectGroups[group].includes(id)) active = group;
-  const links = [['index','হোম'], ['network','পেজ নেটওয়ার্ক'], ['science','বিজ্ঞান'], ['arts','মানবিক'], ['commerce','ব্যবসায়'], ['classes','অনলাইন ক্লাস'], ['tracker','ট্র্যাকার'], ['routine','রুটিন'], ['android-app','অ্যাপ ডাউনলোড']];
+  const links = [['index','হোম'], ['network','পেজ নেটওয়ার্ক'], ['science','বিজ্ঞান'], ['arts','মানবিক'], ['commerce','ব্যবসায়'], ['classes','অনলাইন ক্লাস'], ['tracker','ট্র্যাকার'], ['study','ড্যাশবোর্ড'], ['routine','রুটিন'], ['android-app','অ্যাপ ডাউনলোড']];
   return `<nav>
   <div class="site-topbar"><div class="wrap"><span>${icon('pin')} চুনারুঘাট, হবিগঞ্জ</span><span class="topbar-note">শিক্ষার্থীদের উদ্যোগে · HSC ব্যাচ ২০২৭</span><a href="college-info.html">কলেজ পরিচিতি ${icon('external')}</a></div></div>
   <div class="wrap nav-in">
@@ -152,8 +152,19 @@ function withShell(id, html) {
   next = next.replace(/(<script src="assets\/galaxy\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/text-motion.js?v=2"></script>');
   next = next.replace(/\n?<script src="assets\/study-index\.js[^"<>]*"><\/script>/g, '');
   next = next.replace(/(<script src="assets\/text-motion\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/study-index.js?v=1"></script>');
+  // The focus timer in routine.html logs its minutes through study-stats.js; the dashboard shows them.
+  if (id === 'study' || id === 'routine') {
+    next = next.replace(/\n?<script src="assets\/(?:study-stats|syllabus)\.js[^"<>]*"><\/script>/g, '');
+    const modules = id === 'study'
+      ? '<script src="assets/study-stats.js?v=1"></script>\n<script src="assets/syllabus.js?v=1"></script>'
+      : '<script src="assets/study-stats.js?v=1"></script>';
+    next = next.replace(/(<script src="assets\/study-index\.js[^"<>]*"><\/script>)/, `$1\n${modules}`);
+  }
   next = next.replace(/\n?<script src="assets\/upgrade\.js[^"<>]*"><\/script>/g, '');
-  next = next.replace(/(<script src="assets\/study-index\.js[^"<>]*"><\/script>)/, '$1\n<script src="assets/upgrade.js?v=2"></script>');
+  // upgrade.js must come last: the dashboard's modules are its dependencies.
+  const upgradeAfter = id === 'study' ? /(<script src="assets\/syllabus\.js[^"<>]*"><\/script>)/
+    : id === 'routine' ? /(<script src="assets\/study-stats\.js[^"<>]*"><\/script>)/ : /(<script src="assets\/study-index\.js[^"<>]*"><\/script>)/;
+  next = next.replace(upgradeAfter, '$1\n<script src="assets/upgrade.js?v=2"></script>');
   // Keyboard users must be able to pan wide source images and information tables.
   next = next.replace(/<div class="(table-wrap|booklet-scroll(?: wide)?)"([^>]*)>/g, (all, className, attrs) => attrs.includes('tabindex=') ? all : `<div class="${className}"${attrs} tabindex="0" role="region" aria-label="${className === 'table-wrap' ? 'তথ্য টেবিল' : 'মূল ছবিটি'}; ডানে-বাঁয়ে সরান">`);
   next = next.replace(/<div class="ic">([^<]+)<\/div>/g, (all, value) => EMOJI[value] ? `<div class="ic">${icon(value)}</div>` : all);

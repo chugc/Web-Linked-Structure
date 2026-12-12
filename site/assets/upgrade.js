@@ -554,7 +554,18 @@
         }
       } catch (_) {}
       completed.sort();
-      return {schemaVersion: 1, batch: 'HSC-2027-CGC', exportedAt: new Date().toISOString(), completed: completed};
+      // Reading time travels with the chapters: restoring progress on a new phone
+      // must not lose the study hours that were logged here.
+      var sessions = [];
+      try {
+        var rawSessions = readStorage('hsc2027:sessions');
+        if (rawSessions) {
+          var parsed = JSON.parse(rawSessions);
+          if (Array.isArray(parsed)) sessions = parsed;
+        }
+      } catch (_) {}
+      return {schemaVersion: 1, batch: 'HSC-2027-CGC', exportedAt: new Date().toISOString(),
+        completed: completed, sessions: sessions};
     }
 
     function syncTrackerDomFromStorage() {
@@ -622,7 +633,16 @@
         setBackupStatus('স্টোরেজে লেখার অনুমতি পাওয়া যায়নি।');
         return;
       }
+      // Older backups have no sessions array; a restore then only moves progress.
+      if (Array.isArray(parsed.sessions)) {
+        var keep = parsed.sessions.filter(function (s) {
+          return s && /^\d{4}-\d{2}-\d{2}$/.test(String(s.day)) &&
+            typeof s.minutes === 'number' && isFinite(s.minutes) && s.minutes > 0 && s.minutes <= 600;
+        }).slice(-400);
+        writeStorage('hsc2027:sessions', JSON.stringify(keep));
+      }
       syncTrackerDomFromStorage();
+      if (window.HSC_STUDY_TIME && typeof window.HSC_STUDY_TIME.refresh === 'function') window.HSC_STUDY_TIME.refresh();
       setBackupStatus('সফলভাবে ' + bn(validKeys.length) + 'টি সম্পন্ন অধ্যায়ের অগ্রগতি ফিরিয়ে আনা হয়েছে।');
     }
 
@@ -739,6 +759,8 @@
       index.subjects.forEach(function (s) {
         var opt = el('option', '', s.title);
         opt.value = s.href;
+        // The tracker stores progress by subject id, not by page path.
+        opt.setAttribute('data-subject-id', s.id);
         subjectSelect.appendChild(opt);
       });
       subjectSelect.addEventListener('change', function () {
@@ -789,6 +811,22 @@
       }
       if (completedEl) completedEl.textContent = 'এই ভিজিটে সম্পন্ন সেশন: ' + bn(completedCount) + 'টি';
     }
+    function selectedSubjectId() {
+      if (!subjectSelect || !subjectSelect.options.length) return '';
+      var chosen = subjectSelect.options[subjectSelect.selectedIndex];
+      return chosen ? (chosen.getAttribute('data-subject-id') || '') : '';
+    }
+    /* Study time is kept by the stats module so the timer, the charts and the
+       backup all read one record. Without that module the timer still works. */
+    function recordSession(minutes) {
+      var store = window.HSC_STUDY_TIME;
+      if (!store || typeof store.add !== 'function') return;
+      var saved = store.add(minutes, selectedSubjectId());
+      if (!saved) return;
+      if (completedEl) {
+        completedEl.textContent = 'এই ভিজিটে সম্পন্ন সেশন: ' + bn(completedCount) + 'টি · আজ মোট ' + store.format(saved.dayTotal);
+      }
+    }
     function tick() {
       if (!running || deadline === null) return;
       remainingSecs = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
@@ -796,7 +834,9 @@
         running = false;
         deadline = null;
         stopInterval();
-        if (selectedMinutes > 5) completedCount++;
+        // Every finished preset counts, including the short five-minute one.
+        completedCount++;
+        recordSession(selectedMinutes);
         renderTimer();
         announce(bn(selectedMinutes) + ' মিনিটের সেশন সম্পন্ন হয়েছে।');
         return;

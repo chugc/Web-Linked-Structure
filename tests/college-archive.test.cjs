@@ -105,7 +105,7 @@ test('gallery runtime has no eager request, storage, tracking, injection or unbo
 
 test('only local interface assets enter the offline manifest; home and teachers expose gallery connections', () => {
   const manifest=makeManifest(site);
-  assert.equal(manifest.files.length,129);
+  assert.equal(manifest.files.length,133);
   assert.equal(manifest.files.some(f=>/https?:|\.mp4$/.test(f.path)),false);
   for (const file of ['college-info.html','teachers.html','assets/college-archive.css','assets/college-gallery.js','assets/college-campus.webp']) assert.ok(manifest.files.some(f=>f.path===file),file);
   assert.ok(read('index.html').includes('href="college-info.html#photo-gallery"'));
