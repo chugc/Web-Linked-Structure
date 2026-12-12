@@ -10,6 +10,8 @@
     root.setAttribute('data-theme', theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', theme === 'light' ? '#f8f9fb' : '#101923');
+    // Let hand-drawn canvas charts re-ink themselves when the palette flips.
+    try { window.dispatchEvent(new CustomEvent('site:themechange', {detail:{theme:theme}})); } catch (e) { /* CustomEvent is optional. */ }
     var button = document.querySelector('.theme-toggle');
     if (button) {
       button.setAttribute('aria-pressed', String(theme === 'dark'));

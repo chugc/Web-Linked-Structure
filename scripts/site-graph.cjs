@@ -27,6 +27,7 @@ const pages = {
   classes: {label: 'অনলাইন ক্লাস', kind: 'tool', icon: '🎥'},
   tracker: {label: 'অধ্যায় ট্র্যাকার', kind: 'tool', icon: '✅'},
   routine: {label: 'স্টাডি রুটিন', kind: 'tool', icon: '🕐'},
+  study: {label: 'স্টাডি ড্যাশবোর্ড', kind: 'tool', icon: '📊'},
   'college-info': {label: 'কলেজ পরিচিতি ও ভিজিল্যান্স টিম', kind: 'college', icon: '🏫'},
   teachers: {label: 'শিক্ষক পরিচিতি', kind: 'college', icon: '👩‍🏫'},
   'college-routine': {label: 'কলেজের ক্লাস রুটিন', kind: 'college', icon: '🗓️'},
@@ -75,6 +76,8 @@ connect('classes', 'teachers');
 connect('routine', 'college-routine');
 connect('routine', 'hsc-2027-routine');
 connect('tracker', 'hsc-2027-routine');
+// The dashboard reads the tracker's ticks and the routine's timer, so it links both.
+for (const id of ['tracker', 'routine', 'classes']) connect('study', id);
 connect('student-group', 'feedback');
 connect('student-group', 'android-app');
 connect('android-app', 'feedback');

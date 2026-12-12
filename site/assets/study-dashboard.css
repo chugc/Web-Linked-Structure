@@ -1,0 +1,93 @@
+/* Study dashboard: time cards, charts and the syllabus tree.
+   Colours come from the site's own theme tokens (style.css) so light and dark
+   both work without a second palette. */
+
+.study-section{margin:0 auto 22px;padding:0 16px}
+.study-section:first-of-type{margin-top:18px}
+main .study-section:last-of-type{margin-bottom:34px}
+
+/* ---------- Time cards ---------- */
+.study-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.study-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.study-card-label{margin:0 0 6px;font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+.study-card-value{margin:0;font-size:1.5rem;font-weight:700;color:var(--text);line-height:1.25}
+.study-hint{margin:12px 0 0;font-size:.86rem;color:var(--muted);line-height:1.65}
+.study-hint a{color:var(--green2);font-weight:600}
+
+/* ---------- Panels & charts ---------- */
+.study-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px}
+.study-panel-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.study-panel-head h2{margin:0;font-size:1.06rem;color:var(--text)}
+.study-panel-head p{margin:0;font-size:.82rem;color:var(--muted)}
+.study-chart{position:relative;width:100%;overflow:hidden}
+.study-chart canvas{display:block;width:100%;max-width:100%}
+.study-empty{margin:10px 0 2px;font-size:.86rem;color:var(--muted)}
+.study-more{margin:10px 0 0;font-size:.86rem}
+.study-more a{color:var(--green2);font-weight:600}
+
+/* ---------- Syllabus tree ---------- */
+.syllabus-add{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.syllabus-add input{flex:1 1 190px;min-width:150px;padding:9px 11px;border:1px solid var(--line);
+  border-radius:9px;background:var(--bg);color:var(--text);font:inherit;font-size:.9rem}
+.syllabus-add input:focus-visible{outline:2px solid var(--green2);outline-offset:1px}
+.syllabus-add input[aria-invalid="true"]{border-color:var(--red)}
+
+.syllabus-tree{display:flex;flex-direction:column;gap:10px}
+.exam-block{border:1px solid var(--line);border-radius:12px;background:var(--bg2);overflow:hidden}
+.exam-block>summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;cursor:pointer;
+  padding:11px 14px;font-weight:600;color:var(--text);list-style:none}
+.exam-block>summary::-webkit-details-marker{display:none}
+.exam-block>summary::before{content:"▸";color:var(--muted);font-size:.85rem}
+.exam-block[open]>summary::before{content:"▾"}
+.exam-name{flex:1 1 auto;min-width:120px}
+.exam-left{font-size:.8rem;font-weight:600;color:var(--green2);background:var(--accent-soft);
+  border-radius:999px;padding:3px 9px;white-space:nowrap}
+.exam-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:0 14px 10px}
+.tree-field{display:flex;flex-direction:column;gap:4px;flex:1 1 190px;min-width:150px}
+.tree-field>span{font-size:.76rem;color:var(--muted)}
+.tree-field select{padding:8px 10px;border:1px solid var(--line);border-radius:9px;
+  background:var(--panel);color:var(--text);font:inherit;font-size:.88rem}
+.tree-note{margin:0;padding:0 14px 12px;font-size:.84rem;color:var(--muted)}
+
+.tree-subject{margin:0 14px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.tree-subject-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:9px 12px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.tree-subject-head h3{margin:0;font-size:.94rem;color:var(--text)}
+.tree-chapters{list-style:none;margin:0;padding:6px 10px 10px}
+.tree-chapter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 2px;
+  border-bottom:1px dashed var(--line)}
+.tree-chapter:last-child{border-bottom:0}
+.tree-check{display:flex;align-items:flex-start;gap:8px;flex:1 1 190px;min-width:150px;
+  font-size:.9rem;color:var(--text);cursor:pointer;line-height:1.5}
+.tree-check input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--green2);flex:none}
+.tree-add-topic{font:inherit;font-size:.76rem;color:var(--green2);background:transparent;
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;min-height:24px;cursor:pointer;white-space:nowrap}
+.tree-add-topic:hover{border-color:var(--green2)}
+.tree-topics{list-style:none;flex-basis:100%;margin:2px 0 4px 25px;padding:0;
+  display:flex;flex-direction:column;gap:3px}
+.tree-topics>li{display:flex;align-items:center;gap:8px}
+.tree-topic{display:flex;align-items:flex-start;gap:8px;flex:1;font-size:.85rem;color:var(--muted);cursor:pointer}
+.tree-topic input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--green);flex:none}
+.tree-topic span{line-height:1.45}
+/* WCAG 2.2 target size: every delete control stays at least 24x24. */
+.tree-del{font:inherit;font-size:1rem;line-height:1;color:var(--muted);background:transparent;
+  border:0;padding:0;min-width:24px;min-height:24px;display:inline-flex;align-items:center;
+  justify-content:center;border-radius:6px;cursor:pointer}
+.tree-del:hover{color:var(--red);background:var(--bg2)}
+.exam-del{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+
+/* ---------- Countdown list ---------- */
+.exam-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.exam-item{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:10px 13px}
+.exam-item-name{flex:1 1 150px;font-weight:600;color:var(--text);font-size:.92rem}
+.exam-item-date{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.exam-item-left{font-size:.84rem;font-weight:600;color:var(--green2);background:var(--accent-soft);
+  border-radius:999px;padding:3px 10px;white-space:nowrap}
+.exam-item-left.is-near{color:var(--red);background:transparent;border:1px solid var(--red)}
+
+@media (max-width:520px){
+  .study-card-value{font-size:1.3rem}
+  .study-panel{padding:14px 13px 12px}
+  .tree-chapters{padding:6px 6px 8px}
+}

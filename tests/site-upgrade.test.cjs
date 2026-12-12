@@ -35,7 +35,7 @@ test('study-index generator stays deterministic and matches site-graph and track
 
 test('all 37 HTML pages include Quick Finder outside nav and include upgrade assets in offline manifest', () => {
   const htmlFiles = fs.readdirSync(SITE).filter(f => f.endsWith('.html') && !f.startsWith('google')).sort();
-  assert.equal(htmlFiles.length, 37);
+  assert.equal(htmlFiles.length, 38);
 
   for (const file of htmlFiles) {
     const html = read('site/' + file);
