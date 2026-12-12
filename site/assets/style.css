@@ -256,11 +256,17 @@ footer{--text:#e9f0f6;--muted:#afbecd;--green2:#a9d1be;--line:#31485a;--panel:#1
 .credit-person--owner{align-items:flex-end;text-align:right;border-left:1px solid var(--line);padding:0 0 0 24px}
 .credit-role{font:500 10px/1.6 Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
 .credit-name{display:block;font-size:24px;line-height:1.45;font-weight:600;letter-spacing:.01em;color:var(--text)}
-.credit-detail{font-size:12px;line-height:1.65;color:var(--muted)}
 /* The profile link is a pointer target: keep it at the 24px WCAG 2.2 minimum. */
-a.credit-detail{display:inline-flex;align-items:center;min-height:24px;text-decoration:underline;text-underline-offset:2px}
-a.credit-detail:hover{color:var(--green2)}
-@media(max-width:480px){.site-credit{margin-top:20px;padding-top:18px}.credit-person{padding-right:12px}.credit-person--owner{padding:0 0 0 12px}.credit-role{font-size:10px;letter-spacing:.025em}.credit-name{font-size:21px}.credit-detail{font-size:11px}}
+/* The name itself is the link: it must look exactly like the plain name did,
+   so no colour, underline or size changes appear on screen. */
+/* Footer links normally brighten on hover; the credit name must not change in any
+   state, so it keeps its inherited colour on hover, focus and visit. */
+.credit-link,.foot .credit-link,.foot .credit-link:hover,.foot .credit-link:focus,.foot .credit-link:visited{
+  color:inherit!important;font:inherit;letter-spacing:inherit;text-decoration:none;cursor:pointer;
+  display:inline;background:none;border:0;padding:0}
+/* Keyboard users still need to see where they are; an outline changes no colour. */
+.credit-link:focus-visible{outline:2px solid var(--green2);outline-offset:3px;border-radius:3px}
+@media(max-width:480px){.site-credit{margin-top:20px;padding-top:18px}.credit-person{padding-right:12px}.credit-person--owner{padding:0 0 0 12px}.credit-role{font-size:10px;letter-spacing:.025em}.credit-name{font-size:21px}}
 .ict-inspiration{text-align:center;color:var(--muted);font-size:10px;line-height:1.4;margin:12px 0 0}
 .reveal,.reveal.reveal-pending{opacity:1;transform:none}
 .storage-notice{margin:12px auto;font-size:13px;color:var(--red)}

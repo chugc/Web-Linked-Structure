@@ -29,10 +29,13 @@ test('every shared page shows the Mahadin/Morshed attributions permanently, with
     assert.equal((html.match(/id="site-credit"/g) || []).length, 1, name);
     const block = html.match(/<div class="site-credit footer-credits" id="site-credit" role="group" aria-label="Site credits" lang="en">([\s\S]*?)<\/div>/);
     assert.ok(block, name+' named credit group');
-    assert.match(block[1], /<span class="credit-role">Concept &amp; information<\/span><strong class="credit-name">Mahadin<\/strong><a class="credit-detail" href="https:\/\/chugc\.cyou\/mahadin\/" rel="noopener">Profile<\/a>/, name+' Mahadin credit');
+    assert.match(block[1], /<span class="credit-role">Concept &amp; information<\/span><strong class="credit-name"><a class="credit-link" href="https:\/\/chugc\.cyou\/mahadin\/" target="_blank" rel="noopener noreferrer">Mahadin<\/a><\/strong><\/p>/, name+' Mahadin name is the link');
     assert.match(block[1], /<span class="credit-role">Design &amp; management<\/span><strong class="credit-name">Morshed<\/strong>/, name+' Morshed credit');
     assert.equal((block[1].match(/class="credit-name"/g) || []).length, 2, name);
     assert.doesNotMatch(html, /Made by <strong>Mahadin &amp; Morshed/);
+    // The profile link text and the 'Site owner' label were removed: the name itself links.
+    assert.doesNotMatch(block[1], />Profile<|>Site owner</, name+' no extra link or owner label');
+    assert.equal((block[1].match(/<a\b/g) || []).length, 1, name+' exactly one link');
     assert.match(html, /<p class="ict-inspiration" id="ict-inspiration">ICT চতুর্থ অধ্যায় থেকে অনুপ্রাণিত হয়ে বানানো<\/p>/, name);
     assert.match(html, /src="assets\/credit\.js\?v=20261119" defer><\/script>/, 'the ICT note needs the expiry script');
   }
