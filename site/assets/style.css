@@ -251,13 +251,16 @@ footer{--text:#e9f0f6;--muted:#afbecd;--green2:#a9d1be;--line:#31485a;--panel:#1
 .contact-whatsapp .icon{width:13px;height:13px}
 .copy{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
 /* Two equal attribution columns; the existing expiry hides this entire group. */
-.temporary-credit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 0;padding:22px 0 3px;border-top:1px solid var(--line);color:var(--muted)}
+.site-credit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:22px 0 0;padding:22px 0 3px;border-top:1px solid var(--line);color:var(--muted)}
 .credit-person{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;margin:0;padding-right:24px;overflow-wrap:anywhere}
 .credit-person--owner{align-items:flex-end;text-align:right;border-left:1px solid var(--line);padding:0 0 0 24px}
 .credit-role{font:500 10px/1.6 Arial,sans-serif;letter-spacing:.085em;text-transform:uppercase;color:var(--muted)}
 .credit-name{display:block;font-size:24px;line-height:1.45;font-weight:600;letter-spacing:.01em;color:var(--text)}
 .credit-detail{font-size:12px;line-height:1.65;color:var(--muted)}
-@media(max-width:480px){.temporary-credit{margin-top:20px;padding-top:18px}.credit-person{padding-right:12px}.credit-person--owner{padding:0 0 0 12px}.credit-role{font-size:10px;letter-spacing:.025em}.credit-name{font-size:21px}.credit-detail{font-size:11px}}
+/* The profile link is a pointer target: keep it at the 24px WCAG 2.2 minimum. */
+a.credit-detail{display:inline-flex;align-items:center;min-height:24px;text-decoration:underline;text-underline-offset:2px}
+a.credit-detail:hover{color:var(--green2)}
+@media(max-width:480px){.site-credit{margin-top:20px;padding-top:18px}.credit-person{padding-right:12px}.credit-person--owner{padding:0 0 0 12px}.credit-role{font-size:10px;letter-spacing:.025em}.credit-name{font-size:21px}.credit-detail{font-size:11px}}
 .ict-inspiration{text-align:center;color:var(--muted);font-size:10px;line-height:1.4;margin:12px 0 0}
 .reveal,.reveal.reveal-pending{opacity:1;transform:none}
 .storage-notice{margin:12px auto;font-size:13px;color:var(--red)}

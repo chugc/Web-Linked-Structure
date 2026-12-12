@@ -3,18 +3,18 @@
   "files": [
     {
       "path": "accounting.html",
-      "size": 21710,
-      "sha256": "010d1b0595bc47d168933c783210c02d012116efc2b3c3ea1d393d853cdb8766"
+      "size": 21740,
+      "sha256": "152118c8ffdb75bb15bfe420790cc212e99a8de65accf7e4352a4c9fcc6d1f3a"
     },
     {
       "path": "android-app.html",
-      "size": 33347,
-      "sha256": "d51078c41db76929478806e325857a89ea6aaa39cbd458baaace57f87e755564"
+      "size": 33377,
+      "sha256": "fd8727365d82c872112e9379c3e3c92bbc4391af7fe9d2b179abc87281fb6b6c"
     },
     {
       "path": "arts.html",
-      "size": 21931,
-      "sha256": "9922a241685f8dc78004bfa39eaf75c3e8fd21d9b45a9425c87f0b96f7add2ef"
+      "size": 21961,
+      "sha256": "ce3caf5339f2c0301f61c13d7a1de9ad6b9fadca5e99706a8714935e57c975a0"
     },
     {
       "path": "assets/android-download.css",
@@ -143,8 +143,8 @@
     },
     {
       "path": "assets/credit.js",
-      "size": 1032,
-      "sha256": "0c04eab5462710892e0b5050850d2e85d41e7ed0f6d6bd4f2ea99a8d2d60fe1d"
+      "size": 1054,
+      "sha256": "01ff4a8a6c60f608dfd83ba10c42858240a122e8e9e455de3dbb923fea5f5454"
     },
     {
       "path": "assets/dabi.css",
@@ -358,8 +358,8 @@
     },
     {
       "path": "assets/style.css",
-      "size": 27709,
-      "sha256": "2f85375a29aedae3f4f0756bed232aee96def957254bd4dad0f6a503f8822b34"
+      "size": 27948,
+      "sha256": "f36b6ea2a2b55d4a4c0b9c827cfa668967e3f5e008d3e0bf7f1683e3f506e783"
     },
     {
       "path": "assets/subject-scene.css",
@@ -483,93 +483,93 @@
     },
     {
       "path": "bangla-2.html",
-      "size": 29940,
-      "sha256": "cfbef01b1d79d6b4c6369d044e15ecfbc8d15c384aee7179aeae2b7b6b97ff93"
+      "size": 29970,
+      "sha256": "ae7de7a7fca67aa7d4cfef50c132ea45adab287507f9c578c58dc82c602189fa"
     },
     {
       "path": "bangla.html",
-      "size": 39427,
-      "sha256": "b4fe3324506245bb8d3f8150c19da659229f9881a5054d74db7fc7d1f1160369"
+      "size": 39457,
+      "sha256": "f634ee3579749dd0e39bec5b8c73bc7b120496f3619c6af200e7a369616f5ae9"
     },
     {
       "path": "bangladesh.html",
-      "size": 10713,
-      "sha256": "ecbe90aa94fb4d40955d7cec876b7256e6f9766e088b2a11bbb7f9fe1d43b8a8"
+      "size": 10743,
+      "sha256": "ff10d66ca6521d47c4216eaa4bf05c078e4b892983add87b3b46f5a44ff22585"
     },
     {
       "path": "biology.html",
-      "size": 21931,
-      "sha256": "07586a95a8a63afc314e5f7b830628662778c860dd1593a36c901382e6114e47"
+      "size": 21961,
+      "sha256": "f3ad13c2cd524eefce00f6022bfa537390c5c947263850a9a4ff4fdbe0e5d138"
     },
     {
       "path": "business.html",
-      "size": 21838,
-      "sha256": "33bd593e65e1f5ea23aae6d458570e8ff6854705ee39d13c1101866d8a37b80e"
+      "size": 21868,
+      "sha256": "24f410ad3cf20392ea37c6df738401ebe1571af74ebd7fcd368ad8f197ab067e"
     },
     {
       "path": "chemistry.html",
-      "size": 19325,
-      "sha256": "98216079d39134a5755640550d602bc0eabd87f0536f9d47e071a25fd3141881"
+      "size": 19355,
+      "sha256": "e01a97b08874143adbcbab8377a4811e96f9241176775dab2eb1170be10b4756"
     },
     {
       "path": "civics.html",
-      "size": 22753,
-      "sha256": "f61686d94a68c553ce2fcb4e8368febd4afc7b3cb0349d33806be32097286195"
+      "size": 22783,
+      "sha256": "6a125b7349bcdb43585121066db2b3d34ede7d23984a244cb9a1e795c27919d4"
     },
     {
       "path": "classes.html",
-      "size": 31750,
-      "sha256": "d020183903756be26d2aec89e696ffa1aa43accac67ae3426b31628147651d2c"
+      "size": 31780,
+      "sha256": "6e3bc1b4abe10949cb969ff98926f31e06cdc26b8cbb430283de2842e00673ff"
     },
     {
       "path": "college-info.html",
-      "size": 38595,
-      "sha256": "5369b20e843a81e45decf7cf0ab3f73e3c57c14c60ddaa8b791509c08b4d4755"
+      "size": 38625,
+      "sha256": "4550d1c237820298f0038c3c4b3b23504739fe1d8d8b41f7d66d3b9ccb54da9e"
     },
     {
       "path": "college-routine.html",
-      "size": 46134,
-      "sha256": "528d6fe155f3001f25a4ff4426f2545c4391178fa6b02838b7437b38fb68dc93"
+      "size": 46164,
+      "sha256": "168484b4d613c0b67e75d924ea68f44de76105bd395432538bb9b2841bcd16a8"
     },
     {
       "path": "commerce.html",
-      "size": 22439,
-      "sha256": "341732665c13fdeb6c90461b2eb73d53296de2947cac6a607a9db81feb3e88f9"
+      "size": 22469,
+      "sha256": "1dde54d7fd1810edf1a14482af8a8ef7888861dd100ee641a9f7c22403ebcc7f"
     },
     {
       "path": "dabi.html",
-      "size": 10551,
-      "sha256": "68bae75c9ac1d0b93a591255012f17b680f4f3ed4fb38ffe539ffa2192868fb0"
+      "size": 10581,
+      "sha256": "a7f7a355642471d1024fa902993c473e0b1baac90a3c10ce5efb71de1ccea56b"
     },
     {
       "path": "economics.html",
-      "size": 21514,
-      "sha256": "7038130189c39ff2840c82ff67173dee198a871bc1135f35a6c1acc2960b1c79"
+      "size": 21544,
+      "sha256": "7702b6b292d0b94c1e3d503247087df466c06ac823c84f5a92ea58216a5947d4"
     },
     {
       "path": "english-2.html",
-      "size": 33608,
-      "sha256": "a7dc67571cc5457fc9a2022620dac1ff14cb1204faada5fce05c6e31c437be4f"
+      "size": 33638,
+      "sha256": "77fe5a09b8269edcaceccf19d113cebb95175cc4f8c989dbc65f1bd65543bf2f"
     },
     {
       "path": "english.html",
-      "size": 18068,
-      "sha256": "174728e4d68ac534a6eed16fdba62fdda51e6c310c33a442030a1b9b96fa0dd4"
+      "size": 18098,
+      "sha256": "976abfc5087a79a4419bfd8c6186a1f85c5f52e21c6f4620f410986981df3af9"
     },
     {
       "path": "feedback.html",
-      "size": 17863,
-      "sha256": "9901a1c3c171b82070c030f626423f114e982e6558a046cd158d4ff8a3b05479"
+      "size": 17893,
+      "sha256": "d099781a1bd166e28b819565d1a271bb0893c254276f6b2c61009062ad317d7c"
     },
     {
       "path": "finance.html",
-      "size": 21873,
-      "sha256": "b7458790897a6f7b4869f5bd562e362cabe3f7cd8c69cc9509b079c925d32484"
+      "size": 21903,
+      "sha256": "0eb9816508840e127d5b9325bb8e3d0b9600731a46bfcd670672e3954c5556a9"
     },
     {
       "path": "geography.html",
-      "size": 14224,
-      "sha256": "7b718943cf0b007ca6d1103995144bd148744a37e0c33348d787364501d7fb14"
+      "size": 14254,
+      "sha256": "90b0fe34db5ab9f90c16afc4488f1d152599b9dbfb7eb146a0855286496b87f1"
     },
     {
       "path": "googleb7da7b15e33059e0.html",
@@ -578,63 +578,63 @@
     },
     {
       "path": "hadi-speech.html",
-      "size": 17381,
-      "sha256": "910caba8b398ca4aa2c6a88e9b30d663141b04642511d6950d1bc5b53551a886"
+      "size": 17411,
+      "sha256": "3df929f9ba5435addc8e0aace13353ac2ab943c25cf5637ed2312cf04ab864fd"
     },
     {
       "path": "history.html",
-      "size": 21609,
-      "sha256": "74115e315a6d6a599a54c1eda44e4343c13e1466e1b9b810602f9c97da8a3f8f"
+      "size": 21639,
+      "sha256": "74b4dcbfd9340f870867eaf0fc40a41880095077681c175240aa498f0cc03254"
     },
     {
       "path": "honours-info.html",
-      "size": 23276,
-      "sha256": "9da9f3503fe07e42448b7ed5396c26314481c3a53652f04b84b185aee247d3d4"
+      "size": 23306,
+      "sha256": "5d1ec8d2e1b5c440e836df1ae5fe6bd61d15c3d7241267ea48ff71a5047b8dac"
     },
     {
       "path": "hsc-2027-routine.html",
-      "size": 20115,
-      "sha256": "d8fc0a93b0dac5e8024b311e20bc88d2b08c2eade4d779074bc645e370034899"
+      "size": 20145,
+      "sha256": "ad83bfa9091793a2547c0e57090d6b508697cc82f553deecabdd5a1a9bb089f2"
     },
     {
       "path": "ict-mcq-test.html",
-      "size": 57838,
-      "sha256": "367f1d54df069d1c69e0e620cac54716b4eb1903d7c960d58bcd4e756682e820"
+      "size": 57868,
+      "sha256": "24cc476aa41a701205d66e8f6735b2521ec4b15e068b75955abed3d39aa673c3"
     },
     {
       "path": "ict.html",
-      "size": 33436,
-      "sha256": "8457d51265ee7aaec7faa74fc9c51a5ab6b08a6d753859d06deb9180dfeefef2"
+      "size": 33466,
+      "sha256": "e2d3fb59c14bd38c2033b4271fcf59679fe102af9e211870873477013bb632e6"
     },
     {
       "path": "index.html",
-      "size": 60479,
-      "sha256": "c9e068e0977e72ac81e6ae4c3c37ac3bdfdbec83f1395a469b0b7d3cafd6fa0e"
+      "size": 60509,
+      "sha256": "4a70bceb4f0303f47a9076e03570448796a938681ea13470de1d3835cb473eec"
     },
     {
       "path": "marketing.html",
-      "size": 21376,
-      "sha256": "bf71c907005f4cb6ab2fb6ea8dea5695f5f6a44f51bf9fb37f1c7cf906a5d3d4"
+      "size": 21406,
+      "sha256": "af2529d51a9833bfd9f3662a34913fe01824f15a65fbb1b3757ab433e0bcd0cb"
     },
     {
       "path": "math.html",
-      "size": 20974,
-      "sha256": "039924634fb800e3afc32ab659191b0e4af3e1cbe1466e45c5427e7e0ef01d19"
+      "size": 21004,
+      "sha256": "e5da2e4ef583d9e4fb8a32d0f0ad504f67c789ac291c03b38f1f25abb30f56ec"
     },
     {
       "path": "physics.html",
-      "size": 21714,
-      "sha256": "ea99587e0d127e1b39d47e452ea6259131a037008fac212861e2f32889b15ea8"
+      "size": 21744,
+      "sha256": "dfa480d311661e98de78cf0ec25e3aaae26171947296996dbdfa3657a0a5bfbe"
     },
     {
       "path": "routine.html",
-      "size": 53243,
-      "sha256": "c99708b9c371b29592b7ae0dc12f228f4f785fd85b5202c6ed2ec70a68328cef"
+      "size": 53273,
+      "sha256": "44baa4aeb9d3940f45bd9c1578b5a7399f173310b6d8b8048e669b8db994e689"
     },
     {
       "path": "science.html",
-      "size": 22136,
-      "sha256": "3fb55ff2397a3cc6f69fb8b6c0e97476be248db94c76d9e27c4f95c560c562d7"
+      "size": 22166,
+      "sha256": "3b380845b4ee9bba5206524ad86921ddca9775818a0e3b7adc65d0185b50e383"
     },
     {
       "path": "site/index.html",
@@ -643,28 +643,28 @@
     },
     {
       "path": "sociology.html",
-      "size": 22820,
-      "sha256": "8f9058a4c3b198981d94266185c5a2a91c9707df86ad82d186665c400e063c8b"
+      "size": 22850,
+      "sha256": "e94b4a4f62c2518600638c1f6a0c4c0d59060c4fc229a5e98980a892f7eefa31"
     },
     {
       "path": "student-group.html",
-      "size": 17721,
-      "sha256": "49953ee7075028009ad3aec7dd08e36441b48164b9c660a01d26aa65d27aacca"
+      "size": 17751,
+      "sha256": "a84f562168fccc9711c6053864a38d0dd65cfa478ec3cf2b88060fc9fd76e630"
     },
     {
       "path": "study.html",
-      "size": 20944,
-      "sha256": "970dde7ee299012d6308847ab7da8f3eefa0c90c14788aa0ea56d82edff91e5c"
+      "size": 20974,
+      "sha256": "8a2a55c1f66e5948534ed03fd080c52692092eb520b600a4ef7f63a23ca866fd"
     },
     {
       "path": "teachers.html",
-      "size": 29693,
-      "sha256": "b4255d359f0218c25ae153506405e8041963d3730689b78bfef1f8d8e224318c"
+      "size": 29723,
+      "sha256": "01f6a94eff614089198d1c5786264bc5f0ca35af85b2d90eaa86dfb443452e11"
     },
     {
       "path": "tracker.html",
-      "size": 104773,
-      "sha256": "f42055008031b99fcec5c45722d183b32bf641a0e1e56286e1ce12f14d9c97ed"
+      "size": 104803,
+      "sha256": "3cb8d85990610262f9e019169fd48c1aeea94767cbbc9baebde739b46affe59c"
     }
   ]
 }

@@ -197,7 +197,7 @@ test('the dashboard ships no second progress store and no outside code', () => {
   const tree = read('site/assets/syllabus.js');
   for (const source of [page, stats, tree]) {
     // chugc.bond is our own host; wa.me is the footer contact link; schema.org names JSON-LD vocabulary.
-    assert.doesNotMatch(source, /https?:\/\/(?!chugc\.bond|github\.com|wa\.me|schema\.org)/, 'no CDN or outside font');
+    assert.doesNotMatch(source, /https?:\/\/(?!chugc\.bond|chugc\.cyou|github\.com|wa\.me|schema\.org)/, 'no CDN or outside font');
     assert.doesNotMatch(source, /tailwind/i, 'the site does not depend on a CDN CSS framework');
   }
   // Every key belongs to the one namespace the tracker backup already covers.
