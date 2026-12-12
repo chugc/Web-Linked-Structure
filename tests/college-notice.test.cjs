@@ -11,10 +11,10 @@ const script = app.slice(app.indexOf('/* ---------- COLLEGE NOTICE'));
 
 // Runs the notice block against the row parsed from the real markup, with a fake clock.
 function setup(time) {
-  const rowMatch = html.match(/<div class="meet-row" data-start="([^"]+)" data-end="([^"]+)">/);
+  const rowMatch = html.match(/<div class="meet-row" data-start="([^"]+)" data-end="([^"]+)" data-deadline="([^"]+)">/);
   const status = {textContent: ''};
   const row = {
-    dataset: {start: rowMatch[1], end: rowMatch[2]},
+    dataset: {start: rowMatch[1], end: rowMatch[2], deadline: rowMatch[3]},
     querySelector: sel => (sel === '.meet-status' ? status : null),
   };
   const done = {hidden: true};
@@ -33,66 +33,66 @@ function setup(time) {
   return {row, done, status, at: t => { now = Date.parse(t); tick(); }};
 }
 
-test('the parents-meeting notice is gone and the class-suspension notice replaces it', () => {
+test('the board notice replaces the old class-suspension notice and stays prominent', () => {
   assert.ok(!html.includes('parents-meeting'), 'the old notice section and links are removed');
-  assert.ok(!html.includes('অভিভাবক সমাবেশ'), 'the old meeting text is removed');
-  assert.ok(!fs.existsSync(path.join(site, 'assets/parents-meeting-notice-2026.jpg')),
-    'the old notice image is not shipped any more');
   assert.ok(html.indexOf('id="college-notice"') > html.indexOf('id="departments"') &&
     html.indexOf('id="college-notice"') < html.indexOf('<section id="structure"'),
     'the current notice stays prominent, before the full directory');
   for (const text of [
-    'বিজ্ঞপ্তি · নং ২০২৬/৭৭ · ৩০ নভেম্বর ২০২৬',
-    'শ্রেণি কার্যক্রম <span class="grad">বন্ধ</span>',
-    '০১/১২/২০২৬ থেকে ০৮/১২/২০২৬',
-    'এইচএসসি সার্টিফিকেট (সাপ্লিমেন্টারি) পরীক্ষা',
-    'সরকারি ছুটির দিন ব্যতীত',
-    'প্রফেসর মোঃ আব্দুল মান্নান চৌধুরী',
+    'সিলেট শিক্ষা বোর্ড · ১০ ডিসেম্বর ২০২৬',
+    'এইচএসসি ২০২৭ <span class="grad">নির্বাচনী পরীক্ষা</span>',
+    '২৮ জানুয়ারি ২০২৭',
+    'মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, সিলেট',
+    '২০২৭ সালের এইচএসসি পরীক্ষার ফরম পূরণ',
   ]) assert.ok(html.includes(text), text);
+  // The retired notice must be fully gone, not just reworded.
+  for (const gone of ['শ্রেণি কার্যক্রম বন্ধ', '০১/১২/২০২৬ থেকে ০৮/১২/২০২৬', 'সাপ্লিমেন্টারি']) {
+    assert.ok(!html.includes(gone), gone + ' is retired');
+  }
   assert.ok(html.includes('href="#college-notice"'), 'the shortcut points at the live notice');
-  assert.doesNotMatch(html, /href="#parents-meeting"/);
 });
 
-test('the original notice image is shown with a source label and ships offline', () => {
-  assert.match(html,
-    /<img src="assets\/class-suspended-notice-2026\.jpg" width="1996" height="2844" loading="lazy" alt="[^"]*শ্রেণি ও পাঠদান বন্ধ[^"]*">/);
-  assert.match(html, /<figcaption>[\s\S]*?এখান থেকে নেওয়া — কলেজের মূল বিজ্ঞপ্তি/);
-  const file = path.join(site, 'assets/class-suspended-notice-2026.jpg');
-  assert.ok(fs.statSync(file).size < 400 * 1024, 'compressed for phones');
+test('the board notice links to the official PDF on the board server', () => {
+  const pdf = 'https://sylhetboard.gov.bd/public/attachment/2026/12/CamScanner%2010-12-2026%2016.27.pdf';
+  assert.ok(html.includes(`href="${pdf}"`), 'the official notice URL is the source');
+  assert.match(html, /<a class="exam-notice-link" href="[^"]+" target="_blank" rel="noopener noreferrer">মূল নোটিশ দেখো ↗<\/a>/);
+  assert.match(html, /<a class="notice-pdf" href="[^"]+" target="_blank" rel="noopener noreferrer">/);
+  assert.match(html, /<figcaption>[\s\S]*?সিলেট শিক্ষা বোর্ডের মূল বিজ্ঞপ্তি, ১০ ডিসেম্বর ২০২৬/);
+  // We do not mirror someone else's document; only our own assets ship offline.
   const manifest = JSON.parse(fs.readFileSync(path.join(site, 'offline-manifest.json'), 'utf8'));
-  assert.ok(manifest.files.some(x => x.path === 'assets/class-suspended-notice-2026.jpg'));
-  assert.ok(!manifest.files.some(x => x.path === 'assets/parents-meeting-notice-2026.jpg'));
+  assert.ok(!manifest.files.some(x => /sylhetboard|CamScanner/i.test(x.path)), 'no third-party PDF is mirrored');
 });
 
-test('the closure matches the notice: 1 December start, last closed day 8 December', () => {
-  const page = setup('2026-11-30T10:00:00+06:00');
-  assert.equal(new Date(page.row.dataset.start).toISOString(), '2026-11-30T18:00:00.000Z');
-  assert.equal(new Date(page.row.dataset.end).toISOString(), '2026-12-08T18:00:00.000Z');
-  // The notice is in Bangladesh time, so the weekday must be read after the +06:00 shift.
+test('the deadline range matches the board notice in Bangladesh time', () => {
+  const page = setup('2026-12-11T10:00:00+06:00');
+  assert.equal(new Date(page.row.dataset.start).toISOString(), '2026-12-09T18:00:00.000Z', 'starts 10 December 2026');
+  assert.equal(new Date(page.row.dataset.end).toISOString(), '2027-01-28T18:00:00.000Z', 'closes after 28 January 2027');
   const weekday = iso => new Date(Date.parse(iso) + 6 * 36e5).getUTCDay();
-  assert.equal(weekday(page.row.dataset.start), 2, '1 December 2026 is a Tuesday');
-  assert.equal(weekday(page.row.dataset.end), 3, 'the range closes the day after Tuesday 8 December');
+  assert.equal(weekday(page.row.dataset.start), 4, '10 December 2026 is a Thursday');
+  assert.equal(weekday(page.row.dataset.end), 5, 'the last day, 28 January 2027, is a Thursday');
 });
 
-test('the notice counts down, reports the closure, then classes running again', () => {
-  const page = setup('2026-11-30T10:00:00+06:00');
-  assert.equal(page.status.textContent, 'আগামীকাল থেকে');
-  assert.equal(page.row.dataset.state, 'today');
-  assert.equal(page.done.hidden, true);
-
-  page.at('2026-11-26T10:00:00+06:00');
-  assert.equal(page.status.textContent, 'আর ৫ দিন বাকি');
-
-  page.at('2026-12-01T08:00:00+06:00');
+test('the notice counts down to the deadline, reports it live, then closes', () => {
+  const page = setup('2026-12-11T10:00:00+06:00');
   assert.equal(page.row.dataset.state, 'live');
-  assert.equal(page.status.textContent, 'চলছে · বাকি ৭ দিন (০৮ ডিসেম্বর পর্যন্ত)');
-
-  page.at('2026-12-08T23:30:00+06:00');
-  assert.equal(page.status.textContent, 'চলছে · আজ শেষ দিন (০৮ ডিসেম্বর)');
+  assert.equal(page.status.textContent, 'চলছে · বাকি ৪৮ দিন (২৮ জানুয়ারি ২০২৭ পর্যন্ত)');
   assert.equal(page.done.hidden, true);
 
-  page.at('2026-12-09T00:00:00+06:00');
+  // Before the notice is issued there is nothing to count yet.
+  page.at('2026-12-01T10:00:00+06:00');
+  assert.equal(page.status.textContent, 'আর ৯ দিন বাকি');
+  assert.equal(page.row.dataset.state, 'soon');
+
+  page.at('2026-12-09T10:00:00+06:00');
+  assert.equal(page.status.textContent, 'আগামীকাল থেকে');
+
+  page.at('2027-01-28T23:30:00+06:00');
+  assert.equal(page.row.dataset.state, 'live');
+  assert.equal(page.status.textContent, 'চলছে · আজই শেষ দিন (২৮ জানুয়ারি ২০২৭)');
+  assert.equal(page.done.hidden, true);
+
+  page.at('2027-01-29T00:00:00+06:00');
   assert.equal(page.row.dataset.state, 'done');
-  assert.equal(page.status.textContent, '✓ সম্পন্ন হয়েছে — ক্লাস চালু');
+  assert.equal(page.status.textContent, '✓ সময়সীমা শেষ — ২৮ জানুয়ারি ২০২৭');
   assert.equal(page.done.hidden, false);
 });

@@ -28,8 +28,8 @@
     },
     {
       "path": "assets/app.js",
-      "size": 7971,
-      "sha256": "4d6547ee4a773697e63dbab32684255432e8d724f5f84135bb9dfca39d2b72bf"
+      "size": 8070,
+      "sha256": "0704f95f09d3e8c896e0ec8df76226c58f27d9905d081c9086db1d3709822ba2"
     },
     {
       "path": "assets/bangla-2-reference/source-1.jpg",
@@ -90,11 +90,6 @@
       "path": "assets/civics-reference/source-2.jpg",
       "size": 90882,
       "sha256": "9748b2eceeb80c508bfebf9a39329f7ebd00e7b60c99a7819a5fccb4af5b2e66"
-    },
-    {
-      "path": "assets/class-suspended-notice-2026.jpg",
-      "size": 209009,
-      "sha256": "2779f66f573724030f2b65ffdf3389e1c0bed83a31bdd552504cb4966ded8cfc"
     },
     {
       "path": "assets/college-archive.css",
@@ -358,8 +353,8 @@
     },
     {
       "path": "assets/style.css",
-      "size": 28426,
-      "sha256": "c26d16b05e684913cf90ff00751984f7e5234a1b47ace530c0046294d77ecc8c"
+      "size": 29155,
+      "sha256": "fe398ac79ea8e0f3bce7ce89dfa6c20d5b79238267fb053675975cb5df18fa9d"
     },
     {
       "path": "assets/subject-scene.css",
@@ -608,8 +603,8 @@
     },
     {
       "path": "index.html",
-      "size": 60482,
-      "sha256": "974fec4750b4c444a28c704b8c11de3376f5af93285a98c0d63dee9e49164375"
+      "size": 61049,
+      "sha256": "ba511b03a59cf8fbcbdc3c8bf8e386c03647a86261952eb470aa9182c785c1bc"
     },
     {
       "path": "marketing.html",

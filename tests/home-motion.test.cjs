@@ -21,7 +21,7 @@ test('home presents clear academic actions, departments, notices, services and t
 test('unnecessary advice stays trimmed but essential exam information and links remain', () => {
   const html = read('index.html');
   assert.doesNotMatch(html, /প্রতিদিন পড়ো অন্তত|Hierarchical Structure|পরীক্ষা শেষ হলে তালিকা থেকে নিজে থেকেই সরে যাবে/);
-  for (const s of ['চূড়ান্ত নয়','শ্রেণি কার্যক্রম <span class="grad">বন্ধ</span>','০১/১২/২০২৬ থেকে ০৮/১২/২০২৬','জানানো যাচ্ছে যে, ২০২৬ সালের উচ্চ মাধ্যমিক সার্টিফিকেট','href="assets/class-suspended-notice-2026.jpg"']) assert.ok(html.includes(s), s);
+  for (const s of ['চূড়ান্ত নয়','এইচএসসি ২০২৭ <span class="grad">নির্বাচনী পরীক্ষা</span>','২৮ জানুয়ারি ২০২৭','মাধ্যমিক ও উচ্চ মাধ্যমিক শিক্ষা বোর্ড, সিলেট']) assert.ok(html.includes(s), s);
   for (const link of ['student-group.html','teachers.html','college-info.html','hsc-2027-routine.html','college-routine.html','honours-info.html']) assert.ok(html.includes(`href="${link}"`), link);
   assert.doesNotMatch(read('routine.html'), /মোবাইল পড়ার সময় সাইলেন্ট মোডে রাখো/);
   assert.doesNotMatch(read('classes.html'), /টিপস: ক্লাস দেখার পর/);
@@ -35,7 +35,7 @@ test('legacy heading/marquee effects stay removed; the formal base has no readin
   assert.match(css, /\.hero::before\{[^}]*pointer-events:none/);
   assert.match(css, /\.reveal,\.reveal\.reveal-pending\{opacity:1;transform:none\}/);
   assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(html, /class="exam-notice-link" href="assets\/class-suspended-notice-2026.jpg"/);
+  assert.match(html, /class="exam-notice-link" href="https:\/\/sylhetboard\.gov\.bd\/[^"]+"/);
   assert.match(html, /<figure class="meet-figure">/);
 });
 
