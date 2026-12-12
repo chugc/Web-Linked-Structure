@@ -6,7 +6,6 @@ const path = require('node:path');
 const {chromium} = require('playwright-core');
 const BASE = 'http://127.0.0.1:8765/';
 const pageTypes = fs.readdirSync(path.resolve(__dirname, '../site')).filter(name => name.endsWith('.html') && !name.startsWith('google')).sort();
-const creditDeadline = Date.parse('2026-12-01T12:43:22Z');
 const ictDeadline = Date.parse('2026-12-19T12:43:22Z');
 const localOnly = route => route.request().url().startsWith(BASE) ? route.continue() : route.abort();
 const reports = [];
@@ -33,16 +32,16 @@ async function openDisclosures(page) {
   });
 }
 async function installCreditClock(context) {
-  // Keep time moving for browser/axe timers, but test before expiry regardless of the real date.
+  // Keep time moving for browser/axe timers; the ICT note keeps a fixed deadline.
   await context.addInitScript(before => {
     const realNow = Date.now.bind(Date);
     let offset = before - realNow();
     Date.now = () => realNow() + offset;
     window.setCreditTestTime = time => { offset = time - realNow(); };
-  }, creditDeadline - 86400000);
+  }, ictDeadline - 86400000);
 }
 async function assertCreditLayout(page, label) {
-  const group = page.locator('#temporary-credit');
+  const group = page.locator('#site-credit');
   assert.equal(await group.isVisible(), true, label);
   assert.deepEqual(await group.locator('.credit-name').allTextContents(), ['Mahadin','Morshed']);
   const boxes = await group.locator('.credit-person').evaluateAll(nodes => nodes.map(node => {
@@ -63,11 +62,17 @@ async function checkFooterCredits(browser) {
       if (theme==='dark') await page.locator('.theme-toggle').click();
       await page.evaluate(()=>document.fonts.ready);
       await assertCreditLayout(page,`${width}px ${theme}`);
-      await audit(page,`footer credits, ${width}px, ${theme}`,'#temporary-credit');
-      await page.evaluate(time=>{window.setCreditTestTime(time);window.dispatchEvent(new Event('focus'));},creditDeadline);
-      assert.equal(await page.locator('#temporary-credit').isVisible(),false,'the grid must not override expiry');
-      assert.equal(await page.locator('.credit-person:visible').count(),0,'both columns hide together');
-      assert.equal(await page.locator('#ict-inspiration').isVisible(),true,'the ICT note retains its independent deadline');
+      await audit(page,`footer credits, ${width}px, ${theme}`,'#site-credit');
+      // The ICT note still expires on its own clock, which proves time really moved.
+      assert.equal(await page.locator('#ict-inspiration').isVisible(),true,'the ICT note starts visible');
+      await page.evaluate(time=>{window.setCreditTestTime(time);window.dispatchEvent(new Event('focus'));},ictDeadline + 86400000);
+      assert.equal(await page.locator('#ict-inspiration').isVisible(),false,'the ICT note expires on its own deadline');
+      // The attribution is permanent: a year past that deadline it must still be there.
+      for (const time of [ictDeadline + 2 * 86400000, ictDeadline + 365 * 86400000]) {
+        await page.evaluate(t=>{window.setCreditTestTime(t);window.dispatchEvent(new Event('focus'));},time);
+        assert.equal(await page.locator('#site-credit').isVisible(),true,'the attribution never expires');
+        assert.equal(await page.locator('.credit-person:visible').count(),2,'both columns stay visible');
+      }
       await page.evaluate(time=>{window.setCreditTestTime(time);document.dispatchEvent(new Event('visibilitychange'));},ictDeadline);
       assert.equal(await page.locator('#ict-inspiration').isVisible(),false);
       await context.close();
