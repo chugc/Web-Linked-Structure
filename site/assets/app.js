@@ -155,18 +155,21 @@ if(notice){
   const status = row && row.querySelector(".meet-status");
   const done = document.querySelector("#notice-done");
   const bdDay = t => Math.floor((t + 6 * 36e5) / 864e5);   // calendar day in UTC+6
+  // The board's notice runs from its issue date until the last day of the deadline.
+  const deadline = row ? (row.dataset.deadline || "") : "";
   function updateNotice(){
     if(!row || !status) return;
     const now = Date.now(), start = Date.parse(row.dataset.start), end = Date.parse(row.dataset.end);
-    // The notice closes at the end of 8 December, so the last closed day is 8 December.
-    const lastDay = bdDay(end) - 1, today = bdDay(now);
+    const today = bdDay(now), deadlineDay = bdDay(end) - 1;
     if(now >= end){
       row.dataset.state = "done";
-      status.textContent = "✓ সম্পন্ন হয়েছে — ক্লাস চালু";
+      status.textContent = "✓ সময়সীমা শেষ" + (deadline ? " — " + deadline : "");
     } else if(now >= start){
-      const left = lastDay - today;
+      const left = deadlineDay - today;
       row.dataset.state = "live";
-      status.textContent = left > 0 ? "চলছে · বাকি " + bn(left) + " দিন (০৮ ডিসেম্বর পর্যন্ত)" : "চলছে · আজ শেষ দিন (০৮ ডিসেম্বর)";
+      status.textContent = left > 0
+        ? "চলছে · বাকি " + bn(left) + " দিন" + (deadline ? " (" + deadline + " পর্যন্ত)" : "")
+        : "চলছে · আজই শেষ দিন" + (deadline ? " (" + deadline + ")" : "");
     } else {
       const days = bdDay(start) - today;
       row.dataset.state = days <= 1 ? "today" : "soon";
