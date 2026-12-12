@@ -328,8 +328,8 @@
     },
     {
       "path": "assets/study-dashboard.css",
-      "size": 5861,
-      "sha256": "cef5751a6c0dd7362b8701f5544df4faf7f9e3c8a642348e1eaab58414b985ea"
+      "size": 6038,
+      "sha256": "e8d903c545eeb8dcc6f9ed1fe5acc6e85b8e28cfcfb338428b9739e428d275ff"
     },
     {
       "path": "assets/study-index.js",
@@ -353,8 +353,8 @@
     },
     {
       "path": "assets/study-stats.js",
-      "size": 11577,
-      "sha256": "58070d2335e6ba8a64e7860699b08b7e501ab8d7c5ad12c8140c8bd3bde36d1a"
+      "size": 11796,
+      "sha256": "fec2f9a157dd4bca46a24d5e5c00efe19ff4f60e5975af23950b93081240b069"
     },
     {
       "path": "assets/style.css",
@@ -378,8 +378,8 @@
     },
     {
       "path": "assets/syllabus.js",
-      "size": 15244,
-      "sha256": "9c9a86635910d3c05e4e582deb20afe90a1f22f920a89e850b4204502871c7c4"
+      "size": 15700,
+      "sha256": "203f4f6e944a6fb9ec05423e624b9932454b05d4245e7ee5e3f41bcb257e1012"
     },
     {
       "path": "assets/teachers.css",

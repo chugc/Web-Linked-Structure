@@ -197,7 +197,7 @@ async function checkTrackerStorage(browser) {
 }
 
 (async () => {
-  assert.equal(pageTypes.length,37,'audit every navigable page, including ICT practice, speech video and retired notices');
+  assert.equal(pageTypes.length,38,'audit every navigable page, including the study dashboard, ICT practice, speech video and retired notices');
   const browser = await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome',args:['--no-sandbox']});
   try {
     for (const width of [390,1440]) {

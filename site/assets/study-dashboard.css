@@ -61,7 +61,7 @@ main .study-section:last-of-type{margin-bottom:34px}
   font-size:.9rem;color:var(--text);cursor:pointer;line-height:1.5}
 .tree-check input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--green2);flex:none}
 .tree-add-topic{font:inherit;font-size:.76rem;color:var(--green2);background:transparent;
-  border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;min-height:24px;cursor:pointer;white-space:nowrap}
 .tree-add-topic:hover{border-color:var(--green2)}
 .tree-topics{list-style:none;flex-basis:100%;margin:2px 0 4px 25px;padding:0;
   display:flex;flex-direction:column;gap:3px}
@@ -69,8 +69,10 @@ main .study-section:last-of-type{margin-bottom:34px}
 .tree-topic{display:flex;align-items:flex-start;gap:8px;flex:1;font-size:.85rem;color:var(--muted);cursor:pointer}
 .tree-topic input{width:15px;height:15px;margin:2px 0 0;accent-color:var(--green);flex:none}
 .tree-topic span{line-height:1.45}
+/* WCAG 2.2 target size: every delete control stays at least 24x24. */
 .tree-del{font:inherit;font-size:1rem;line-height:1;color:var(--muted);background:transparent;
-  border:0;padding:2px 6px;border-radius:6px;cursor:pointer}
+  border:0;padding:0;min-width:24px;min-height:24px;display:inline-flex;align-items:center;
+  justify-content:center;border-radius:6px;cursor:pointer}
 .tree-del:hover{color:var(--red);background:var(--bg2)}
 .exam-del{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
 

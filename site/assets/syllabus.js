@@ -7,6 +7,11 @@
 (function () {
   'use strict';
 
+  // This module carries its own digits so it never depends on another script's global.
+  function bn(value) {
+    return String(value).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
+  }
+
   var TREE_KEY = 'hsc2027:syllabus';
   var index = window.HSC_STUDY_INDEX || null;
   var root = document;
@@ -151,7 +156,7 @@
         }).join('') : '') +
         '</select></label>' +
         '<button class="btn btn-g" type="button" data-do-add-subject="' + esc(exam.id) + '">বিষয় যোগ করো</button>' +
-        '<button class="tree-del exam-del" type="button" data-del-exam="' + esc(exam.id) + '">পরীক্ষা মুছো</button>' +
+        '<button class="tree-del exam-del" type="button" data-del-exam="' + esc(exam.id) + '" aria-label="' + esc(exam.name) + ' পরীক্ষাটি মুছো">পরীক্ষা মুছো</button>' +
         '</div>';
       if (!exam.subjects.length) {
         html += '<p class="tree-note">এই পরীক্ষায় এখনো কোনো বিষয় যোগ করা হয়নি।</p>';
@@ -250,8 +255,10 @@
     return true;
   }
 
+  /* With no explicit state, the tick flips: an unset chapter becomes done. */
   function toggleChapter(subjectId, chapter, done) {
-    writeDone(subjectId, chapter, done);
+    var next = typeof done === 'boolean' ? done : !readDone(subjectId, chapter);
+    writeDone(subjectId, chapter, next);
     // The tracker shows the same chapters; let it refresh without a reload.
     if (window.HSC_STUDY_TIME && typeof window.HSC_STUDY_TIME.refresh === 'function' &&
         root.getElementById('studySubjectChart')) window.HSC_STUDY_TIME.refresh();

@@ -5,6 +5,11 @@
 (function () {
   'use strict';
 
+  // This module carries its own digits so it never depends on another script's global.
+  function bn(value) {
+    return String(value).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; });
+  }
+
   var SESSION_KEY = 'hsc2027:sessions';
   var MAX_SESSIONS = 400;
   var DAY = 864e5;
