@@ -1,5 +1,15 @@
 /* The 404 page is hand-built rather than generated, so it carries its own layout.
-   Everything else (shell, theme, fonts, numerals) comes from the shared assets. */
+   Everything else (shell, theme, fonts, numerals) comes from the shared assets.
+   The .group-* scaffolding lives in student-group.css, which this page does not
+   load, so the page's own clearance under the fixed header is declared here. */
+.group-page{padding:calc(var(--header-height) + 38px) 0 64px;min-height:65vh}
+.group-wrap{max-width:850px}
+.group-card{margin-top:25px;padding:clamp(24px,5vw,44px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+.group-card h1{font-size:clamp(29px,4.5vw,43px);line-height:1.4;margin:15px 0 20px}
+.group-intro{color:var(--muted);line-height:1.85}
+@media(max-width:480px){.group-page{padding-top:calc(var(--header-height) + 28px)}.not-found-actions .btn{width:100%}}
+@media(max-width:1200px){html:not([data-js="true"]) .group-page{padding-top:30px}}
+
 .not-found{text-align:center}
 .not-found-code{font-size:14px;font-weight:600;letter-spacing:.22em;color:var(--muted);margin:0 0 6px}
 .not-found h1{margin:0 0 12px}
