@@ -21,7 +21,7 @@ function makeSitemap(root, {lastmod} = {}) {
   if (!fs.existsSync(path.join(root, 'index.html'))) throw new Error('Missing homepage');
   const pages = fs.readdirSync(root, {withFileTypes:true})
     .filter(entry => entry.isFile() && !entry.name.startsWith('.') && /\.html$/i.test(entry.name))
-    .map(entry => entry.name).filter(name => name !== 'index.html' && !retired.has(name) && !/^google[a-f0-9]+\.html$/i.test(name))
+    .map(entry => entry.name).filter(name => name !== 'index.html' && name !== '404.html' && !retired.has(name) && !/^google[a-f0-9]+\.html$/i.test(name))
     .filter(name => !isNoIndex(fs.readFileSync(path.join(root, name), 'utf8')))
     .sort();
   if (isNoIndex(fs.readFileSync(path.join(root, 'index.html'), 'utf8'))) throw new Error('Homepage marked noindex');

@@ -9,8 +9,8 @@ const site = path.resolve(__dirname, '../site');
 const read = file => fs.readFileSync(path.join(site, file), 'utf8');
 const pages = fs.readdirSync(site).filter(name => name.endsWith('.html') && !name.startsWith('google'));
 
-test('all 38 pages share one formal shell, a working skip link and exactly one main landmark', () => {
-  assert.equal(pages.length, 38);
+test('all 39 pages share one formal shell, a working skip link and exactly one main landmark', () => {
+  assert.equal(pages.length, 39);
   for (const file of pages) {
     const html = read(file), id = file.replace('.html','');
     assert.ok(html.includes(renderHeader(id)), file);
