@@ -54,10 +54,14 @@ jobs:
           for f in _notice_raw/page-*.png; do identify "$f"; done
 
       - name: Commit the raw pages for cropping
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'notice-render'
           git config user.email 'notice-render@users.noreply.github.com'
           cp notice.sha256 _notice_raw/notice.sha256
+          { echo 'PDF sha256:'; cat notice.sha256; echo; echo 'Pages:'; for f in _notice_raw/page-*.png; do identify -format '%f %wx%h %b\n' "$f"; done; } > _notice_raw/RENDER.txt
+          cat _notice_raw/RENDER.txt
           git add -f _notice_raw
-          git commit -m 'চিহ্ন: বোর্ডের নোটিশ PDF-এর কাঁচা রেন্ডার (বে-কাটার জন্য)' || echo 'nothing to commit'
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git commit -m "চিহ্ন: বোর্ডের নোটিশ PDF-এর কাঁচা রেন্ডার ($(ls _notice_raw/page-*.png | wc -l) পেজ)" || echo 'nothing to commit'
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${GITHUB_REF_NAME}"
