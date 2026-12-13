@@ -23,7 +23,7 @@ function run(now) {
 
 test('every shared page shows the Mahadin/Morshed attributions permanently, with the ICT line on its own clock', () => {
   const names = fs.readdirSync(site).filter(name => name.endsWith('.html') && name !== 'googleb7da7b15e33059e0.html');
-  assert.equal(names.length, 38);
+  assert.equal(names.length, 39);
   for (const name of names) {
     const html = fs.readFileSync(path.join(site, name), 'utf8');
     assert.equal((html.match(/id="site-credit"/g) || []).length, 1, name);

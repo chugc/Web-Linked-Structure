@@ -10,3 +10,7 @@ compatibility_date = "2025-01-01"
 
 [assets]
 directory = "./site"
+# Unknown URLs must land on our own Bangla 404 page, not the browser's blank
+# "page can't be found". Cloudflare serves the nearest 404.html with a real
+# 404 status, so search engines still see the URL as missing.
+not_found_handling = "404-page"
