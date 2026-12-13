@@ -1,5 +1,0 @@
-PDF sha256:
-90b2876ba387bbcf1be5883701985d9467f9d0484d6790cb5c632efde6b26c4e  notice.pdf
-
-Pages:
-page-1.png 1653x2339 2.01915MB
