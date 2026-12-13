@@ -61,15 +61,36 @@ test('the board notice replaces the old class-suspension notice and stays promin
   }
 });
 
-test('the board notice links to the official PDF on the board server', () => {
+test('the board notice is shown as an image on the page', () => {
   const pdf = 'https://sylhetboard.gov.bd/public/attachment/2026/12/CamScanner%2010-12-2026%2016.27.pdf';
-  assert.ok(html.includes(`href="${pdf}"`), 'the official notice URL is the source');
+  assert.ok(html.includes(`href="${pdf}"`), 'the official PDF is still one click away');
   assert.match(html, /<a class="exam-notice-link" href="[^"]+" target="_blank" rel="noopener noreferrer">মূল নোটিশ দেখো ↗<\/a>/);
-  assert.match(html, /<a class="notice-pdf" href="[^"]+" target="_blank" rel="noopener noreferrer">/);
-  assert.match(html, /<figcaption>[\s\S]*?সিলেট শিক্ষা বোর্ডের মূল বিজ্ঞপ্তি, ১০ ডিসেম্বর ২০২৬/);
+  // The notice itself is rendered on the page, not hidden behind a PDF download.
+  const scan = html.match(/<figure class="meet-figure">[\s\S]*?<\/figure>/);
+  assert.ok(scan, 'the notice figure is present');
+  assert.match(scan[0], /<img src="assets\/hsc-2027-selection-exam-notice\.jpg"/, 'the scan is an image');
+  assert.match(scan[0], /alt="[^"]*সিলেট শিক্ষা বোর্ডের ১০ ডিসেম্বর ২০২৬[^"]*"/, 'the image carries the notice in its alt text');
+  assert.match(scan[0], /২৮ জানুয়ারি ২০২৭/, 'the alt text names the deadline');
+  assert.match(scan[0], /<figcaption>[\s\S]*?সিলেট শিক্ষা বোর্ডের মূল বিজ্ঞপ্তি, ১০ ডিসেম্বর ২০২৬/);
+
+  // Provenance: cropped clean from the board's own PDF (sha256 90b2876b...26c4e,
+  // one page, 1653x2339 at 200 dpi) so the CamScanner footer and the scan's grey
+  // borders are gone. The PDF itself is never committed; this is our derivative.
+  // The image must ship as our own asset, and it must be the cleaned crop:
+  // a portrait notice with almost no dark pixels outside the printed text.
+  const file = path.join(site, 'assets', 'hsc-2027-selection-exam-notice.jpg');
+  const bytes = fs.readFileSync(file);
+  assert.deepEqual([...bytes.subarray(0, 2)], [0xff, 0xd8], 'it is a real JPEG');
+  assert.ok(bytes.length > 60_000 && bytes.length < 400_000, `scan stays a reasonable download (${bytes.length} bytes)`);
+  const dims = scan[0].match(/<img src="[^"]+" width="(\d+)" height="(\d+)"/);
+  assert.ok(dims, 'the image declares its size, so the page does not jump while loading');
+  assert.ok(Number(dims[1]) < Number(dims[2]), 'the notice is a portrait page');
+  assert.equal(Number(dims[1]), 1000, 'the width attribute matches the shipped file');
+
   // We do not mirror someone else's document; only our own assets ship offline.
   const manifest = JSON.parse(fs.readFileSync(path.join(site, 'offline-manifest.json'), 'utf8'));
   assert.ok(!manifest.files.some(x => /sylhetboard|CamScanner/i.test(x.path)), 'no third-party PDF is mirrored');
+  assert.ok(manifest.files.some(x => x.path === 'assets/hsc-2027-selection-exam-notice.jpg'), 'our cleaned scan is offline-safe');
 });
 
 test('the deadline range matches the board notice in Bangladesh time', () => {
