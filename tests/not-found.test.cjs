@@ -33,6 +33,17 @@ test('the 404 page wears the site shell and never asks to be indexed', () => {
   assert.ok(html.includes('assets/app-context.js?v=20261113'), 'theme runs before paint');
 });
 
+test('no second fixed header: the in-page link groups are not <nav> elements', () => {
+  const html = read('404.html');
+  // `nav` is styled as the fixed 100px header site-wide. A second <nav> inside
+  // main inherits that and lands on top of the theme/menu buttons, which is
+  // exactly what broke the browser suite once. Link groups must be sections.
+  assert.equal((html.match(/<nav\b/g) || []).length, 1, 'only the site header is nav');
+  assert.equal((html.match(/<\/nav>/g) || []).length, 1);
+  assert.match(html, /<section class="not-found-links" aria-labelledby="not-found-links-title">/);
+  assert.match(html, /<h2 class="sr-only" id="not-found-links-title">/);
+});
+
 test('Workers is told to serve that page with a real 404 status', () => {
   const toml = fs.readFileSync(path.join(__dirname, '..', 'wrangler.toml'), 'utf8');
   const assets = toml.match(/\[assets\]([\s\S]*?)(?:\n\[|$)/);
